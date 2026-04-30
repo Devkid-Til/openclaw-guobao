@@ -233,5 +233,10 @@
   "meta": {
     "lastTouchedVersion": "2026.4.27",
     "lastTouchedAt": "2026-04-30T11:50:19.349Z"
+  },
+  "env": {
+    "vars": {
+      "KIMI_API_KEY": "${KIMI_API_KEY}"
+    }
   }
 }
