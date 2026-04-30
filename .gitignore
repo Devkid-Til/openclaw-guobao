@@ -14,3 +14,7 @@ openclaw.json.last-good
 update-check.json
 **/BOOTSTRAP.md
 .env
+agents/*/agent/auth-profiles.json
+agents/*/agent/auth-state.json
+agents/*/agent/models.json
+gateway-restart-intent.json
