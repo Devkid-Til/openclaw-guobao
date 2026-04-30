@@ -15,3 +15,6 @@ update-check.json
 **/BOOTSTRAP.md
 .env
 gateway-restart-intent.json
+devices/
+*.workspace-state.json
+.gitattributes
