@@ -1,0 +1,15 @@
+**/sessions/
+**/sessions.*
+*.log
+node_modules/
+canvas/
+identity/
+logs/
+tasks/
+plugins/
+plugin-runtime-deps/
+exec-approvals.json
+openclaw.json.bak*
+openclaw.json.last-good
+update-check.json
+**/BOOTSTRAP.md
