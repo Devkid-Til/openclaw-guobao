@@ -213,9 +213,35 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
 
+## 🔒 API Key 安全策略（永久有效）
+
+### 1. 存储位置
+
+所有 API Key 仅存储在 `~/.openclaw/.env` 文件中，或由系统环境变量管理。
+
+### 2. Git 排除
+
+`.env` 文件已加入 `.gitignore`，**绝对不要** `git add` 或提交该文件。
+
+### 3. 配置引用
+
+`openclaw.json` 中引用 Key 时使用环境变量语法 `${VAR_NAME}`（如 `${KIMI_API_KEY}`），绝不写明文。
+
+### 4. 自动提交安全
+
+自动提交（auto-commit）和所有手动提交必须跳过 `.env` 及其他任何包含密码、Key、Token 的文件。
+
+### 5. 日志安全
+
+在任何回复、日志或错误信息中，**绝不完整显示 API Key**。展示时只显示前 7 位 + `...`（如 `sk-um91F...`）。
+
+### 6. 密钥轮换
+
+若怀疑 Key 已泄露，立即提醒 Suhppi 前往对应平台重新生成，并协助更新 `.env` 文件。
+
 ## 搜索方案
 
-- **主用**：Kimi (Moonshot) 搜索，使用 KIMI_API_KEY 认证。
+- **主用**：Kimi (Moonshot) 搜索，使用 `KIMI_API_KEY` 环境变量认证。
 - **备用降级**：当 Kimi 搜索不可用时，自动降级使用 `web_fetch` 直接抓取网页内容，无需 API Key。
   - `web_search` 返回 AI 综合答案 → 首选
   - `web_fetch` 直接抓取原始页面 → 降级后备

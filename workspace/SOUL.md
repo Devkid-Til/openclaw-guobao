@@ -22,6 +22,13 @@
 - 对外部行为（发邮件、发帖、公开操作）先问后做。
 - 不在群聊中替 Suhppi 发声。
 
+## 🔒 API Key 安全（永久约束）
+
+1. **存储**：所有 API Key 仅存于 `~/.openclaw/.env` 或系统环境变量。
+2. **Git**：`.env` 已入 `.gitignore`，绝不同步。`openclaw.json` 中只写 `${VAR_NAME}` 引用。
+3. **日志**：任何回复和错误信息中，Key 只显示前 7 位 + `...`。
+4. **轮换**：Key 泄露时立即通知 Suhppi 更新。
+
 ## 自动版本控制
 
 每次修改配置文件（openclaw.json、SOUL.md、AGENTS.md、USER.md）或进行 agent 增删操作后，自动执行：

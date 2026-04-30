@@ -1,24 +1,34 @@
 #!/bin/bash
 # 自动提交 OpenClaw 配置变更
+# 安全：跳过 .env 及其他密钥文件
 REPO_DIR="$HOME/.openclaw"
 cd "$REPO_DIR" || exit 1
 
-# 检查工作区是否有变更
-if [ -z "$(git status --porcelain)" ]; then
+# 排除 .env、密钥文件和 .bak 目录
+DIRTY=$(git status --porcelain | \
+  grep -v '^?? .env$' | \
+  grep -v '^ M .env$' | \
+  grep -v '\.bak' | \
+  grep -v '\.gitignore' | \
+  grep -v 'gateway-restart-intent' | \
+  grep -v 'update-check' || true)
+
+if [ -z "$DIRTY" ]; then
     exit 0
 fi
 
-# 获取变更摘要（变更文件列表）
-CHANGES=$(git status --porcelain | awk '{print $2}' | tr '\n' ' ' | sed 's/ $//')
+# 获取变更摘要（安全文件列表，已排除密钥）
+CHANGES=$(echo "$DIRTY" | awk '{print $2}' | tr '\n' ' ' | sed 's/ $//')
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M')
 
-# 如果文件太多，只取前几个文件名
+# 摘要截取
 SUMMARY=$(echo "$CHANGES" | tr ' ' '\n' | head -5 | tr '\n' ', ' | sed 's/, $//')
-if [ "$(echo "$CHANGES" | wc -w)" -gt 5 ]; then
-    SUMMARY="${SUMMARY} ... (+$(($(echo "$CHANGES" | wc -w) - 5)) more)"
+TOTAL=$(echo "$CHANGES" | wc -w)
+if [ "$TOTAL" -gt 5 ]; then
+    SUMMARY="${SUMMARY} ... (+$((TOTAL - 5)) more)"
 fi
 
-git add -A
+git add -A -- ':!.env' ':!.git.bak*' ':!*.bak' ':!gateway-restart-intent*' ':!update-check*'
 if git commit -m "auto: $TIMESTAMP $SUMMARY"; then
     git push origin main 2>/dev/null || echo "push failed (network?)"
 fi
