@@ -213,6 +213,15 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
 
+## 搜索方案
+
+- **主用**：Kimi (Moonshot) 搜索，使用 KIMI_API_KEY 认证。
+- **备用降级**：当 Kimi 搜索不可用时，自动降级使用 `web_fetch` 直接抓取网页内容，无需 API Key。
+  - `web_search` 返回 AI 综合答案 → 首选
+  - `web_fetch` 直接抓取原始页面 → 降级后备
+- Brave Search 可作为付费后备方案（需 BRAVE_API_KEY，免费额度 $5/月 ≈ 1000 次查询）。
+- 降级无需人工干预，系统自动使用可用工具完成信息获取。
+
 ## 子 Agent 目录
 
 ### scrubber — 数据清洗工人
