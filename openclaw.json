@@ -239,7 +239,8 @@
   },
   "env": {
     "vars": {
-      "KIMI_API_KEY": "${KIMI_API_KEY}"
+      "KIMI_API_KEY": "${KIMI_API_KEY}",
+      "MOONSHOT_API_KEY": "${KIMI_API_KEY}"
     }
   }
 }
