@@ -1,0 +1,9 @@
+{
+  "deepseek": {
+    "apiKey": {
+      "source": "env",
+      "provider": "default",
+      "id": "DEEPSEEK_API_KEY"
+    }
+  }
+}
