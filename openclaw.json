@@ -80,7 +80,10 @@
     "web": {
       "search": {
         "provider": "kimi",
-        "enabled": true
+        "enabled": true,
+        "kimi": {
+          "apiKey": "${KIMI_API_KEY}"
+        }
       }
     },
     "agentToAgent": {
