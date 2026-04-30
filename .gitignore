@@ -13,3 +13,4 @@ openclaw.json.bak*
 openclaw.json.last-good
 update-check.json
 **/BOOTSTRAP.md
+.env
