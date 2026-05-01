@@ -229,30 +229,16 @@
     }
   },
   "wizard": {
-    "lastRunAt": "2026-05-01T05:05:27.888Z",
+    "lastRunAt": "2026-05-01T05:11:27.284Z",
     "lastRunVersion": "2026.4.27",
     "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-01T05:05:28.507Z"
+    "lastTouchedAt": "2026-05-01T05:11:27.733Z"
   },
   "env": {
     "vars": {}
-  },
-  "channels": {
-    "feishu": {
-      "enabled": true,
-      "appId": "cli_a97e8f9479385bb3",
-      "appSecret": "EvUe8v3W9km3QvBqGU2XiupejSlVgzMG",
-      "connectionMode": "websocket",
-      "domain": "feishu",
-      "dmPolicy": "pairing",
-      "allowFrom": [
-        "ou_702f322c29e7cc47f9ccf82cfaac73cc"
-      ],
-      "groupPolicy": "allowlist"
-    }
   }
 }
