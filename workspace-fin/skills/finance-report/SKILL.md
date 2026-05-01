@@ -109,6 +109,19 @@ Note: DNS may be hijacked to 198.18.x.x in some networks. Use `curl -k` as fallb
 
 If a data source fails: mark as "数据暂缺", do not fabricate numbers.
 
+## ⚠️ Quality Checklist (ALL report types)
+
+Before finalizing any report, verify:
+1. ✅ Disclaimer: 「以上分析仅供参考，不构成投资建议」
+2. ✅ Every data point has a source attribution (institution name or data source)
+3. ✅ Internal consistency: same number appears identically across all sections
+4. ✅ No fabricated numbers or vague claims without citation
+5. ✅ `<audio>` tag embedded in HTML (morning/weekly/industry reports)
+6. ✅ Chart.js CDN: `cdn.jsdelivr.net/npm/chart.js`
+7. ✅ File saved to correct path: `reports/{filename}`
+
+**Cross-report consistency**: When data like PMI, index levels, or major economic indicators appear, verify they match across any reports generated on the same day.
+
 ## Scripts
 
 - `scripts/tts-setup.sh` — Install Edge-TTS
