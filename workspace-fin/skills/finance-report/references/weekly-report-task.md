@@ -53,16 +53,29 @@
 HTML文件保存到 /home/para26/.openclaw/workspace-fin/reports/ 目录，文件名：`weekly_report_YYYYMMDD.html`
 音频文件：`audio_周报_YYYYMMDD.mp3`
 
-### 音频要求
+### 音频生成（基于完整报告内容）
+音频脚本必须基于你刚刚写好的完整HTML报告内容生成，覆盖报告每个核心章节，不要用预设的简短模板。
+
+**步骤**：
+1. 先完成HTML报告全部内容的写作
+2. 回顾报告，提取各章节核心要点，撰写完整音频脚本
+3. 运行 edge-tts 生成音频
+
+**脚本涵盖**：
+- 开场语
+- 本周市场整体表现（指数数据）
+- 十大热点中精选5-6个最重头的，包含具体数据
+- 研报核心观点引用（含机构名）
+- 投资机会板块推荐（板块名 + 催化剂 + 个股）
+- 风险提示
+- 结尾语
+
+**不设时长限制**，以内容完整为准。
 - **引擎**：`~/.local/bin/edge-tts --voice zh-CN-YunyangNeural`（男声·专业）
-- **脚本模板**：
-  本周财经热点与投资机会汇总。本周A股[一句话描述市场表现]。
-  热点方面：[精选2个最重磅热点]。
-  投资机会方面：建议关注[板块1]、[板块2]。
-  以上是本周财经周报，祝您投资顺利。
-- **时长**：严格不超过90秒
-- **生成命令**：
-  ```
+- **文件名**：`audio_周报_YYYYMMDD.mp3`
+- **命令**：
+  ```bash
+  SCRIPT="你撰写的完整音频脚本"
   ~/.local/bin/edge-tts --voice zh-CN-YunyangNeural --text "$SCRIPT" --write-media /home/para26/.openclaw/workspace-fin/reports/audio_周报_YYYYMMDD.mp3
   ```
 
