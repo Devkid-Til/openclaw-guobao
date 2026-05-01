@@ -1,8 +1,9 @@
 ---
 name: finance-report
 description: >
-  生成每日财经早报和每周财经周报。覆盖数据获取（行情/板块/新闻/资金流向）、
-  HTML报告生成（Chart.js可视化）、Edge-TTS音频播报。支持定时自动执行和手动触发。
+  生成每日财经早报、每周财经周报、行业分析报告、个股分析报告。
+  覆盖数据获取（行情/板块/新闻/资金流向/财报）、HTML报告生成（Chart.js可视化）、
+  Edge-TTS音频播报。支持定时自动执行和手动触发。
 homepage: ""
 metadata:
   {
@@ -31,20 +32,22 @@ metadata:
 
 # 📊 Finance Report Skill
 
-Generates daily morning reports and weekly financial reports with full pipeline:
-data fetching → text generation → HTML (Chart.js) → audio (Edge-TTS).
+Four report types: daily morning report, weekly wrap-up, industry analysis, stock analysis.
+Each has a complete pipeline: data fetching → template filling → HTML (Chart.js) → audio (Edge-TTS).
 
 ## Trigger Commands
 
-| Command | Action |
-|---------|--------|
-| `生成早报` / `每日财经早报` | Generate daily morning report |
-| `生成周报` / `财经周报` | Generate weekly report |
+| Command | Report Type | Reference File |
+|---------|-------------|----------------|
+| `生成早报` / `每日财经早报` | Daily Morning Report | `references/daily-morning-task.md` |
+| `生成周报` / `财经周报` | Weekly Report | `references/weekly-report-task.md` |
+| `分析 [行业名称]` / `行业分析报告 [行业名称]` | Industry Analysis | `references/industry-report-task.md` |
+| `分析 [股票代码]` / `个股分析报告 [股票代码]` | Stock Analysis | `references/stock-report-task.md` |
 
-## Cron Schedule (hard-coded in system)
+## Cron Schedule
 
-- Daily: `0 8 * * 1-5` (Asia/Shanghai), file: `morning_report_YYYYMMDD.html`
-- Weekly: `0 7 * * 1` (Asia/Shanghai), file: `weekly_report_YYYYMMDD.html`
+- Daily: `0 8 * * 1-5` (Asia/Shanghai) → `morning_report_YYYYMMDD.html`
+- Weekly: `0 7 * * 1` (Asia/Shanghai) → `weekly_report_YYYYMMDD.html`
 
 ## Data Flow
 
@@ -65,51 +68,34 @@ curl (API直连) → 原始数据 → 解析 → 模板填充 → HTML + MP3
 
 Note: DNS may be hijacked to 198.18.x.x in some networks. Use `curl -k` as fallback.
 
-## Daily Morning Report — Full Template
+## Report Type Summary
 
-See `references/daily-morning-task.md` for the exact cron payload.
+### Daily Morning Report
+- **File**: `morning_report_YYYYMMDD.html` + `audio_早报_YYYYMMDD.mp3`
+- **Sections**: 一句话总结 → 全球市场速览 → A股板块热点 → 资金风向 → 宏观要闻 → 今日关注 → 免责
+- **Audio**: Edge-TTS XiaoxiaoNeural, ≤60s
 
-### Structure
-1. **一句话总结** — 1-2句+关键数据
-2. **全球市场速览** — 表格：10个指数
-3. **A股板块热点** — 领涨/领跌+驱动因素+产业链分析
-4. **资金风向** — 成交额、北向资金、主力行业
-5. **宏观要闻与解读** — 3-5条，引用机构观点
-6. **今日关注** — 表格（时间/事件/方向）
-7. **免责说明**
+### Weekly Report
+- **File**: `weekly_report_YYYYMMDD.html` (no audio)
+- **Sections**: 十大财经热点 → 研报核查汇总表 → 4-5个投资机会板块(催化剂^+/个股|) → 下周关注 → 风险提示
+- **Focus**: 券商研报引用，行业分类
 
-### HTML
-- Chart.js CDN: 指数柱状图、板块排名图
-- 涨红色(`#e53935`)/跌绿色(`#43a047`)标注
-- `<audio>` 标签嵌入 MP3
+### Industry Analysis
+- **File**: `industry_report_[行业名]_YYYYMMDD.html`
+- **Sections**: 核心观点(周期位置) → 产业链全景 → 核心驱动因子(政策/供需/资金) → 数据验证(Chart.js) → 重点公司扫描 → 机会与风险 → 操作策略
+- **Focus**: 产业链逻辑、供需拐点、景气判断
 
-### Audio
-- Edge-TTS: `~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural`
-- Content: 开场语 + 核心数据, ≤60s
-
-## Weekly Report — Full Template
-
-See `references/weekly-report-task.md` for the exact cron payload.
-
-### Structure
-1. **本周十大财经热点** — 标签+序号+标题+数据+市场反应
-2. **研报核查汇总** — 表格（标题/机构/日期/状态/观点）
-3. **4-5个投资机会板块** — 催化剂链(^+)/逻辑/个股(|)/操作建议
-4. **下周重点关注事件** — 表格
-5. **风险提示** — 风险因子→传导路径
-
-### Symbol conventions
-- Catalyst chain: `催化剂A` ^+ `催化剂B` ^+ `催化剂C`
-- Stock list: `个股A(代码) | 个股B(代码)`
+### Stock Analysis
+- **File**: `stock_report_[股票代码]_YYYYMMDD.html`
+- **Sections**: 投资摘要(评级+分歧) → 公司概览(商业模式+护城河) → 财务全景分析(Chart.js) → 估值分析 → 催化剂与风险 → 操作建议
+- **Focus**: 盈利质量、估值分位、竞争壁垒
 
 ## Data Failure Handling
 
-If a data source fails (API blocked, empty response):
-- Mark as "数据暂缺" in the report
-- Do not fabricate numbers
-- Continue with available data
+If a data source fails: mark as "数据暂缺", do not fabricate numbers.
 
 ## Scripts
 
 - `scripts/tts-setup.sh` — Install Edge-TTS
 - `scripts/verify.sh` — Verify pipeline integrity
+- `scripts/restore-cron.sh` — Rebuild cron jobs from templates
