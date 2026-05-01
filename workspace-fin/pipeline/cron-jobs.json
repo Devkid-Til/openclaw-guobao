@@ -1,0 +1,20 @@
+{
+  "每日财经早报": {
+    "schedule": "0 8 * * 1-5",
+    "tz": "Asia/Shanghai",
+    "name": "每日财经早报",
+    "description": "每日8:00自动生成财经早报（交易日），静默执行",
+    "sessionTarget": "isolated",
+    "delivery": { "mode": "none" },
+    "timeoutSeconds": 300
+  },
+  "每周财经周报": {
+    "schedule": "0 7 * * 1",
+    "tz": "Asia/Shanghai",
+    "name": "每周财经周报",
+    "description": "每周一7:00自动生成财经周报，静默执行",
+    "sessionTarget": "isolated",
+    "delivery": { "mode": "none" },
+    "timeoutSeconds": 300
+  }
+}
