@@ -38,6 +38,16 @@
         "name": "scrubber",
         "workspace": "/home/para26/.openclaw/workspace-scrubber",
         "agentDir": "/home/para26/.openclaw/agents/scrubber/agent"
+      },
+      {
+        "id": "feishu",
+        "workspace": "/home/para26/.openclaw/workspace-feishu",
+        "agentDir": "/home/para26/.openclaw/agents/feishu/agent"
+      },
+      {
+        "id": "qqbot",
+        "workspace": "/home/para26/.openclaw/workspace-qqbot",
+        "agentDir": "/home/para26/.openclaw/agents/qqbot/agent"
       }
     ]
   },
@@ -261,6 +271,29 @@
       ],
       "appId": "1903931701",
       "clientSecret": "P2gKzfL2jR9sbL5qcOBymaPE4uldVOHB"
+    }
+  },
+  "multiAgent": {
+    "bindings": [
+      {
+        "agentId": "feishu",
+        "match": {
+          "channel": "feishu"
+        }
+      },
+      {
+        "agentId": "qqbot",
+        "match": {
+          "channel": "qqbot"
+        }
+      }
+    ]
+  },
+  "skills": {
+    "load": {
+      "extraDirs": [
+        "/home/para26/.openclaw/workspace-fin/skills"
+      ]
     }
   }
 }
