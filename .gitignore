@@ -56,3 +56,4 @@ workspace-scrubber/
 
 # Runtime SQLite (Feishu, etc.)
 memory/
+cron/
