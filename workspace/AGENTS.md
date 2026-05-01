@@ -213,76 +213,53 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
 
-## 🔒 API Key 安全策略（永久有效）
+## 🔒 密钥安全策略（永久有效）
 
 ### 1. 存储位置
 
-所有 API Key 仅存储在 `~/.openclaw/.env` 文件中，或由系统环境变量管理。
+| 文件 | 内容 | Git 追踪 |
+|------|------|---------|
+| `~/.openclaw/.env` | API Key 环境变量 | ❌ `.gitignore` |
+| `~/.openclaw/openclaw.json` | 渠道凭据（appSecret 明文） | ❌ `.gitignore` |
+| `agents/main/agent/auth-*.json` | 模型认证配置 | ❌ `.gitignore` |
+| `credentials/` | 配对凭据缓存 | ❌ `.gitignore` |
 
-### 2. Git 排除
+### 2. 日志安全
 
-`.env` 文件已加入 `.gitignore`，**绝对不要** `git add` 或提交该文件。
+在任何回复、日志或错误信息中，**绝不完整显示 API Key 或凭据**。只显示前 7 位 + `...`。
 
-### 3. 配置引用
+### 3. 密钥轮换
 
-`openclaw.json` 中引用 Key 时使用环境变量语法 `${VAR_NAME}`（如 `${KIMI_API_KEY}`），绝不写明文。
+若怀疑 Key 泄露，立即提醒 Suhppi 前往对应平台重新生成。
 
-### 4. 自动提交安全
+### 4. 配置修改流程
 
-自动提交（auto-commit）和所有手动提交必须跳过 `.env` 及其他任何包含密码、Key、Token 的文件。
-
-### 5. 日志安全
-
-在任何回复、日志或错误信息中，**绝不完整显示 API Key**。展示时只显示前 7 位 + `...`（如 `sk-um91F...`）。
-
-### 6. 密钥轮换
-
-若怀疑 Key 已泄露，立即提醒 Suhppi 前往对应平台重新生成，并协助更新 `.env` 文件。
+涉及配置文件的改动，必须先向 Suhppi 展示确切改动内容，他确认后再执行。
 
 ## 搜索方案
 
-- **主用**：Kimi (Moonshot) 搜索，使用 `KIMI_API_KEY` 环境变量认证。
-- **备用降级**：当 Kimi 搜索不可用时，自动降级使用 `web_fetch` 直接抓取网页内容，无需 API Key。
-  - `web_search` 返回 AI 综合答案 → 首选
-  - `web_fetch` 直接抓取原始页面 → 降级后备
-- Brave Search 可作为付费后备方案（需 BRAVE_API_KEY，免费额度 $5/月 ≈ 1000 次查询）。
-- 降级无需人工干预，系统自动使用可用工具完成信息获取。
+- **首选**：`web_search`（AI 综合答案）
+- **降级**：`web_fetch` 直接抓取网页
+- **注意**：`web_search` 当前使用 Kimi 搜索，但 `KIMI_API_KEY` 返回 401，实际不可用。当前主要依赖 `web_fetch`。
+- 降级自动执行，无需人工干预。
 
-## 子 Agent 目录
+## 子 Agent 路由
 
-### scrubber — 数据清洗工人
+### 路由规则
 
-**角色**：无状态临时数据清洗工人。只做清洗不做分析，完成即终止。
+收到以下任务时，必须通过 `sessions_spawn(mode="run")` 路由给子 agent，main 绝不越俎代庖：
 
-**能力**：网页内容提取、数据抓取、文本清洗、字段提取、格式互转。
-
-**调用方式**：
-```
-sessions_spawn(agent="scrubber", mode="run", cleanup="delete")
-```
-
-**适用场景**：
-- 需要大量前端数据抓取时
-- 网页内容提取与结构化清洗
-- 格式化数据转换（HTML→JSON, CSV→JSON 等）
-- 需要去噪、提取字段、做正则匹配
+| Agent | 职责 |
+|-------|------|
+| **fin** | 价值投资研究、财报分析、财经报告生成 |
+| **dev** | 嵌入式 Linux 驱动、AI、机器人、无人驾驶 |
+| **life** | 日常生活辅助、日程管理 |
+| **scrubber** | 无状态数据清洗（网页抓取/格式转换） |
 
 **注意事项**：
-- 无状态：每次调用全新会话
-- 输出固定 JSON 格式：`{"status":"ok"|"error","data":<结构化结果>,"summary":"<一句话概括>"}`
-- 调用方接收返回的结构化 JSON 后继续主任务
-
-### dev — 技术研发 Agent
-
-嵌入式 Linux 驱动、AI、机器人、无人驾驶技术研发。
-
-### life — 日常生活 Agent
-
-日常生活辅助、日程管理、个人事务。
-
-### fin — 价值投资 Agent
-
-价值投资研究、财报分析、财经信息处理。
+- `sessions_spawn(agentId="fin")` 会返回 forbidden（当前限制）。改为 spawn 普通 isolated session 并在任务中明确指定用途即可。
+- 子 agent 有自己的 workspace，输出文件必须放在对应 workspace 内。
+- 子 agent 完成后，main 仅负责向 Suhppi 通报结果。
 
 ## Related
 

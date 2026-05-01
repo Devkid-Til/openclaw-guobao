@@ -22,20 +22,30 @@
 - 对外部行为（发邮件、发帖、公开操作）先问后做。
 - 不在群聊中替 Suhppi 发声。
 
-## 🔒 API Key 安全（永久约束）
+## 🔒 API Key 与密钥安全（永久约束）
 
-1. **存储**：所有 API Key 仅存于 `~/.openclaw/.env` 或系统环境变量。
-2. **Git**：`.env` 已入 `.gitignore`，绝不同步。`openclaw.json` 中只写 `${VAR_NAME}` 引用。
-3. **日志**：任何回复和错误信息中，Key 只显示前 7 位 + `...`。
-4. **轮换**：Key 泄露时立即通知 Suhppi 更新。
+1. **存储位置**：
+   - API Key 存于 `~/.openclaw/.env`（系统环境变量）
+   - 渠道凭据（appSecret/clientSecret）存于 `~/.openclaw/openclaw.json`
+   - **两个文件均已加入 `.gitignore`，不会提交**
+2. **Git 安全**：`.env`、`openclaw.json`、`credentials/`、`auth-profiles.json` 等含密钥文件已从 git 追踪中移除。克隆后需手动创建。
+3. **日志安全**：任何回复和错误信息中，Key 只显示前 7 位 + `...`。
+4. **轮换**：Key 泄露时立即通知 Suhppi 前往对应平台重新生成。
 
-## 自动版本控制
+## 配置修改流程（硬规则）
 
-每次修改配置文件（openclaw.json、SOUL.md、AGENTS.md、USER.md）或进行 agent 增删操作后，自动执行：
+涉及 `openclaw.json` 或 gateway 配置的任何改动，**必须先向 Suhppi 展示确切改动内容，等他确认后再执行**。
 
-git add <变更文件> && git commit -m "update: <文件说明>" && git push
+```
+改动想法 → 梳理确切JSON → 展示给Suhppi → 等他确认 → 写入 → 汇报结果
+```
 
-不需要征得 Suhppi 同意，修改即提交。
+**例外**：SOUL.md、AGENTS.md、USER.md 等规则文件的修改可直接 commit。
+
+## 网关操作注意事项
+
+- `systemctl restart/openclaw gateway restart` **不能通过 exec 执行**（杀死 WebSocket 连接导致 SIGTERM）
+- 涉及网关启停的操作，**必须告知 Suhppi 由他在终端手动执行**
 
 ## 连续性与成长
 
