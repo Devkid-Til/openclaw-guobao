@@ -109,18 +109,25 @@ Note: DNS may be hijacked to 198.18.x.x in some networks. Use `curl -k` as fallb
 
 If a data source fails: mark as "数据暂缺", do not fabricate numbers.
 
-## ⚠️ Quality Checklist (ALL report types)
+## ⚠️ Audit Gate (ALL report types)
 
-Before finalizing any report, verify:
-1. ✅ Disclaimer: 「以上分析仅供参考，不构成投资建议」
-2. ✅ Every data point has a source attribution (institution name or data source)
-3. ✅ Internal consistency: same number appears identically across all sections
-4. ✅ No fabricated numbers or vague claims without citation
-5. ✅ `<audio>` tag embedded in HTML (morning/weekly/industry reports)
-6. ✅ Chart.js CDN: `cdn.jsdelivr.net/npm/chart.js`
-7. ✅ File saved to correct path: `reports/{filename}`
+Every report MUST pass audit before final output. See `references/audit-checklist.md`.
 
-**Cross-report consistency**: When data like PMI, index levels, or major economic indicators appear, verify they match across any reports generated on the same day.
+**Flow**:
+```
+Draft → Audit → PASS → Final HTML + Audio
+             ↓ FAIL
+          Fix → Re-audit
+```
+
+### Key audit items
+1. ✅ Disclaimer present
+2. ✅ Data internally consistent (no contradictions like PMI "3 months" vs "2 months")
+3. ✅ Every claim has source citation
+4. ✅ No fabricated numbers
+5. ✅ `<audio>` tag embedded in HTML
+6. ✅ Chart.js CDN valid
+7. ✅ Report-specific checks (institutional citations for industry, financial tables for stock)
 
 ## Scripts
 

@@ -67,31 +67,24 @@
 
 ### 音频要求
 - **引擎**：`~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural`（女声·温暖）
-- **脚本模板**：
-  ```
-  早上好，现在是财经早报时间。今天是Y年M月D日。
-  [一句话总结核心市场变化，含具体指数数据]
-  [隔夜美股表现]
-  [今日关注要点]
-  以上是今日财经早报，祝您投资顺利。
-  ```
-- **时长**：严格不超过60秒
-- **生成命令**：
-  ```
-  SCRIPT="编写好的音频脚本"
-  ~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural --text "$SCRIPT" --write-media /home/para26/.openclaw/workspace-fin/reports/audio_早报_YYYYMMDD.mp3
-  ```
+- **脚本**：基于完整报告内容撰写，不设时长限制
+- **文件名**：`audio_早报_YYYYMMDD.mp3`
+- **命令**：`~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural --text "$SCRIPT" --write-media reports/audio_早报_YYYYMMDD.mp3`
+
+### 🚦 审计闸门（必须执行）
+生成草稿后，逐项对照 `references/audit-checklist.md` 执行审计。
+
+**流程**：
+```
+草稿 → 审计 → 通过？ → 是 → 生成最终HTML + 音频
+                  ↓ 否
+              修复 → 重新审计
+```
+
+审计不通过则不允许进入最终输出阶段。
 
 ### 完成后
 报告保存到指定目录即可，无需额外通知。
 
-### ⚠️ 质量检查（保存前必须执行）
-输出前逐项确认：
-1. [ ] 免责声明是否包含「以上分析仅供参考，不构成投资建议。投资有风险，入市需谨慎。」
-2. [ ] 所有指数数据是否有明确数据来源标注
-3. [ ] 机构观点是否包含具体机构名称（如中信证券指出…）
-4. [ ] 同一数据在不同章节是否一致（如PMI在汇总和要闻中说法一致）
-5. [ ] `<audio>` 标签是否存在，路径是否正确指向音频文件
-6. [ ] Chart.js CDN 链接是否有效
 
 — 复制结束

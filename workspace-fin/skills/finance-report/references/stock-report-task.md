@@ -92,39 +92,21 @@
 > 数据来源：券商研报/财经资讯/公开信息 生成时间：YYYY年MM月DD日
 
 ### 八、音频生成（基于完整报告内容）
-音频脚本必须基于你刚刚写好的完整HTML报告内容生成。
-
-**步骤**：
-1. 先完成HTML报告全部内容的写作
-2. 回顾报告，提取各章节核心要点，撰写完整音频脚本
-3. 运行 edge-tts 生成音频
-
-**脚本涵盖**：
-- 开场语 + 股票名称 + 评级
-- 核心投资逻辑
-- 商业模式与护城河
-- 财务核心数据（营收增速、ROE、现金流）
-- 估值水平
-- 主要风险
-- 结尾语
+音频脚本基于完整报告内容撰写。
 
 **不设时长限制**，以内容完整为准。
-- **引擎**：`~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural`（女声·温暖）
+- **引擎**：`~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural`
 - **文件名**：`audio_个股_[股票代码]_YYYYMMDD.mp3`
-- **命令**：
-  ```bash
-  SCRIPT="你撰写的完整音频脚本"
-  ~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural --text "$SCRIPT" --write-media reports/audio_个股_[股票代码]_YYYYMMDD.mp3
-  ```
+- **命令**：`~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural --text "$SCRIPT" --write-media reports/audio_个股_[股票代码]_YYYYMMDD.mp3`
 
-## 数据获取
-优先 curl 直连 + 公开数据。关键财务数据优先从公开财报提取。
+### 🚦 审计闸门（必须执行）
+生成草稿后，逐项对照 `references/audit-checklist.md` 执行审计。
 
-### ⚠️ 质量检查（输出前必须执行）
-逐项确认：
-1. [ ] 免责声明「以上分析仅供参考，不构成投资建议」
-2. [ ] 所有财务数据标注年份和来源（如「来源：2025年年报」）
-3. [ ] 估值分位数据有对比基准（如「处于近5年XX%分位」）
-4. [ ] 风险点具体，不空泛
-5. [ ] `<audio>` 标签已嵌入HTML底部，路径指向 `audio_个股_[代码]_YYYYMMDD.mp3`
-6. [ ] Chart.js CDN 链接有效
+**流程**：
+```
+草稿 → 审计 → 通过？ → 是 → 生成最终HTML + 音频
+                  ↓ 否
+              修复 → 重新审计
+```
+
+审计不通过则不允许进入最终输出阶段。

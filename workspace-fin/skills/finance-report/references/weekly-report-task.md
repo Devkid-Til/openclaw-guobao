@@ -54,39 +54,21 @@ HTML文件保存到 /home/para26/.openclaw/workspace-fin/reports/ 目录，文�
 音频文件：`audio_周报_YYYYMMDD.mp3`
 
 ### 音频生成（基于完整报告内容）
-音频脚本必须基于你刚刚写好的完整HTML报告内容生成，覆盖报告每个核心章节，不要用预设的简短模板。
-
-**步骤**：
-1. 先完成HTML报告全部内容的写作
-2. 回顾报告，提取各章节核心要点，撰写完整音频脚本
-3. 运行 edge-tts 生成音频
-
-**脚本涵盖**：
-- 开场语
-- 本周市场整体表现（指数数据）
-- 十大热点中精选5-6个最重头的，包含具体数据
-- 研报核心观点引用（含机构名）
-- 投资机会板块推荐（板块名 + 催化剂 + 个股）
-- 风险提示
-- 结尾语
+音频脚本必须基于你刚刚写好的完整HTML报告内容生成，覆盖报告每个核心章节。
 
 **不设时长限制**，以内容完整为准。
-- **引擎**：`~/.local/bin/edge-tts --voice zh-CN-YunyangNeural`（男声·专业）
+- **引擎**：`~/.local/bin/edge-tts --voice zh-CN-YunyangNeural`
 - **文件名**：`audio_周报_YYYYMMDD.mp3`
-- **命令**：
-  ```bash
-  SCRIPT="你撰写的完整音频脚本"
-  ~/.local/bin/edge-tts --voice zh-CN-YunyangNeural --text "$SCRIPT" --write-media /home/para26/.openclaw/workspace-fin/reports/audio_周报_YYYYMMDD.mp3
-  ```
+- **命令**：`~/.local/bin/edge-tts --voice zh-CN-YunyangNeural --text "$SCRIPT" --write-media reports/audio_周报_YYYYMMDD.mp3`
 
-### 完成后
-报告保存到指定目录即可，无需额外通知。
+### 🚦 审计闸门（必须执行）
+生成草稿后，逐项对照 `references/audit-checklist.md` 执行审计。
 
-### ⚠️ 质量检查（输出前必须执行）
-逐项确认：
-1. [ ] 免责声明「以上分析仅供参考，不构成投资建议」
-2. [ ] 所有数据标注来源（机构名/数据源）
-3. [ ] 同一数据在报告各章节中说法一致（重点检查：指数数据、PMI、成交额等）
-4. [ ] 每条断言都有源头引用，无凭空编造
-5. [ ] `<audio>` 标签存在且路径正确
-6. [ ] Chart.js CDN 链接有效
+**流程**：
+```
+草稿 → 审计 → 通过？ → 是 → 生成最终HTML + 音频
+                  ↓ 否
+              修复 → 重新审计
+```
+
+审计不通过则不允许进入最终输出阶段。
