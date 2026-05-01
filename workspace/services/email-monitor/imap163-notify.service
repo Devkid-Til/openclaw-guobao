@@ -6,7 +6,7 @@ Requires=imap163-proxy.service
 [Service]
 Type=simple
 EnvironmentFile=/home/para26/.openclaw/.env
-ExecStart=/home/para26/.local/bin/imap163-notify.py
+ExecStart=/home/para26/.openclaw/workspace/scripts/email-monitor/imap163-notify.py
 Restart=on-failure
 RestartSec=10
 

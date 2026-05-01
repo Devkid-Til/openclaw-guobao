@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=/home/para26/.local/bin/imap163-proxy.py 11433
+ExecStart=/home/para26/.openclaw/workspace/scripts/email-monitor/imap163-proxy.py 11433
 Restart=on-failure
 RestartSec=5
 
