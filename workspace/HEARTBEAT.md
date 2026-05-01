@@ -1,9 +1,19 @@
-```markdown
-# Keep this file empty (or with only comments) to skip heartbeat API calls.
+# Heartbeat Tasks
 
-# Add tasks below when you want the agent to check something periodically.
+## 📧 邮件检查
+
+检查 dev163 邮箱是否有新未读邮件，有则总结告知 Suhppi。
+
+```
+himalaya envelope list --page-size 5
 ```
 
-## Related
+**注意**：163 邮箱需本地代理（imap163-proxy.service），代理如未启动先拉起。
 
-- [Heartbeat config](/gateway/config-agents)
+## 🔮 代理保活
+
+如 `imap163-proxy.service` 未运行则启动它。
+
+---
+
+Cron 定时任务也配置了 `email-check-dev163`（每30分钟），与心跳互补。
