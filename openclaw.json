@@ -20,27 +20,38 @@
       },
       {
         "id": "dev",
-        "name": "dev",
         "workspace": "/home/para26/.openclaw/workspace-dev",
         "agentDir": "/home/para26/.openclaw/agents/dev/agent"
       },
       {
         "id": "life",
-        "name": "life",
         "workspace": "/home/para26/.openclaw/workspace-life",
         "agentDir": "/home/para26/.openclaw/agents/life/agent"
       },
       {
         "id": "fin",
-        "name": "fin",
         "workspace": "/home/para26/.openclaw/workspace-fin",
         "agentDir": "/home/para26/.openclaw/agents/fin/agent"
       },
       {
         "id": "scrubber",
-        "name": "scrubber",
         "workspace": "/home/para26/.openclaw/workspace-scrubber",
         "agentDir": "/home/para26/.openclaw/agents/scrubber/agent"
+      },
+      {
+        "id": "feishu",
+        "workspace": "/home/para26/.openclaw/workspace-feishu",
+        "agentDir": "/home/para26/.openclaw/agents/feishu/agent"
+      },
+      {
+        "id": "qqbot",
+        "workspace": "/home/para26/.openclaw/workspace-qqbot",
+        "agentDir": "/home/para26/.openclaw/agents/qqbot/agent"
+      },
+      {
+        "id": "weixin",
+        "workspace": "/home/para26/.openclaw/workspace-weixin",
+        "agentDir": "/home/para26/.openclaw/agents/weixin/agent"
       }
     ]
   },
@@ -271,5 +282,39 @@
     "openclaw-weixin": {
       "channelConfigUpdatedAt": "2026-05-01T07:05:25.672Z"
     }
+  },
+  "bindings": [
+    {
+      "agentId": "feishu",
+      "match": {
+        "channel": "feishu",
+        "peer": {
+          "kind": "direct"
+        }
+      }
+    },
+    {
+      "agentId": "qqbot",
+      "match": {
+        "channel": "qqbot",
+        "peer": {
+          "kind": "direct"
+        }
+      }
+    },
+    {
+      "agentId": "weixin",
+      "match": {
+        "channel": "openclaw-weixin",
+        "peer": {
+          "kind": "direct"
+        }
+      }
+    }
+  ],
+  "skills": {
+    "dirs": [
+      "/home/para26/.openclaw/workspace-fin/skills"
+    ]
   }
 }
