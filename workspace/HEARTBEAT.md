@@ -1,19 +1,12 @@
 # Heartbeat Tasks
 
-## 📧 邮件检查
+## 📧 邮件监控保活
 
-检查 dev163 邮箱是否有新未读邮件，有则总结告知 Suhppi。
-
-```
-himalaya envelope list --page-size 5
-```
-
-**注意**：163 邮箱需本地代理（imap163-proxy.service），代理如未启动先拉起。
-
-## 🔮 代理保活
-
-如 `imap163-proxy.service` 未运行则启动它。
+邮件由 `imap163-notify.service` 实时监控，新邮件自动微信推送。
+如发现服务未运行则尝试拉起。
 
 ---
 
-Cron 定时任务也配置了 `email-check-dev163`（每30分钟），与心跳互补。
+**服务列表**：
+- `imap163-proxy.service` — 163 IMAP 代理（端口 11433）
+- `imap163-notify.service` — 新邮件通知推送
