@@ -226,32 +226,16 @@
     }
   },
   "wizard": {
-    "lastRunAt": "2026-05-01T04:43:21.648Z",
+    "lastRunAt": "2026-05-01T04:52:34.794Z",
     "lastRunVersion": "2026.4.27",
     "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-01T04:43:21.909Z"
+    "lastTouchedAt": "2026-05-01T04:52:35.246Z"
   },
   "env": {
     "vars": {}
-  },
-  "channels": {
-    "feishu": {
-      "enabled": true,
-      "defaultAccount": "default",
-      "accounts": {
-        "default": {
-          "appId": "${FEISHU_APP_ID}",
-          "appSecret": "${FEISHU_APP_SECRET}",
-          "encryptKey": "${FEISHU_ENCRYPT_KEY}",
-          "verificationToken": "${FEISHU_VERIFICATION_TOKEN}"
-        }
-      },
-      "dmPolicy": "pairing",
-      "groupPolicy": "allowlist"
-    }
   }
 }
