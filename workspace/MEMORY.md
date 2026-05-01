@@ -100,3 +100,13 @@ Suhppi 对此非常在意，已经反复强调过。这次记死了，不再犯�
 3. **Git 提交后立即 push** — 不允许本地 commit 堆积
 
 Suhppi 明确表态："任何人不可动摇，包括我。"
+
+## 🚨 硬教训7：代码变更必须 Git 版本控制 + 更新 README（2026-05-01）
+
+Suhppi 明确要求：**所有 agent 的所有代码/脚本/配置变更，必须推送到 Git 做版本控制，同时更新 README 说明功能和配置方法。**
+
+具体要求：
+1. 新增/修改代码（.py、.sh、systemd service 等）→ `git add + commit + push`
+2. 同时更新 `README.md`：功能说明 + 配置/安装指南 + 安全规范
+3. 含密钥的文件绝不加入 Git 追踪（.env、openclaw.json 等）
+4. 此规则写入 AGENTS.md 和 SOUL.md 作为全局硬约束

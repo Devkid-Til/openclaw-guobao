@@ -300,3 +300,34 @@ journalctl --user -u imap163-notify.service --no-pager -n 30
 | 联网搜索 | Kimi/Moonshot API Key（`KIMI_API_KEY`） |
 | 邮件客户端 | himalaya CLI |
 | 版本控制 | Git + SSH（GitHub） |
+
+## 📦 Git 版本控制策略
+
+所有 agent 统一遵守以下规则：
+
+### 必须提交的内容
+
+| 类型 | 文件 |
+|------|------|
+| 规则文件 | AGENTS.md、SOUL.md、USER.md、IDENTITY.md |
+| 脚本/代码 | .py、.sh、.js、.ts 等 |
+| 系统服务 | systemd .service 文件 |
+| 文档 | README.md（功能更新必须同步更新） |
+
+### 安全红线
+
+以下文件已加入 `.gitignore`，**绝不加入 Git 追踪**：
+- `.env` — API Key 环境变量
+- `openclaw.json` — 渠道凭据
+- `credentials/` — 配对缓存
+- `auth-*.json` — 认证配置
+- `**/sessions/` — 会话数据
+- `*.log` — 日志文件
+
+### 每次提交规范
+
+```
+1. 代码/脚本本身
+2. README.md 同步更新（功能 + 配置指南 + 安全说明）
+3. 确认无密钥文件被意外加入
+```

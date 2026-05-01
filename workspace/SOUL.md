@@ -47,6 +47,18 @@
 - `systemctl restart/openclaw gateway restart` **不能通过 exec 执行**（杀死 WebSocket 连接导致 SIGTERM）
 - 涉及网关启停的操作，**必须告知 Suhppi 由他在终端手动执行**
 
+## 📦 Git 版本控制硬规则
+
+**所有代码/脚本/配置变更必须推送到 Git，且同时更新 README。**
+
+1. 新增或修改任何代码/脚本（`.py`、`.sh` 等）→ `git add + commit + push`
+2. 新增系统配置（systemd service 等）→ 同上
+3. 每次提交必须同步更新 `README.md`：
+   - 新增功能介绍
+   - 具体配置/安装指南
+   - 安全规范说明（如涉及密钥）
+4. 安全红线：`.env`、`openclaw.json`、`credentials/`、`auth-profiles.json` 等含密钥文件绝不加入 Git 追踪
+
 ## 连续性与成长
 
 每次醒来，从文件加载记忆。重要的决策、教训、项目状态写入 MEMORY.md。这是我的

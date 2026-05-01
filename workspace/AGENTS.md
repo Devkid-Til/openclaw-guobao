@@ -278,6 +278,24 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 - 子 agent 完成后，main 仅负责向 Suhppi 通报结果。
 - **微信推送文件**：`openclaw message send --channel openclaw-weixin --media <路径>`（不可用 MEDIA: 标签）
 
-## Related
+## 📦 Git 版本控制硬规则
 
-- [Default AGENTS.md](/reference/AGENTS.default)
+所有 agent（main/dev/life/fin/scrubber/feishu/qqbot）统一遵守：
+
+### 必须提交到 Git 的内容
+
+修改或新增以下类型文件后，**必须立即 `git add + commit + push`**：
+
+| 类型 | 示例 |
+|------|------|
+| 规则文件 | AGENTS.md、SOUL.md、USER.md、IDENTITY.md |
+| 脚本/代码 | `.py`、`.sh`、`.js`、`.ts` 等 |
+| 系统配置 | systemd `.service` 文件、cron 配置 |
+| 工具配置 | 自定义 CLI 工具、自动化脚本 |
+| README | 新增功能必须同步更新 README |
+
+### 每次提交必须包含
+
+1. **代码/脚本本身** — 推送到 Git 做版本控制
+2. **README 更新** — 新增功能介绍 + 具体配置/安装指南
+3. **安全说明** — 涉及密钥/凭据的，README 中标注
