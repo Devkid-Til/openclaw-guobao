@@ -250,8 +250,7 @@
             "provider": "env",
             "id": "FEISHU_APP_SECRET"
           },
-          "verificationToken": "${FEISHU_VERIFICATION_TOKEN}",
-          "encryptKey": "${FEISHU_ENCRYPT_KEY}"
+          "verificationToken": "${FEISHU_VERIFICATION_TOKEN}"
         }
       },
       "dmPolicy": "pairing",
