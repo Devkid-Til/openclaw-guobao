@@ -1,4 +1,4 @@
-# MEMORY.md — 果宝的长时记忆
+# MEMORY.md — 元一的长时记忆
 
 ## 🚨 硬教训：话题路由不可绕过（2026-05-01）
 
@@ -18,3 +18,13 @@
 1. 先将所有需要的环境变量写入 `.env`
 2. 确认 `source .env && echo $VAR` 能正确输出
 3. 再更新 openclaw.json 引用它们
+
+## 📎 微信通道发文件
+
+微信通道不支持回复中的 `MEDIA:` 标签，推送文件必须通过 CLI：
+
+```
+openclaw message send --channel openclaw-weixin --target "o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat" --message "说明" --media "文件路径"
+```
+
+用户微信 ID 常量（所有 agent 共用）：`o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat`
