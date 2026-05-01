@@ -238,12 +238,25 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 
 ## 搜索方案
 
-- **首选**：`web_search`（Kimi AI 搜索，有实时性问题——Kimi 知识库有时效滞后，可能把当前时间的信息误判为"未来数据"）
-- **降级策略**：
-  1. 如果 web_search 返回的内容不可靠（实时性不足、abort 等），自动降级
-  2. 降级用 exec + python 通过 DuckDuckGo 直接抓取实时搜索结果
-  3. 或直接用当前模型的知识（如果模型有相关信息）
-- web_fetch 不可用（国内财经站点全部被墙），不作为降级选项
+### 实时财经数据
+- **首选**：`exec + curl` 直连财经 API（Sina JS / 东方财富 / 财联社等）
+- 具体数据源见 fin 工作区的 `skills/finance-report/references/data-sources.md`
+- 这是最快最准的获取路径
+
+### 非财经类通用搜索
+- **首选**：`web_search`（Kimi AI 搜索，有实时性问题，注意交叉验证）
+- **降级**：`exec + DuckDuckGo` 抓取实时搜索结果
+- **兜底**：模型自身知识
+- web_fetch 不可用（国内站点全部被墙），不作为降级选项
+
+### 关键区别
+| 场景 | 用什么 | 原因 |
+|------|--------|------|
+| 查股价/指数/板块 | exec + curl 直连 API | 实时、稳定、无墙 |
+| 查新闻/公告 | exec + curl 抓财联社 | 速度快于搜索 |
+| 查公司基本面 | exec + curl 调东方财富 API | 结构化数据 |
+| 通用知识问答 | web_search（Kimi） | 省事，AI 总结 |
+| Kimi 翻车时 | exec + DuckDuckGo | 实时兜底 |
 - 降级自动执行，无需人工干预。
 
 ## 子 Agent 路由
