@@ -53,3 +53,6 @@ workspace-dev/
 workspace-fin/
 workspace-life/
 workspace-scrubber/
+
+# Runtime SQLite (Feishu, etc.)
+memory/
