@@ -51,7 +51,20 @@
 
 ### 保存
 HTML文件保存到 /home/para26/.openclaw/workspace-fin/reports/ 目录，文件名：`weekly_report_YYYYMMDD.html`
-音频非必需，本次不强制生成。
+音频文件：`audio_周报_YYYYMMDD.mp3`
+
+### 音频要求
+- **引擎**：`~/.local/bin/edge-tts --voice zh-CN-YunyangNeural`（男声·专业）
+- **脚本模板**：
+  本周财经热点与投资机会汇总。本周A股[一句话描述市场表现]。
+  热点方面：[精选2个最重磅热点]。
+  投资机会方面：建议关注[板块1]、[板块2]。
+  以上是本周财经周报，祝您投资顺利。
+- **时长**：严格不超过90秒
+- **生成命令**：
+  ```
+  ~/.local/bin/edge-tts --voice zh-CN-YunyangNeural --text "$SCRIPT" --write-media /home/para26/.openclaw/workspace-fin/reports/audio_周报_YYYYMMDD.mp3
+  ```
 
 ### 完成后
 报告保存到指定目录即可，无需额外通知。

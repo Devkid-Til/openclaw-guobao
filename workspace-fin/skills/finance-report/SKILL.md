@@ -57,6 +57,21 @@ curl (API直连) → 原始数据 → 解析 → 模板填充 → HTML + MP3
                  数据暂缺标注
 ```
 
+## Audio Generation
+
+All four report types generate audio via Edge-TTS:
+
+| Report | Voice | Duration | File Pattern |
+|--------|-------|----------|-------------|
+| Daily Morning | XiaoxiaoNeural (Female, Warm) | ≤60s | `audio_早报_YYYYMMDD.mp3` |
+| Weekly | YunyangNeural (Male, Professional) | ≤90s | `audio_周报_YYYYMMDD.mp3` |
+| Industry | YunyangNeural (Male, Professional) | ≤90s | `audio_行业_[行业名]_YYYYMMDD.mp3` |
+| Stock | XiaoxiaoNeural (Female, Warm) | ≤90s | `audio_个股_[股票代码]_YYYYMMDD.mp3` |
+
+**Audio script must be concise**: write the script first, then feed to edge-tts. If the generated audio sounds incomplete (cut off), shorten the script and regenerate.
+
+Command: `~/.local/bin/edge-tts --voice zh-CN-{Voice} --text "$SCRIPT" --write-media reports/{file}`
+
 ## Data Sources (priority order)
 
 1. **Global indices**: Sina JS API `hq.sinajs.cn` (Referer required)

@@ -91,5 +91,18 @@
 > 以上分析仅供参考，不构成投资建议。投资有风险，入市需谨慎。
 > 数据来源：券商研报/财经资讯/公开信息 生成时间：YYYY年MM月DD日
 
+### 八、音频（个股报告播报）
+- **引擎**：`~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural`（女声·温暖）
+- **脚本模板**：
+  ```
+  [股票简称]投资分析报告。评级：[评级]。核心逻辑：[关键一句话]。主要风险：[最核心风险]。
+  ```
+- **时长**：严格不超过90秒
+- **文件名**：`audio_个股_[股票代码]_YYYYMMDD.mp3`
+- **生成命令**：
+  ```
+  ~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural --text "$SCRIPT" --write-media reports/audio_个股_[股票代码]_YYYYMMDD.mp3
+  ```
+
 ## 数据获取
 优先 curl 直连 + 公开数据。关键财务数据优先从公开财报提取。

@@ -66,9 +66,21 @@
 - 底部嵌入 <audio> 标签指向音频文件
 
 ### 音频要求
-- 用 edge-tts 生成，声音选择 zh-CN-XiaoxiaoNeural（女声）
-- 内容：开场语 + 一句话总结核心数据，不超过60秒
-- 确保 edge-tts 命令行可用：~/.local/bin/edge-tts
+- **引擎**：`~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural`（女声·温暖）
+- **脚本模板**：
+  ```
+  早上好，现在是财经早报时间。今天是Y年M月D日。
+  [一句话总结核心市场变化，含具体指数数据]
+  [隔夜美股表现]
+  [今日关注要点]
+  以上是今日财经早报，祝您投资顺利。
+  ```
+- **时长**：严格不超过60秒
+- **生成命令**：
+  ```
+  SCRIPT="编写好的音频脚本"
+  ~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural --text "$SCRIPT" --write-media /home/para26/.openclaw/workspace-fin/reports/audio_早报_YYYYMMDD.mp3
+  ```
 
 ### 完成后
 报告保存到指定目录即可，无需额外通知。

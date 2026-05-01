@@ -82,5 +82,18 @@
 > 以上分析仅供参考，不构成投资建议。投资有风险，入市需谨慎。
 > 数据来源：券商研报/财经资讯/公开信息 生成时间：YYYY年MM月DD日
 
+### 九、音频（行业报告播报）
+- **引擎**：`~/.local/bin/edge-tts --voice zh-CN-YunyangNeural`（男声·专业）
+- **脚本模板**：
+  ```
+  [行业名称]行业分析报告。核心观点：[1-2句核心逻辑]。产业链方面：[关键变化]。建议关注：[重点公司]。
+  ```
+- **时长**：严格不超过90秒
+- **文件名**：`audio_行业_[行业名]_YYYYMMDD.mp3`
+- **生成命令**：
+  ```
+  ~/.local/bin/edge-tts --voice zh-CN-YunyangNeural --text "$SCRIPT" --write-media reports/audio_行业_[行业名]_YYYYMMDD.mp3
+  ```
+
 ## 数据获取
 优先 curl 直连 + 公开数据。如关键数据缺失则标注"数据暂缺"。
