@@ -226,14 +226,14 @@
     }
   },
   "wizard": {
-    "lastRunAt": "2026-05-01T04:31:44.590Z",
+    "lastRunAt": "2026-05-01T04:43:21.648Z",
     "lastRunVersion": "2026.4.27",
     "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-01T04:31:45.048Z"
+    "lastTouchedAt": "2026-05-01T04:43:21.909Z"
   },
   "env": {
     "vars": {}
@@ -244,22 +244,10 @@
       "defaultAccount": "default",
       "accounts": {
         "default": {
-          "appId": "cli_a96dc0b20a78dbb5",
-          "appSecret": {
-            "source": "env",
-            "provider": "env",
-            "id": "FEISHU_APP_SECRET"
-          },
-          "encryptKey": {
-            "source": "env",
-            "provider": "env",
-            "id": "FEISHU_ENCRYPT_KEY"
-          },
-          "verificationToken": {
-            "source": "env",
-            "provider": "env",
-            "id": "FEISHU_VERIFICATION_TOKEN"
-          }
+          "appId": "${FEISHU_APP_ID}",
+          "appSecret": "${FEISHU_APP_SECRET}",
+          "encryptKey": "${FEISHU_ENCRYPT_KEY}",
+          "verificationToken": "${FEISHU_VERIFICATION_TOKEN}"
         }
       },
       "dmPolicy": "pairing",
