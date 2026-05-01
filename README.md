@@ -212,10 +212,91 @@ main (智能调度器) ──┬── dev      (嵌入式/AI/机器人/无人�
 
 ---
 
+## 📧 163 邮件通知系统
+
+实时监控 163 邮箱，新邮件自动推送到微信。
+
+### 监控范围
+
+| 邮箱 | 用途 |
+|------|------|
+| `shijiaqi_develop@163.com` | 开发邮箱 |
+| `shijiaqi_self@163.com` | 个人邮箱 |
+| `shijiaqi_inv@163.com` | 投资邮箱 |
+
+### 架构
+
+```
+imap163-proxy.service        imap163-notify.service
+(163 IMAP 透明代理)          (新邮件监控推送)
+     │                              │
+     ├── localhost:11433             ├── 每 30s 轮询 UNSEEN
+     │   (代理 163 IMAP)             ├── 解析附件列表
+     │   (注入 ID 命令)              ├── 下载附件文件
+     │                              └── 推送微信通知 + 文件
+     │
+     └── 解决 Coremail 认证问题      └── 依赖 imap163-proxy.service
+```
+
+### 安装
+
+```bash
+# 1. 确保 himalaya 已安装
+himalaya --version
+
+# 2. 复制脚本
+cp imap163-proxy.py imap163-notify.py ~/.local/bin/
+chmod +x ~/.local/bin/imap163-*.py
+
+# 3. 复制 systemd 服务
+cp imap163-proxy.service imap163-notify.service ~/.config/systemd/user/
+
+# 4. 启动服务
+systemctl --user daemon-reload
+systemctl --user start imap163-proxy.service
+systemctl --user start imap163-notify.service
+
+# 5. 设置开机自启
+systemctl --user enable imap163-proxy.service
+systemctl --user enable imap163-notify.service
+```
+
+### 推送模板
+
+新邮件推送遵循 `email-notify-template.md` 格式：
+
+```
+📩 **shijiaqi_develop@163.com** 新邮件
+发件人：张三 <zhangsan@example.com>
+主题：邮件标题
+时间：05-01 23:15
+
+邮件正文完整内容...
+
+📎 附件(1个)：文件名称.pptx
+```
+
+有附件时，附件文件会逐个通过微信 `--media` 推送原文件。
+
+### 维护
+
+服务状态检查：
+
+```bash
+systemctl --user status imap163-proxy.service
+systemctl --user status imap163-notify.service
+
+# 查看推送日志
+journalctl --user -u imap163-notify.service --no-pager -n 30
+```
+
+如需修改监控邮箱列表或推送目标，编辑 `~/.local/bin/imap163-notify.py` 中的 `ACCOUNTS` 和 `WECHAT_TARGET` 常量，然后重启服务。
+
 ## 依赖
 
 | 功能 | 依赖 |
 |---|---|
 | 对话模型 | DeepSeek API Key（`DEEPSEEK_API_KEY`） |
 | 联网搜索 | Kimi/Moonshot API Key（`KIMI_API_KEY`） |
+| 邮件客户端 | himalaya CLI |
 | 版本控制 | Git + SSH（GitHub） |
