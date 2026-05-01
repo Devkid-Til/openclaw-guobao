@@ -238,9 +238,11 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 
 ## 搜索方案
 
-- **首选**：`web_search`（AI 综合答案）
-- **降级**：`web_fetch` 直接抓取网页
-- **注意**：`web_search` 当前使用 Kimi 搜索，但 `KIMI_API_KEY` 返回 401，实际不可用。当前主要依赖 `web_fetch`。
+- **首选**：`web_search`（Kimi AI 搜索，有实时性问题——Kimi 知识库有时效滞后，可能把当前时间的信息误判为"未来数据"）
+- **降级策略**：
+  1. 如果 web_search 返回的内容明显判定当前信息为"虚假/未来"，自动降级到 web_fetch
+  2. web_fetch 不可用时，用 exec + python 通过 DuckDuckGo 直接抓取搜索结果
+  3. 或直接用当前模型的知识（如果模型有相关信息）
 - 降级自动执行，无需人工干预。
 
 ## 子 Agent 路由

@@ -33,6 +33,17 @@
 
 ## 🚨 硬教训3：查文件路径必须先解析软链接（2026-05-01）
 
+## 🧠 技术决策：Kimi 搜索实时性降级方案（2026-05-01）
+
+问题：Kimi 知识库滞后，把 2026 年的真实信息误判为"未来虚假数据"。
+
+决策：不切换搜索提供商。降级链路：
+```
+web_search（Kimi） → web_fetch → exec + DuckDuckGo 抓取 → 模型自身知识
+```
+降级自动触发，不需人工干预。已写入 AGENTS.md。
+
+
 Suhppi 把 MEMORY.md 通过软链接和 main 共享。我在检查文件是否存在时，直接用 `~/MEMORY.md` 去查（即 `/home/para26/MEMORY.md`），而实际链接目标解析后是 `/home/para26/.openclaw/workspace/MEMORY.md`。
 
 查错路径 → 以为文件不存在 → write 覆盖了原内容。
