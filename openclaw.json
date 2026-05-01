@@ -237,5 +237,25 @@
   },
   "env": {
     "vars": {}
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "defaultAccount": "default",
+      "accounts": {
+        "default": {
+          "appId": "${FEISHU_APP_ID}",
+          "appSecret": {
+            "source": "env",
+            "provider": "env",
+            "id": "FEISHU_APP_SECRET"
+          },
+          "verificationToken": "${FEISHU_VERIFICATION_TOKEN}",
+          "encryptKey": "${FEISHU_ENCRYPT_KEY}"
+        }
+      },
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist"
+    }
   }
 }
