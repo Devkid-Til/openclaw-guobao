@@ -41,12 +41,14 @@
       },
       {
         "id": "feishu",
-        "workspace": "/home/para26/.openclaw/workspace-feishu",
+        "name": "feishu",
+        "workspace": "/home/para26/.openclaw/workspace/feishu",
         "agentDir": "/home/para26/.openclaw/agents/feishu/agent"
       },
       {
         "id": "qqbot",
-        "workspace": "/home/para26/.openclaw/workspace-qqbot",
+        "name": "qqbot",
+        "workspace": "/home/para26/.openclaw/workspace/qqbot",
         "agentDir": "/home/para26/.openclaw/agents/qqbot/agent"
       }
     ]
@@ -91,6 +93,10 @@
     "web": {
       "search": {
         "provider": "kimi",
+        "enabled": true,
+        "openaiCodex": {}
+      },
+      "fetch": {
         "enabled": true
       }
     },
@@ -239,14 +245,14 @@
     }
   },
   "wizard": {
-    "lastRunAt": "2026-05-01T05:35:20.964Z",
+    "lastRunAt": "2026-05-01T09:47:44.497Z",
     "lastRunVersion": "2026.4.27",
     "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-01T05:35:21.277Z"
+    "lastTouchedAt": "2026-05-01T09:47:44.921Z"
   },
   "env": {
     "vars": {}
@@ -273,27 +279,29 @@
       "clientSecret": "P2gKzfL2jR9sbL5qcOBymaPE4uldVOHB"
     }
   },
-  "multiAgent": {
-    "bindings": [
-      {
-        "agentId": "feishu",
-        "match": {
-          "channel": "feishu"
-        }
-      },
-      {
-        "agentId": "qqbot",
-        "match": {
-          "channel": "qqbot"
-        }
+  "bindings": [
+    {
+      "type": "route",
+      "agentId": "feishu",
+      "match": {
+        "channel": "feishu",
+        "accountId": "default"
       }
-    ]
-  },
+    },
+    {
+      "type": "route",
+      "agentId": "qqbot",
+      "match": {
+        "channel": "qqbot",
+        "accountId": "default"
+      }
+    }
+  ],
   "skills": {
-    "load": {
-      "extraDirs": [
-        "/home/para26/.openclaw/workspace-fin/skills"
-      ]
+    "entries": {
+      "sag": {
+        "apiKey": "aXdUbzdabExMaEo0UnhYT0hQVklTc1gwZUhDai1JUzA6UFVXdTJOa3JTZEF3emxEOWZhRUU5cg=="
+      }
     }
   }
 }
