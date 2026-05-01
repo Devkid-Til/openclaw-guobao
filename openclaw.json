@@ -57,7 +57,7 @@
       "allowedOrigins": [
         "http://localhost:18789",
         "http://127.0.0.1:18789",
-	"http://10.211.*:18789"
+        "http://10.211.*:18789"
       ]
     },
     "nodes": {
@@ -81,10 +81,7 @@
     "web": {
       "search": {
         "provider": "kimi",
-        "enabled": true,
-        "kimi": {
-          "apiKey": "${KIMI_API_KEY}"
-        }
+        "enabled": true
       }
     },
     "agentToAgent": {
@@ -229,14 +226,14 @@
     }
   },
   "wizard": {
-    "lastRunAt": "2026-04-30T10:44:59.973Z",
+    "lastRunAt": "2026-05-01T00:10:32.177Z",
     "lastRunVersion": "2026.4.27",
-    "lastRunCommand": "onboard",
+    "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-04-30T11:50:19.349Z"
+    "lastTouchedAt": "2026-05-01T00:10:32.282Z"
   },
   "env": {
     "vars": {}
