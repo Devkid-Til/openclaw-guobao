@@ -41,9 +41,9 @@ ACCOUNTS = {
 }
 
 ACCOUNT_LABELS = {
-    "dev163":  "邮箱1",
-    "self163": "邮箱2",
-    "inv163":  "邮箱3",
+    "dev163":  "shijiaqi_develop@163.com",
+    "self163": "shijiaqi_self@163.com",
+    "inv163":  "shijiaqi_inv@163.com",
 }
 
 # ---------- MIME helpers ----------
