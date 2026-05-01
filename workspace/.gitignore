@@ -1,2 +1,15 @@
+# ===== 密钥 / 凭据（含明文 appSecret/clientSecret/apiKey）=====
 .env
-.env.systemd
+.env.*
+credentials/
+agents/main/agent/auth-profiles.json
+agents/main/agent/auth-state.json
+openclaw.json
+openclaw.json.clobbered.*
+
+# ===== 系统生成文件 =====
+*.swp
+*.bak
+cron/
+flows/
+subagents/

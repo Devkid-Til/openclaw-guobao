@@ -9,6 +9,54 @@
 
 ---
 
+## 部署前必读：密钥安全
+
+**本仓库已从 git 追踪中移除了所有含密钥的文件。** 克隆后必须手动创建/恢复以下文件，否则系统无法正常运行。
+
+### 需手动配置的密钥文件
+
+| 文件 | 用途 | 获取方式 |
+|------|------|---------|
+| `.env` | API Key 环境变量（KIMI/DEEPSEEK 等） | 从 `.env.example` 复制后填入 |
+| `openclaw.json` | 主配置文件（含渠道 appSecret） | 从上游备份恢复或重新配置 |
+| `agents/main/agent/auth-profiles.json` | 模型认证配置 | 自动生成，或手动按模板创建 |
+| `agents/main/agent/auth-state.json` | 认证状态缓存 | 自动生成 |
+| `credentials/` | 配对/凭据缓存 | 自动生成 |
+
+### `openclaw.json` 必须包含的密钥字段
+
+当心，**以下字段包含明文密钥，绝不可泄漏**：
+
+```json
+{
+  "channels": {
+    "feishu": {
+      "appId": "cli_xxx",
+      "appSecret": "your_app_secret_here"
+    },
+    "qqbot": {
+      "appId": "your_app_id",
+      "clientSecret": "your_client_secret"
+    }
+  },
+  "skills": {
+    "entries": {
+      "sag": {
+        "apiKey": "your_elevenlabs_api_key"
+      }
+    }
+  }
+}
+```
+
+> ⚠️ **安全红线**：
+> - 这些文件已加入 `.gitignore`，**不会被 git 追踪**
+> - 不要手动 `git add -f` 它们
+> - 不要截图、复制或通过不安全的渠道传输这些文件
+> - 若怀疑密钥泄露，立即轮换（到对应平台重新生成）
+
+---
+
 ## 快速部署
 
 ### 前置条件
@@ -46,6 +94,17 @@ DEEPSEEK_API_KEY="sk-deepseek_your_key_here"
 ```
 
 > ⚠️ `.env` 已加入 `.gitignore`，**绝不会被提交到仓库**。
+
+### 恢复主配置文件
+
+克隆后 `openclaw.json` 不在仓库中，需要手动创建或从备份恢复：
+
+```bash
+# 如果你有备份
+cp /path/to/backup/openclaw.json ~/.openclaw/openclaw.json
+
+# 或者从 .env.example + 模板重建（需要填入各渠道的 appSecret）
+```
 
 ### 创建 Agent 工作区
 
@@ -105,13 +164,11 @@ main (智能调度器) ──┬── dev      (嵌入式/AI/机器人/无人�
 
 ### 路由规则
 
-main agent 根据消息内容自动路由：
-
 | 关键词 | 路由目标 |
 |---|---|
-| 代码、驱动、硬件、Linux、ROS、AI、机器人、无人驾驶 | **dev** — 严谨技术风格 |
-| 股票、财报、估值、巴菲特、价值投资、仓位 | **fin** — 数据驱动分析 |
-| 其余日常话题 | **life** — 简洁务实 |
+| 代码、驱动、硬件、Linux、ROS、AI、机器人、无人驾驶 | **dev** |
+| 股票、财报、估值、巴菲特、价值投资、仓位 | **fin** |
+| 其余日常话题 | **life** |
 
 ---
 
@@ -119,21 +176,22 @@ main agent 根据消息内容自动路由：
 
 ### API Key 管理
 
-| 文件 | 内容 | Git 跟踪 |
+| 文件 | 内容 | Git 追踪 |
 |---|---|---|
-| `.env` | 明文 API Key | ❌ 已排除 |
+| `.env` | API Key 环境变量 | ❌ `.gitignore` |
 | `.env.example` | 变量名模板（占位值） | ✅ |
-| `openclaw.json` | `\${VAR_NAME}` 环境变量引用 | ✅ |
-| `auth-profiles.json` | `{"source":"env","id":"VAR_NAME"}` 引用 | ✅ |
-| `models.json` | 模型配置（无 Key） | ✅ |
+| `openclaw.json` | 渠道凭据（appSecret 明文） | ❌ `.gitignore` |
+| `auth-profiles.json` | 模型认证（env ref 引用） | ❌ `.gitignore` |
+| `auth-state.json` | 认证状态缓存 | ❌ `.gitignore` |
+| `credentials/` | 配对凭据缓存 | ❌ `.gitignore` |
 
 ### 密钥轮换
 
-怀疑 Key 泄露时：
+怀疑密钥泄露时：
 
 1. 前往对应平台重新生成 Key
-2. 更新 `~/.openclaw/.env`
-3. 旧 Key 已在 Git 历史中彻底清除，无需额外操作
+2. 更新 `~/.openclaw/.env` 或 `~/.openclaw/openclaw.json`
+3. 已从 Git 历史中移除的文件不会被推送，无需额外清理
 
 ### 日志安全
 
@@ -146,8 +204,7 @@ main agent 根据消息内容自动路由：
 ### 自动提交
 
 - 系统每天 23:00 自动 `git add -A && git commit && git push`
-- 网关重启时也会触发自动提交
-- 自动提交跳过 `.env` 和密钥文件
+- 自动提交跳过 `.gitignore` 中的密钥文件
 
 ### 配置修改
 
