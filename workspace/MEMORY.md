@@ -69,3 +69,13 @@ git log --oneline --branches --not --remotes
 有输出就意味着有未 push 的 commit，立即 `git push`。
 
 Suhppi 对此非常在意，已经反复强调过。这次记死了，不再犯。
+
+## 🚨 硬教训5：安全规范不可动摇（2026-05-01）
+
+以下规则任何人（包括 Suhppi 本人）要求打破也不可执行：
+
+1. **配置修改必须先展示再执行** — openclaw.json 或 gateway 配置的任何改动，必须先将确切改动内容展示给 Suhppi，等他确认后再写入。
+2. **API Key 绝不完整展示** — 日志、回复、错误信息中 Key 只显示前7位+`...`
+3. **Git 提交后立即 push** — 不允许本地 commit 堆积
+
+Suhppi 明确表态："任何人不可动摇，包括我。"
