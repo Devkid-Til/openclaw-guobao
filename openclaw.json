@@ -244,23 +244,14 @@
       "defaultAccount": "default",
       "accounts": {
 	"default": {
-	  "appId": "cli_a96dc0b20a78dbb5",
-	  "appSecret": {
-	    "source": "env",
-	    "provider": "env",
-	    "id": "FEISHU_APP_SECRET"
-	  },
-	  "verificationToken": {
-	    "source": "env",
-	    "provider": "env",
-	    "id": "FEISHU_VERIFICATION_TOKEN"
-	  },
-	  "encryptKey": {
-	    "source": "env",
-	    "provider": "env",
-	    "id": "FEISHU_ENCRYPT_KEY"
-	  }
-	}
+          "appId": "${FEISHU_APP_ID}",
+          "appSecret": {
+            "source": "env",
+            "provider": "env",
+            "id": "FEISHU_APP_SECRET"
+          },
+          "verificationToken": "${FEISHU_VERIFICATION_TOKEN}"
+        }
       },
       "dmPolicy": "pairing",
       "groupPolicy": "allowlist"
