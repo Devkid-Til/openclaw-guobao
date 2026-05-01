@@ -9,6 +9,9 @@
       },
       "model": {
         "primary": "deepseek/deepseek-v4-flash"
+      },
+      "compaction": {
+        "mode": "safeguard"
       }
     },
     "list": [
@@ -215,6 +218,9 @@
       },
       "feishu": {
         "enabled": true
+      },
+      "openclaw-weixin": {
+        "enabled": true
       }
     }
   },
@@ -236,7 +242,7 @@
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-01T05:35:21.277Z"
+    "lastTouchedAt": "2026-05-01T07:05:25.856Z"
   },
   "env": {
     "vars": {}
@@ -261,6 +267,9 @@
       ],
       "appId": "1903931701",
       "clientSecret": "P2gKzfL2jR9sbL5qcOBymaPE4uldVOHB"
+    },
+    "openclaw-weixin": {
+      "channelConfigUpdatedAt": "2026-05-01T07:05:25.672Z"
     }
   }
 }
