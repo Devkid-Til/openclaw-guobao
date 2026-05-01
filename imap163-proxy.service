@@ -1,0 +1,13 @@
+[Unit]
+Description=163 IMAP Proxy (injects ID command for Coremail)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/para26/.local/bin/imap163-proxy.py 11433
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

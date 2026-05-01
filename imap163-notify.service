@@ -1,0 +1,13 @@
+[Unit]
+Description=163 IMAP Mail Notifier (watches for new mail, pushes WeChat notifications)
+After=imap163-proxy.service
+Requires=imap163-proxy.service
+
+[Service]
+Type=simple
+ExecStart=/home/para26/.local/bin/imap163-notify.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
