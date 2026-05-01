@@ -35,15 +35,15 @@ ATTACH_DIR = Path("/tmp/imap163-attachments")
 MAX_BODY_CHARS = 3000
 
 ACCOUNTS = {
-    "dev163":  ("shijiaqi_develop@163.com", "IMAP_DEV163_PASS", "shijiaqi_develop@163.com"),
-    "self163": ("shijiaqi_self@163.com",    "IMAP_SELF163_PASS", "shijiaqi_self@163.com"),
-    "inv163":  ("shijiaqi_inv@163.com",     "IMAP_INV163_PASS", "shijiaqi_inv@163.com"),
+    "dev163":  ("shijiaqi_develop@163.com", os.environ.get("IMAP_DEV163_PASS", ""), "shijiaqi_develop@163.com"),
+    "self163": ("shijiaqi_self@163.com",    os.environ.get("IMAP_SELF163_PASS", ""), "shijiaqi_self@163.com"),
+    "inv163":  ("shijiaqi_inv@163.com",     os.environ.get("IMAP_INV163_PASS", ""), "shijiaqi_inv@163.com"),
 }
 
 ACCOUNT_LABELS = {
-    "dev163":  "shijiaqi_develop@163.com",
-    "self163": "shijiaqi_self@163.com",
-    "inv163":  "shijiaqi_inv@163.com",
+    "dev163":  "邮箱1",
+    "self163": "邮箱2",
+    "inv163":  "邮箱3",
 }
 
 # ---------- MIME helpers ----------
