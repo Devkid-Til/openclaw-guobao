@@ -110,3 +110,13 @@ Suhppi 明确要求：**所有 agent 的所有代码/脚本/配置变更，必�
 2. 同时更新 `README.md`：功能说明 + 配置/安装指南 + 安全规范
 3. 含密钥的文件绝不加入 Git 追踪（.env、openclaw.json 等）
 4. 此规则写入 AGENTS.md 和 SOUL.md 作为全局硬约束
+
+## 🚨 硬教训8：脚本中绝不留明文密码（2026-05-01）
+
+- **问题**：`imap163-notify.py` 的 ACCOUNTS 字典中直接写了 IMAP 明文密码，且该文件被提交到了 GitHub 公开仓库
+- **后果**：邮箱密码暴露在 version control 历史中，必须立即轮换
+- **正确做法**：
+  1. 任何密码/密钥只存在 `~/.openclaw/.env` 中（已入 `.gitignore`）
+  2. 脚本通过 `os.environ.get("VAR_NAME")` 读取
+  3. systemd 服务通过 `EnvironmentFile=` 加载 `.env`
+  4. 含邮箱地址（登录用）的文件提交 git 时，确认不包含密码
