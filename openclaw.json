@@ -229,14 +229,14 @@
     }
   },
   "wizard": {
-    "lastRunAt": "2026-05-01T05:11:27.284Z",
+    "lastRunAt": "2026-05-01T05:12:01.291Z",
     "lastRunVersion": "2026.4.27",
     "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-01T05:11:27.733Z"
+    "lastTouchedAt": "2026-05-01T05:12:01.371Z"
   },
   "env": {
     "vars": {}
