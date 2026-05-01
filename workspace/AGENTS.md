@@ -240,9 +240,10 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 
 - **首选**：`web_search`（Kimi AI 搜索，有实时性问题——Kimi 知识库有时效滞后，可能把当前时间的信息误判为"未来数据"）
 - **降级策略**：
-  1. 如果 web_search 返回的内容明显判定当前信息为"虚假/未来"，自动降级到 web_fetch
-  2. web_fetch 不可用时，用 exec + python 通过 DuckDuckGo 直接抓取搜索结果
+  1. 如果 web_search 返回的内容不可靠（实时性不足、abort 等），自动降级
+  2. 降级用 exec + python 通过 DuckDuckGo 直接抓取实时搜索结果
   3. 或直接用当前模型的知识（如果模型有相关信息）
+- web_fetch 不可用（国内财经站点全部被墙），不作为降级选项
 - 降级自动执行，无需人工干预。
 
 ## 子 Agent 路由
