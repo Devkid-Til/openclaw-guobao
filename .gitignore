@@ -18,3 +18,38 @@ gateway-restart-intent.json
 devices/
 *.workspace-state.json
 .gitattributes
+openclaw.json
+openclaw.json.clobbered.*
+credentials/
+agents/main/agent/auth-*.json
+
+# Editor swap files
+*.swp
+*.swo
+*.swn
+*.un~
+
+# Runtime state (auto-generated)
+cron/jobs.json
+cron/jobs-state.json
+flows/registry.sqlite*
+
+# Agent data dirs (runtime, not config)
+agents/feishu/
+agents/qqbot/
+extensions/openclaw-weixin/
+feishu/
+openclaw-weixin/
+qqbot/
+
+# Media downloads
+media/
+
+# Dream state
+workspace/memory/.dreams/
+
+# Sub-agent workspaces (separate repos)
+workspace-dev/
+workspace-fin/
+workspace-life/
+workspace-scrubber/

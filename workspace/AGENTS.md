@@ -260,6 +260,7 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 - `sessions_spawn(agentId="fin")` 会返回 forbidden（当前限制）。改为 spawn 普通 isolated session 并在任务中明确指定用途即可。
 - 子 agent 有自己的 workspace，输出文件必须放在对应 workspace 内。
 - 子 agent 完成后，main 仅负责向 Suhppi 通报结果。
+- **微信推送文件**：`openclaw message send --channel openclaw-weixin --media <路径>`（不可用 MEDIA: 标签）
 
 ## Related
 

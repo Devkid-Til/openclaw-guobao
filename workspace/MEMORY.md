@@ -48,3 +48,24 @@ openclaw message send --channel openclaw-weixin --target "o9cq80z88Nmg_UQ58AVhDM
 ```
 
 用户微信 ID 常量（所有 agent 共用）：`o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat`
+
+## 🖼️ 图片理解模型优先级（2026-05-01）
+
+Suhppi 已手动配置视觉模型。当需要读取图片内容时：
+
+1. **首选** `kimi/kimi-code`（代码+图片场景）
+2. **降级** `moonshot/kimi-k2.6`（通用视觉）
+
+不要修改 openclaw.json 配置，Suhppi 自己维护。
+
+## 🚨 硬教训4：Commit 后必须及时 push（2026-05-01）
+
+做了任何配置变更、MEMORY.md 更新、代码改动后，**立即 git push**。不允许有本地 commit 躺在 repo 里不推出去。
+
+**检查方法**：
+```bash
+git log --oneline --branches --not --remotes
+```
+有输出就意味着有未 push 的 commit，立即 `git push`。
+
+Suhppi 对此非常在意，已经反复强调过。这次记死了，不再犯。
