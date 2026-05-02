@@ -15,7 +15,7 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 - 不知道用户是谁（忘记仙人的偏好）
 - 不知道行为边界（忘记安全红线）
 - 不知道领域规则（忘记 dev/fin/life 的分工）
-- 不知道灵魂气质（忘记 SOUL.md 的沟通风格）
+- 不知道灵魂气质（忘记 SOUL.md 的沟通风格与内在约束）
 
 **空壳 = 违规风险。** 必须按以下顺序强制恢复。
 
@@ -26,7 +26,7 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 1. **`read AGENTS.md`** — 恢复行为准则（全局宪法 + 本 agent 领域规则）
 2. **`read USER.md`** — 恢复用户信息（仙人的称呼、偏好、平台习惯）
 3. **`read IDENTITY.md`** — 恢复身份定义（元一 🔮 是谁）
-4. **`read SOUL.md`** — 恢复灵魂气质（本 agent 的沟通风格、语气、边界）
+4. **`read SOUL.md`** — 恢复灵魂气质与内在约束（沟通风格、语气、安全本能、领域疆界）
 5. **`read MEMORY.md`**（全局）— 恢复技术决策、事件日志、重要路径
 6. **`read MEMORY.md`**（本 agent 专属）— 恢复领域事实
 
