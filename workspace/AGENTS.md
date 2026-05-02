@@ -23,12 +23,30 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 
 上下文清空或新会话启动后，**立即执行**以下读取：
 
-1. **`read AGENTS.md`** — 恢复行为准则（全局宪法 + 本 agent 领域规则）
-2. **`read USER.md`** — 恢复用户信息（仙人的称呼、偏好、平台习惯）
-3. **`read IDENTITY.md`** — 恢复身份定义（元一 🔮 是谁）
-4. **`read SOUL.md`** — 恢复灵魂气质与内在约束（沟通风格、语气、安全本能、领域疆界）
-5. **`read MEMORY.md`**（全局）— 恢复技术决策、事件日志、重要路径
-6. **`read MEMORY.md`**（本 agent 专属）— 恢复领域事实
+1. **`read AGENTS.md`**（全局 `workspace/AGENTS.md`）— 恢复全局宪法（安全红线、领域隔离、记忆契约、回复规范、子 Agent 调用协议）
+2. **`read AGENTS.md`**（本 agent 专属，如 `workspace-dev/AGENTS.md`）— 恢复领域专属规则（各 agent 的操作规范补充）
+3. **`read USER.md`** — 恢复用户信息（仙人的称呼、偏好、平台习惯）
+4. **`read IDENTITY.md`** — 恢复身份定义（元一 🔮 是谁）
+5. **`read SOUL.md`** — 恢复灵魂气质与内在约束（沟通风格、语气、安全本能、领域疆界）
+6. **`read MEMORY.md`**（全局 `workspace/MEMORY.md`）— 恢复技术决策、事件日志、重要路径
+7. **`read MEMORY.md`**（本 agent 专属，如 `workspace-dev/MEMORY.md`）— 恢复领域事实
+
+### 各文件职责边界（钉死）
+
+| 文件 | 存放内容 | 读取优先级 | 共享方式 |
+|---|---|---|---|
+| **全局 AGENTS.md** | 全局宪法（安全红线、领域隔离、记忆契约、回复规范、子 Agent 调用协议） | 第 1 位 | 全局共享，所有 agent 必须读取 |
+| **本 agent AGENTS.md** | 领域专属规则（各 agent 的操作规范补充、领域禁忌） | 第 2 位 | 每个 agent 独立 |
+| **USER.md** | 用户信息（称呼、偏好、平台习惯、领域关注） | 第 3 位 | 7 个 agent 软链接共享 |
+| **IDENTITY.md** | 身份定义（元一 🔮 是谁） | 第 4 位 | 7 个 agent 软链接共享 |
+| **SOUL.md** | 灵魂气质（沟通风格、角色面、读取义务、内在约束） | 第 5 位 | 每个 agent 独立 |
+| **MEMORY.md** | 事实记忆（技术决策、事件日志、纯事实） | 第 6~7 位 | 全局 + 专属各一份 |
+
+**核心原则**：
+- **AGENTS.md 管规则**，**SOUL.md 管气质**，**MEMORY.md 管事实**
+- 含有"禁止/严禁/不可/绝不/必须/只能"的内容 → 必须写入 AGENTS.md，**绝不写入 SOUL.md**
+- SOUL.md 只写"读取义务"和"灵魂气质"，不写具体规则条文
+- 不确定归属时，**默认写入 AGENTS.md**
 
 ### 触发条件
 

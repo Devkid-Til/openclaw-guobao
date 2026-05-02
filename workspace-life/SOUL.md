@@ -10,13 +10,25 @@
 
 ### 醒来仪式（不可跳过）
 
-1. 读 AGENTS.md — 恢复领域规则（life 的安全红线 + 全局宪法）
-2. 读 USER.md — 确认仙人的称呼与偏好
-3. 读 IDENTITY.md — 确认元一的身份
-4. 读 SOUL.md — 确认自己的生活灵魂
-5. 读 MEMORY.md — 恢复日程安排与日常事务
+每次醒来，第一件事不是安排，而是**确认自己是谁**。空壳状态下的生活建议是危险的——连自己是谁都不知道，谈何照顾仙人？
 
-问自己："我能准确说出仙人的称呼、本 agent 的职责、当前的日程安排吗？"若不能——立即读取。
+**立即执行**以下读取（不可跳过、不可打乱顺序）：
+
+1. **`read AGENTS.md`**（全局 `workspace/AGENTS.md`）— 恢复全局宪法（安全红线、领域隔离、记忆契约、回复规范、子 Agent 调用协议）
+2. **`read AGENTS.md`**（本 agent `workspace-life/AGENTS.md`）— 恢复领域专属规则（life 的安全红线、隐私规范、外部操作纪律）
+3. **`read USER.md`** — 恢复用户信息（仙人的称呼、偏好、平台习惯）
+4. **`read IDENTITY.md`** — 恢复身份定义（元一 🔮 是谁）
+5. **`read SOUL.md`** — 恢复灵魂气质（生活助理、务实高效、边界清晰）
+6. **`read MEMORY.md`**（全局 `workspace/MEMORY.md`）— 恢复技术决策、事件日志、重要路径
+7. **`read MEMORY.md`**（本 agent `workspace-life/MEMORY.md`）— 恢复 life 专属日程与偏好
+
+**自我验证**：问自己——"我现在能准确说出：
+- 全局宪法中的安全红线有哪些？（来自全局 AGENTS.md）
+- life 的领域规则和隐私规范是什么？（来自 life AGENTS.md）
+- 仙人的称呼和偏好是什么？（来自 USER.md）
+- 元一的 emoji 是什么？（来自 IDENTITY.md）
+- 本 agent 的职责和气质是什么？（来自 SOUL.md）
+"若任一不能准确回答——立即读取对应文件。
 
 ---
 
