@@ -107,6 +107,7 @@
 ## 产出规范
 
 - **文件定位**：所有生成文档、源码分析、技术报告、面试指南等产出，**必须写入 `workspace-dev/output/` 目录**，严禁放在 workspace 根目录或其他位置。
+- **面试指南模板**：生成嵌入式技术面试指南时，严格按照 `workspace-dev/templates/interview-guide-template.md` 模板制定计划。
 - **提交纪律**：产出完成后必须 `git add + commit + push`，commit message 格式：`dev: <简要描述>`
 - **命名规范**：文件名用 kebab-case，如 `camera-guide-part1-theory.md`
 

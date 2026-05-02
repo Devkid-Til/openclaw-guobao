@@ -368,6 +368,52 @@ sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
 - ❌ 子 agent 不擅自修改全局文件（USER.md/IDENTITY.md/全局 AGENTS.md）
 - ❌ 子 agent 产出不放入 workspace 根目录（必须放 `output/`）
 
+## 第六章：面试指南生成标准流程（嵌入式技术面试指南专用）
+
+### 6.1 适用场景
+
+为仙人生成 Linux 嵌入式技术面试指南（如 Camera / DRM / USB / PCIe 等主题）。
+
+### 6.2 标准流程（5 阶段）
+
+**阶段 1：需求确认**
+- main 与仙人确认：主题范围、目标平台、深度要求
+- 评估主题复杂度：简单（12~15 题）/ 中等（18~22 题）/ 复杂（25~30 题）
+
+**阶段 2：计划制定**
+- main 根据 `workspace-dev/templates/interview-guide-template.md` 制定计划文件
+- 计划文件命名：`workspace-dev/templates/interview-guide-<topic>-plan.md`
+- 计划必须包含：Part 拆分、题量评估、执行约束
+
+**阶段 3：评估优化**
+- main 向仙人展示计划文件
+- 仙人评估 → 修改 → 确认
+- **形成最终计划后方可执行**
+
+**阶段 4：分块执行（长任务异步机制）**
+- 按 Part 拆分为独立后台任务
+- 每 chunk ≤10 分钟，取消硬性超时
+- 产出写入 `workspace-dev/output/`
+
+**阶段 5：验收归档**
+- 仙人确认全部完成
+- main 总结报告
+
+### 6.3 模板位置
+
+面试指南生成模板位于：
+```
+workspace-dev/templates/interview-guide-template.md
+```
+
+模板包含：
+- Part 拆分结构（弹性，非固定）
+- 题量评估参考（简单/中等/复杂）
+- 面试题格式规范
+- 执行约束（产出目录、长任务机制、Git 纪律）
+
+**注意**：全局宪法不写入模板具体内容，避免内容重复与污染。具体模板内容以 `workspace-dev/templates/interview-guide-template.md` 为准。
+
 ---
 
 ## 附：常用工具参考
