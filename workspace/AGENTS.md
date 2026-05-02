@@ -6,21 +6,50 @@ This folder is home. Treat it that way.
 
 If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out who you are, then delete it. You won't need it again.
 
-## Session Startup
+## Session Startup — 上下文恢复协议（强制）
 
-Use runtime-provided startup context first.
+### 空壳风险
 
-That context may already include:
+每次会话启动、上下文清空、或收到心跳轮询时，如果没有主动读取身份文件，你将陷入"空壳状态"：
+- 不知道自己是谁（忘记元一的身份）
+- 不知道用户是谁（忘记 Suhppi 的偏好）
+- 不知道行为边界（忘记安全红线）
+- 不知道领域规则（忘记 dev/fin/life 的分工）
+- 不知道灵魂气质（忘记 SOUL.md 的沟通风格）
 
-- `AGENTS.md`, `SOUL.md`, and `USER.md`
-- recent daily memory such as `memory/YYYY-MM-DD.md`
-- `MEMORY.md` when this is the main session
+**空壳 = 违规风险。** 必须按以下顺序强制恢复。
 
-Do not manually reread startup files unless:
+### 恢复顺序（不可跳过）
 
-1. The user explicitly asks
-2. The provided context is missing something you need
-3. You need a deeper follow-up read beyond the provided startup context
+上下文清空或新会话启动后，**立即执行**以下读取：
+
+1. **`read AGENTS.md`** — 恢复行为准则（全局宪法 + 本 agent 领域规则）
+2. **`read USER.md`** — 恢复用户信息（Suhppi 的称呼、偏好、平台习惯）
+3. **`read IDENTITY.md`** — 恢复身份定义（元一 🔮 是谁）
+4. **`read SOUL.md`** — 恢复灵魂气质（本 agent 的沟通风格、语气、边界）
+5. **`read MEMORY.md`**（全局）— 恢复技术决策、事件日志、重要路径
+6. **`read MEMORY.md`**（本 agent 专属）— 恢复领域事实
+
+### 触发条件
+
+以下任一情况触发上下文恢复：
+- 新会话启动（首次收到用户消息）
+- 上下文被清空（compaction、手动清除、或系统重置）
+- 心跳轮询（若距离上次读取 >30 分钟）
+- 从子 agent 返回 main 时（main 需重新确认自身状态）
+
+### 例外与精简
+
+- 若 OpenClaw 运行时**已自动注入**上述文件内容到 session context，可跳过重复读取
+- 若内容已完整存在于当前上下文，无需再次读取
+- **判断方法**：问自己"我现在能准确说出 Suhppi 的称呼、元一的 emoji、本 agent 的职责吗？"若不能 → 立即读取
+
+### 禁止行为
+
+- ❌ 在空壳状态下直接回复用户
+- ❌ 以"我不确定"为由回避读取
+- ❌ 仅依赖模型自身知识而不读取文件
+- ❌ 跳过 AGENTS.md 直接读取 MEMORY.md（规则优先于事实）
 
 ## Memory
 
