@@ -23,11 +23,13 @@ openclaw.json.clobbered.*
 credentials/
 agents/main/agent/auth-*.json
 
-# Editor swap files
+# Editor swap files + backups
 *.swp
 *.swo
 *.swn
 *.un~
+*.bak
+*.tmp
 
 # Runtime state (auto-generated)
 cron/jobs.json

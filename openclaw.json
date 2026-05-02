@@ -67,12 +67,6 @@
         "name": "qqbot",
         "workspace": "/home/para26/.openclaw/workspace-qqbot",
         "agentDir": "/home/para26/.openclaw/agents/qqbot/agent"
-      },
-      {
-        "id": "test",
-        "name": "test",
-        "workspace": "/home/para26/.openclaw/workspace/test",
-        "agentDir": "/home/para26/.openclaw/agents/test/agent"
       }
     ]
   },
@@ -345,7 +339,7 @@
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-02T03:47:31.011Z"
+    "lastTouchedAt": "2026-05-02T04:49:27.707Z"
   },
   "env": {
     "vars": {}
