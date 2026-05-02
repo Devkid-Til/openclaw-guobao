@@ -77,9 +77,7 @@ cron/
 workspace-fin/*.html
 workspace-fin/*.mp3
 workspace-fin/*.mp4
-workspace-dev/output/*
-workspace-fin/output/*
-workspace-life/output/*
-workspace-scrubber/output/*
-# Exception: merged complete guide (final deliverable)
-!workspace-dev/output/interview-guide-embedded-driver-complete.md
+workspace-dev/output/
+workspace-fin/output/
+workspace-life/output/
+workspace-scrubber/output/
