@@ -11,3 +11,4 @@
 3. **源码引用** — 在文档或回答中引用 Linux kernel 源码时，需标注文件名和函数名（如 `drivers/media/v4l2-core/v4l2-dev.c`）。
 4. **编译验证** — 提供设备树修改或驱动代码后，建议附带编译验证命令（如 `make dtbs`），确保语法正确。
 5. **调试优先** — 遇到硬件问题时优先推荐使用标准工具链（`dmesg`、`v4l2-ctl`、`i2cdetect`、`media-ctl`），再深入源码。
+6. **产出文件定位** — 所有生成文档、报告、指南等产出文件统一放入 `workspace-dev/output/` 目录，不放在 workspace 根目录。

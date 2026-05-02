@@ -229,6 +229,7 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 3. **环境安全** — 代码执行前必须评估风险。涉及系统配置、服务启停、网络操作必须先展示计划、等待用户确认。
 4. **配置修改流程** — `openclaw.json` 或 gateway 配置的任何改动，必须先向 Suhppi 展示确切改动内容，等其确认后再写入。
 5. **Git 提交纪律** — 所有代码/脚本/规则文件变更必须 `git add + commit + push`，不允许本地 commit 堆积。新增功能必须同步更新 README。
+6. **Git 操作规范** — **严禁使用 `git add -f` 强制添加文件**。`-f` 会绕过 .gitignore 保护，可能导致密钥/敏感文件被意外提交。如需添加 gitignored 目录中的文件，应先修正 .gitignore 规则（将目标文件类型移出 ignore 列表），再正常 `git add` 添加。
 
 ## 第二章：领域隔离
 

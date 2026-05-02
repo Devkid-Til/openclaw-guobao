@@ -49,13 +49,19 @@ media/
 # Dream state
 workspace/memory/.dreams/
 
-# Sub-agent workspaces (separate repos)
-workspace-dev/
-workspace-fin/
-workspace-life/
-workspace-scrubber/
-workspace-feishu/
-workspace-qqbot/
+# Sub-agent workspaces (track rules, ignore runtime)
+workspace-dev/.openclaw/
+workspace-fin/.openclaw/
+workspace-life/.openclaw/
+workspace-scrubber/.openclaw/
+workspace-feishu/.openclaw/
+workspace-qqbot/.openclaw/
+workspace-dev/.git/
+workspace-fin/.git/
+workspace-life/.git/
+workspace-scrubber/.git/
+workspace-feishu/.git/
+workspace-qqbot/.git/
 
 # Obsidian vault (personal notes, not version controlled)
 vault/
@@ -63,3 +69,9 @@ vault/
 # Runtime SQLite (Feishu, etc.)
 memory/
 cron/
+
+# Generated content (reports, audio, temporary outputs)
+workspace-fin/*.html
+workspace-fin/*.mp3
+workspace-fin/*.mp4
+workspace-dev/output/*.html
