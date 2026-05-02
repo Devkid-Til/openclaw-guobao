@@ -296,6 +296,13 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 
 ## 附：常用工具参考
 
+### 微信音频格式规范
+
+- **微信端发送音频** — 所有通过微信通道发送的音频文件，**必须统一转换为 MP3 格式**。
+- **TTS 生成后** — edge-tts 默认输出为 MP3，直接发送即可，无需额外转码。
+- **外部音频接入** — 若收到其他格式（OGG、AMR、WAV 等），发送前先用 ffmpeg 转换为 MP3：`ffmpeg -i input.ogg -ar 24000 -ac 1 -c:a libmp3lame -q:a 2 output.mp3`
+- **避免误发原始格式** — AMR/OGG 等格式在微信中兼容性差，务必先转 MP3 再推送。
+
 ### 微信推送文件
 ```
 openclaw message send --channel openclaw-weixin \
