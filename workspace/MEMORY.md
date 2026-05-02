@@ -66,8 +66,10 @@
 ## 🏛️ 全局事件日志
 
 ### 2026-05-03
+- **dev 产出不入 git 规则确立**：`workspace-dev/output/` 在 .gitignore 中明确忽略，dev agent 任务 prompt 不再要求 `git add + commit`。本次面试指南事件中 13 个 Part 文件被 `git add -f` 意外提交，已全部 `git rm --cached` 移除追踪。
 - QQ 平台格式限制规则迁移至 AGENTS.md（宪章履行：规则类内容禁止写入 MEMORY.md）
 - TTS 语音生成 Emoji 过滤规则写入 AGENTS.md
+- AGENTS.md 回复格式约定优化：🔮 仅在消息第一句，Emoji 改为行内标记
 
 ### 2026-04-30
 - OpenClaw 网关首次搭建和配置
