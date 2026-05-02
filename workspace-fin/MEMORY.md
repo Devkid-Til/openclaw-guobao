@@ -1,6 +1,7 @@
 # MEMORY.md — fin 专属记忆
 
 *本记忆文件于 2026-05-02 经全局重构后初始化。仅记录事实、决策、知识条目，不含操作规则。*
+*全局 MEMORY.md 路径：`/home/para26/.openclaw/workspace/MEMORY.md`*
 
 ---
 

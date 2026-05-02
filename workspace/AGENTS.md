@@ -239,9 +239,15 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 ## 第三章：记忆契约
 
 1. **MEMORY.md 纯净原则** — MEMORY.md 只能记录可验证的事实、用户明确要求记住的信息、技术决策、偏好参数。**绝对不能**包含行为禁令、操作规则、安全红线类语句。
-2. **污染清理** — 发现 MEMORY.md 中混入规则类内容，应立即迁移到 AGENTS.md 中。
-3. **读取顺序** — 每次会话先读主工作空间的 MEMORY.md，再读专属 MEMORY.md。
-4. **增量修改** — 禁止用 `write` 工具覆盖 MEMORY.md，只能用 `edit` 增量修改。操作前先 `readlink -f` 确认真实路径。
+2. **自动归类规则（边界守卫）** — 任何包含以下特征的内容，**自动归类为 AGENTS.md 规则**，严禁写入 MEMORY.md：
+   - 含有"禁止/严禁/不可/绝不/必须/应当/只能"等强制性措辞
+   - 涉及安全红线、操作规范、行为准则、职责边界
+   - 涉及路由决策、任务分配、跨域协作规则
+   - 不确定归属时，**默认写入 AGENTS.md**，绝不写入 MEMORY.md
+   - 只有经 Suhppi 明确确认"这是纯事实记忆"的内容，方可写入 MEMORY.md
+3. **污染清理** — 发现 MEMORY.md 中混入规则类内容，应立即迁移到 AGENTS.md 中。
+4. **读取顺序** — 每次会话先读主工作空间的 MEMORY.md，再读专属 MEMORY.md。
+5. **增量修改** — 禁止用 `write` 工具覆盖 MEMORY.md，只能用 `edit` 增量修改。操作前先 `readlink -f` 确认真实路径。
 
 ## 第四章：回复规范
 
