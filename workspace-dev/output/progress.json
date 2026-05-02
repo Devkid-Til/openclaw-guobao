@@ -1,0 +1,8 @@
+{
+  "task_id": "ig-edrv-p1",
+  "status": "completed",
+  "checkpoint": "Part 1 基础理论面试指南生成完成，已 git commit push",
+  "progress_pct": 100,
+  "last_update_ts": 1746202261,
+  "summary": "已生成嵌入式Linux驱动面试指南Part1，覆盖设备模型、设备分类、设备树、中断、DMA、并发控制6大主题，1856行，源码级深度，含RK3588具体节点和驱动引用。已提交git。"
+}
