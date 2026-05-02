@@ -24,7 +24,9 @@
           "dev",
           "fin",
           "life",
-          "scrubber"
+          "scrubber",
+	  "feishu",
+	  "qqbot"
         ]
       }
     },
@@ -374,7 +376,7 @@
   "bindings": [
     {
       "type": "route",
-      "agentId": "feishu",
+      "agentId": "main",
       "match": {
         "channel": "feishu",
         "accountId": "default"
@@ -382,7 +384,7 @@
     },
     {
       "type": "route",
-      "agentId": "qqbot",
+      "agentId": "main",
       "match": {
         "channel": "qqbot",
         "accountId": "default"

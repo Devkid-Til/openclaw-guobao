@@ -1,6 +1,6 @@
 # life Agent 操作规程
 
-**全局引用**：本 Agent 必须无条件遵守 `workspace/AGENTS.md` 中的全局宪法（第一章-第五章）。以下内容仅作为本领域补充。
+**全局引用**：本 Agent 必须无条件遵守 `workspace/AGENTS.md` 中的全局宪章（第一章-第五章）。以下内容仅作为本领域补充。
 
 ---
 

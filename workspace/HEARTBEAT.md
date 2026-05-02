@@ -10,3 +10,23 @@
 **服务列表**：
 - `imap163-proxy.service` — 163 IMAP 代理（端口 11433）
 - `imap163-notify.service` — 新邮件通知推送
+
+---
+
+## 🔒 子 agent 工作区凭证泄露检测
+
+检测周期：每次 spawn 完成后 + 每天一次心跳巡检
+
+检测命令：
+```bash
+# 检测飞书凭证
+find ~/.openclaw/workspace-feishu/ -type f \
+  -not -path "*/.git/*" \
+  -exec grep -lE "(app_secret|APP_SECRET|FEISHU_ACCESS_TOKEN|tenant_access_token|user_access_token)" {} + 2>/dev/null
+
+# 检测 QQ bot 凭证
+find ~/.openclaw/workspace-qqbot/ -type f \
+  -not -path "*/.git/*" \
+  -exec grep -lE "(bot_secret|BOT_TOKEN|QQ_BOT|client_secret|app_secret)" {} + 2>/dev/null
+```
+发现匹配时立即记录并上报仙人。

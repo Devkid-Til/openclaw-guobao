@@ -1,6 +1,6 @@
 # MEMORY.md — 元一的长时记忆
 
-*本文件仅记录跨会话需要记住的事实、决策、偏好和知识条目。操作规则已迁移至 workspace/AGENTS.md（全局宪法）。*
+*本文件仅记录跨会话需要记住的事实、决策、偏好和知识条目。操作规则已迁移至 workspace/AGENTS.md（全局宪章）。*
 *最近重构：2026-05-02。*
 
 ---
@@ -83,7 +83,7 @@
 - 邮件监控服务（imap163-proxy/notify）未安装
 - **workspace 结构统一 sibling 模式**（feishu/qqbot 从 `workspace/` 嵌套移出至根目录）
 - **plugins.allow 白名单**（仅加载 6 个必要插件，禁用 10+ 国外捆绑插件）
-- **全局宪法新增自动归类规则**（边界守卫：规则类内容自动归入 AGENTS.md）
+- **全局宪章新增自动归类规则**（边界守卫：规则类内容自动归入 AGENTS.md）
 - **Git 操作禁止 `-f` 规则**（安全红线第 6 条）
 - **dev 产出文件目录规范**（`workspace-dev/output/`）
 - 补齐 life/scrubber HEARTBEAT.md 和 memory/ 目录
