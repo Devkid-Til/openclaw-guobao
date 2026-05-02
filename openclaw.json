@@ -294,6 +294,14 @@
     }
   },
   "plugins": {
+    "allow": [
+      "moonshot",
+      "deepseek",
+      "kimi",
+      "feishu",
+      "openclaw-weixin",
+      "wecom-openclaw-plugin"
+    ],
     "entries": {
       "moonshot": {
         "enabled": true,
