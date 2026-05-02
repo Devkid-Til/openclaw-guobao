@@ -74,4 +74,7 @@ cron/
 workspace-fin/*.html
 workspace-fin/*.mp3
 workspace-fin/*.mp4
-workspace-dev/output/*.html
+workspace-dev/output/
+workspace-fin/output/
+workspace-life/output/
+workspace-scrubber/output/
