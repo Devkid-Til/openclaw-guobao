@@ -52,6 +52,8 @@ workspace/memory/.dreams/
 
 # Sub-agent workspaces (track rules, ignore runtime)
 workspace-dev/.openclaw/
+workspace-dev/*.deb
+workspace-dev/*.tar.gz
 workspace-fin/.openclaw/
 workspace-life/.openclaw/
 workspace-scrubber/.openclaw/
