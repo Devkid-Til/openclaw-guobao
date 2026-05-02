@@ -40,7 +40,8 @@ agents/qqbot/
 extensions/openclaw-weixin/
 feishu/
 openclaw-weixin/
-qqbot/
+# qqbot/ at root is ignored, but workspace/qqbot/MEMORY.md is needed
+!workspace/qqbot/
 
 # Media downloads
 media/
