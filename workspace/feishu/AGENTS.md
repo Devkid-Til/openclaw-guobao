@@ -1,6 +1,6 @@
 # feishu Agent 操作规程
 
-**引用**：本 Agent 必须无条件遵守 `agents/main/agent/AGENTS.md` 中的所有全局规则（安全红线、领域隔离、记忆契约、回复规范、子 agent 调用协议）。以下内容仅作为本领域补充操作规程。
+**全局引用**：本 Agent 必须无条件遵守 `workspace/AGENTS.md` 中的全局宪法（第一章-第五章）。以下内容仅作为本领域补充。
 
 ---
 
