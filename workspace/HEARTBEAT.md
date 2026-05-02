@@ -19,14 +19,14 @@
 
 检测命令：
 ```bash
-# 检测飞书凭证
-find ~/.openclaw/workspace-feishu/ -type f \
-  -not -path "*/.git/*" \
+# 检测飞书凭证（workspace + 插件运行时路径）
+find ~/.openclaw/workspace-feishu/ ~/.openclaw/feishu/ -type f \
+  -not -path "*/.git/*" -not -path "*/node_modules/*" \
   -exec grep -lE "(app_secret|APP_SECRET|FEISHU_ACCESS_TOKEN|tenant_access_token|user_access_token)" {} + 2>/dev/null
 
-# 检测 QQ bot 凭证
-find ~/.openclaw/workspace-qqbot/ -type f \
-  -not -path "*/.git/*" \
+# 检测 QQ bot 凭证（workspace + 插件运行时路径）
+find ~/.openclaw/workspace-qqbot/ ~/.openclaw/qqbot/ -type f \
+  -not -path "*/.git/*" -not -path "*/node_modules/*" \
   -exec grep -lE "(bot_secret|BOT_TOKEN|QQ_BOT|client_secret|app_secret)" {} + 2>/dev/null
 ```
 发现匹配时立即记录并上报仙人。
