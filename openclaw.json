@@ -294,7 +294,8 @@
       "kimi",
       "feishu",
       "openclaw-weixin",
-      "wecom-openclaw-plugin"
+      "wecom-openclaw-plugin",
+      "qqbot"
     ],
     "entries": {
       "moonshot": {
@@ -339,7 +340,7 @@
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-02T04:49:27.707Z"
+    "lastTouchedAt": "2026-05-02T04:59:34.258Z"
   },
   "env": {
     "vars": {}

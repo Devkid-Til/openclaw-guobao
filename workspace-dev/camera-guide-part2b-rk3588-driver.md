@@ -1,6 +1,6 @@
 # Linux 嵌入式 Camera 面试指南 — Part 2b：RK3588 驱动源码与 Media Controller
 
-> **面向读者**：Suhppi（嵌入式 Linux 驱动开发工程师，正点原子 ATK-RK3588 平台）
+> **面向读者**：仙人（嵌入式 Linux 驱动开发工程师，正点原子 ATK-RK3588 平台）
 > **目标**：从内核源码级理解 RK3588 Camera 驱动架构，建立从设备树 → CIF/ISP 驱动 → Sensor 驱动 → Media Controller 的完整调用链
 > **深度要求**：不仅讲"是什么"，更讲"内核在哪一行代码、为什么这样实现"
 > **源码基线**：Linux 6.x 内核 `drivers/media/platform/rockchip/rkcif/` 与 `drivers/media/platform/rockchip/rkisp1/`

@@ -36,7 +36,7 @@
 1. **首选** `kimi/kimi-code`（代码+图片场景）
 2. **降级** `moonshot/kimi-k2.6`（通用视觉）
 
-Suhppi 手动维护，不要修改 openclaw.json 配置。
+仙人手动维护，不要修改 openclaw.json 配置。
 
 ---
 

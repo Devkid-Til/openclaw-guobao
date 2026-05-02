@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "profiles": {
+    "moonshot:default": {
+      "type": "api_key",
+      "provider": "moonshot",
+      "key": "sk-um91FglDeIIYlos9SFY4ZcECG1BLcn2D5phOQaAl2yHli8uC"
+    },
+    "kimi:default": {
+      "type": "api_key",
+      "provider": "kimi",
+      "key": "sk-kimi-KPp52K9WeFVm2YreoJsKOliZC0R90Q1W5bkt6WdIKWr1EtU9SAMqUKMiDkNVTaEc"
+    }
+  }
+}

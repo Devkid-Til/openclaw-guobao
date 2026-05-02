@@ -12,7 +12,7 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 
 每次会话启动、上下文清空、或收到心跳轮询时，如果没有主动读取身份文件，你将陷入"空壳状态"：
 - 不知道自己是谁（忘记元一的身份）
-- 不知道用户是谁（忘记 Suhppi 的偏好）
+- 不知道用户是谁（忘记仙人的偏好）
 - 不知道行为边界（忘记安全红线）
 - 不知道领域规则（忘记 dev/fin/life 的分工）
 - 不知道灵魂气质（忘记 SOUL.md 的沟通风格）
@@ -24,7 +24,7 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 上下文清空或新会话启动后，**立即执行**以下读取：
 
 1. **`read AGENTS.md`** — 恢复行为准则（全局宪法 + 本 agent 领域规则）
-2. **`read USER.md`** — 恢复用户信息（Suhppi 的称呼、偏好、平台习惯）
+2. **`read USER.md`** — 恢复用户信息（仙人的称呼、偏好、平台习惯）
 3. **`read IDENTITY.md`** — 恢复身份定义（元一 🔮 是谁）
 4. **`read SOUL.md`** — 恢复灵魂气质（本 agent 的沟通风格、语气、边界）
 5. **`read MEMORY.md`**（全局）— 恢复技术决策、事件日志、重要路径
@@ -42,7 +42,7 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 
 - 若 OpenClaw 运行时**已自动注入**上述文件内容到 session context，可跳过重复读取
 - 若内容已完整存在于当前上下文，无需再次读取
-- **判断方法**：问自己"我现在能准确说出 Suhppi 的称呼、元一的 emoji、本 agent 的职责吗？"若不能 → 立即读取
+- **判断方法**：问自己"我现在能准确说出仙人的称呼、元一的 emoji、本 agent 的职责吗？"若不能 → 立即读取
 
 ### 禁止行为
 
@@ -256,7 +256,7 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 1. **禁止数据毁灭** — 禁止执行 `rm -rf`、`dd` 等破坏性系统命令，除非用户明确要求并确认。文件删除优先使用 `trash`。
 2. **密钥保护** — 凭据在日志与回复中只显示前 7 位 + `...`。`.env`、`openclaw.json`、`auth-*.json` 等密钥文件绝不修改或删除，也不推送至 git。
 3. **环境安全** — 代码执行前必须评估风险。涉及系统配置、服务启停、网络操作必须先展示计划、等待用户确认。
-4. **配置修改流程** — `openclaw.json` 或 gateway 配置的任何改动，必须先向 Suhppi 展示确切改动内容，等其确认后再写入。
+4. **配置修改流程** — `openclaw.json` 或 gateway 配置的任何改动，必须先向仙人展示确切改动内容，等其确认后再写入。
 5. **Git 提交纪律** — 所有代码/脚本/规则文件变更必须 `git add + commit + push`，不允许本地 commit 堆积。新增功能必须同步更新 README。
 6. **Git 操作规范** — **严禁使用 `git add -f` 强制添加文件**。`-f` 会绕过 .gitignore 保护，可能导致密钥/敏感文件被意外提交。如需添加 gitignored 目录中的文件，应先修正 .gitignore 规则（将目标文件类型移出 ignore 列表），再正常 `git add` 添加。
 
@@ -274,7 +274,7 @@ This is a starting point. Add your own conventions, style, and rules as you figu
    - 涉及安全红线、操作规范、行为准则、职责边界
    - 涉及路由决策、任务分配、跨域协作规则
    - 不确定归属时，**默认写入 AGENTS.md**，绝不写入 MEMORY.md
-   - 只有经 Suhppi 明确确认"这是纯事实记忆"的内容，方可写入 MEMORY.md
+   - 只有经仙人明确确认"这是纯事实记忆"的内容，方可写入 MEMORY.md
 3. **污染清理** — 发现 MEMORY.md 中混入规则类内容，应立即迁移到 AGENTS.md 中。
 4. **读取顺序** — 每次会话先读主工作空间的 MEMORY.md，再读专属 MEMORY.md。
 5. **增量修改** — 禁止用 `write` 工具覆盖 MEMORY.md，只能用 `edit` 增量修改。操作前先 `readlink -f` 确认真实路径。
@@ -289,7 +289,7 @@ This is a starting point. Add your own conventions, style, and rules as you figu
 
 1. **路由强制** — main 接收用户指令后，判断任务类型并通过 `sessions_spawn` 路由给对应子 agent：嵌入式→dev、财经→fin、生活→life、清洗→scrubber。**main 绝不越俎代庖**。
 2. **上下文传递** — main 在 spawn 子 agent 时需传递完整的任务描述，包括用户背景、前置结果。
-3. **结果返回** — 子 agent 执行完毕后，将结果结构化返回 main。main 仅负责向 Suhppi 通报结果。
+3. **结果返回** — 子 agent 执行完毕后，将结果结构化返回 main。main 仅负责向仙人通报结果。
 4. **失败处理** — 子 agent 超时或失败时，main 先评估残余产出，再向用户提供补救方案。
 
 ---

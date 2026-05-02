@@ -1,4 +1,41 @@
 {
   "version": 2,
-  "runs": {}
+  "runs": {
+    "544abb03-c10d-4ab4-9f80-0acc7111ca53": {
+      "runId": "544abb03-c10d-4ab4-9f80-0acc7111ca53",
+      "childSessionKey": "agent:dev:subagent:0bf0862f-baa6-4df2-b2f4-24e71b223bca",
+      "controllerSessionKey": "agent:main:main",
+      "requesterSessionKey": "agent:main:main",
+      "requesterOrigin": {
+        "channel": "webchat"
+      },
+      "requesterDisplayKey": "agent:main:main",
+      "task": "继续为大哥整理 **Linux 嵌入式 Camera 面试指南 — Part 3：面试题库**。\n\n这是 Part 1（基础理论，1276 行）、Part 2a（V4L2 核心源码，1360 行）、Part 2b（RK3588 驱动 + Media Controller，1791 行）的续作。\n\n## 面试题库要求\n\n每个知识点配套以下结构：\n- **面试问题**（精确表述，模拟面试官口吻）\n- **满分回答**（源码级深度，引用具体函数/结构体/宏，给出调用链）\n- **追问**（面试官进一步深挖的 2-3 个问题，难度递增）\n- **追问回答**（同样源码级深度，必要时给出代码片段）\n\n### 覆盖范围（至少 20 组）\n\n**V4L2 核心：**\n1. V4L2 buffer 管理机制（mmap/userptr/dma-buf 对比，从 vb2_queue 到 mmap 的完整链路）\n2. VIDIOC_STREAMON 后内核发生了什么？（从 ioctl 到 vb2_streamon 到驱动 callback 的调用链）\n3. v4l2_subdev 与 v4l2_device 的关系（subdev 注册、回调机制、call 宏展开）\n\n**MIPI CSI-2：**\n4. MIPI CSI-2 数据包结构（Frame Start / Frame End / Line Start / Line End / Pixel Data，短包/长包格式）\n5. D-PHY LP/HS 模式切换时序（LP-11 → LP-00 → HS-0，为什么要这样设计）\n6. 4-lane MIPI 带宽计算（公式：lane数 × 数据率 × 效率，以 1080p@60fps RAW10 为例）\n\n**RK3588 平台：**\n7. RK3588 多 camera 同时工作如何配置？（多 ISP / CIF 实例、资源冲突、clock 分配）\n8. Camera 驱动 probe 时如何匹配 sensor？（of_graph / endpoint / remote-endpoint 机制详解）\n9. CIF 和 ISP 的数据通路差异（BYPASS vs ISP 处理模式、什么时候用哪个）\n10. D-PHY errctrl 中断为什么要屏蔽？（errctrl 误触发原因、RK 官方 workaround）\n\n**Media Controller：**\n11. entity / pad / link 模型详解（struct 定义、media_create_pad_link 流程、拓扑验证）\n12. 格式协商调用链（video node → resizer → ISP → CSI → sensor，每一步的 format 传递）\n\n**Sensor 驱动：**\n13. IMX219 初始化序列（从 power on 到 streaming 的寄存器配置流程）\n14. v4l2_ctrl_handler 注册流程（controls 的创建、绑定、传递机制）\n\n**调试与实战：**\n15. 无 /dev/videoX 节点怎么排查？（dmesg → device tree → driver probe → module loading）\n16. 有节点但取不到帧怎么排查？（MIPI lane 不匹配、clock、sensor 初始化、vb2 buffer 状态）\n17. 画面花屏/撕裂怎么排查？（时序、带宽、buffer 同步、DMA 对齐）\n18. 颜色异常怎么排查？（Bayer 格式、ISP 配置、AWB、LSC）\n\n**进阶：**\n19. Ping-Pong Buffer + Dummy Buffer 原理（RK 为什么要双缓冲、dummy buffer 的作用）\n20. Vblank/Hblank 与帧率的关系（公式推导：帧率 = pixel_rate / (width + hblank) / (height + vblank)）\n\n### 输出格式\n- Markdown，代码块用 ```c\n- 每个回答中首次出现的结构体/函数给出完整定义\n- 追问之间用 **追问 N：** 标注\n- 回答长度适中，面试现场可口述的程度\n\n## 约束\n- 写入文件：`/home/para26/.openclaw/workspace-dev/camera-guide-part3-interview-questions.md`\n- 完成后 git add + commit + push（commit: \"dev: add camera guide part3 - interview questions and answers\"）\n- 完成后通知 main agent：文件路径和 commit hash",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "kimi/kimi-code",
+      "workspaceDir": "/home/para26/.openclaw/workspace-dev",
+      "runTimeoutSeconds": 600,
+      "createdAt": 1777700825072,
+      "startedAt": 1777700844285,
+      "sessionStartedAt": 1777700825072,
+      "accumulatedRuntimeMs": 0,
+      "cleanupHandled": true,
+      "completionAnnouncedAt": 1777701444895,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1777701444614,
+      "outcome": {
+        "status": "timeout",
+        "startedAt": 1777700844285,
+        "endedAt": 1777701444614,
+        "elapsedMs": 600329
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": "[Partial progress: 20 tool call(s) executed before timeout]",
+      "frozenResultCapturedAt": 1777701432279,
+      "endedHookEmittedAt": 1777701445081,
+      "cleanupCompletedAt": 1777701445084
+    }
+  }
 }

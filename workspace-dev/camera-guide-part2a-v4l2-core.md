@@ -1,6 +1,6 @@
 # Linux 嵌入式 Camera 面试指南 — Part 2a：V4L2 核心源码走读
 
-> **面向读者**：Suhppi（嵌入式 Linux 驱动开发工程师，正点原子 ATK-RK3588 平台）
+> **面向读者**：仙人（嵌入式 Linux 驱动开发工程师，正点原子 ATK-RK3588 平台）
 > **目标**：从内核源码级理解 V4L2 核心机制，建立从 `ioctl()` 到硬件 DMA 的完整调用链认知
 > **深度要求**：不仅讲"是什么"，更讲"内核在哪一行代码、为什么这样实现"
 > **源码基线**：Linux 6.x 内核 `drivers/media/v4l2-core/` 与 `drivers/media/common/videobuf2/`

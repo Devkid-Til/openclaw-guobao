@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "lastGood": {
+    "kimi": "kimi:default"
+  },
+  "usageStats": {
+    "kimi:default": {
+      "errorCount": 0,
+      "lastUsed": 1777685693404
+    }
+  }
+}
