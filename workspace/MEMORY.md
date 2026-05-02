@@ -93,6 +93,14 @@ Suhppi 手动维护，不要修改 openclaw.json 配置。
 - Obsidian vault 配置：`~/.openclaw/vault/`
 - subagent spawn 配置修复：`allowAgents: ["dev", "fin", "life", "scrubber"]`
 - 邮件监控服务（imap163-proxy/notify）未安装
+- **workspace 结构统一 sibling 模式**（feishu/qqbot 从 `workspace/` 嵌套移出至根目录）
+- **plugins.allow 白名单**（仅加载 6 个必要插件，禁用 10+ 国外捆绑插件）
+- **全局宪法新增自动归类规则**（边界守卫：规则类内容自动归入 AGENTS.md）
+- **Git 操作禁止 `-f` 规则**（安全红线第 6 条）
+- **dev 产出文件目录规范**（`workspace-dev/output/`）
+- 补齐 life/scrubber HEARTBEAT.md 和 memory/ 目录
+- 清理 workspace/test/ 残留、移除 .bak 文件
+- 生成内容屏蔽（HTML/MP3 报告不入 git）
 
 ---
 
