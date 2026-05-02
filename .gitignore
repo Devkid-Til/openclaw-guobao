@@ -54,6 +54,9 @@ workspace-fin/
 workspace-life/
 workspace-scrubber/
 
+# Obsidian vault (personal notes, not version controlled)
+vault/
+
 # Runtime SQLite (Feishu, etc.)
 memory/
 cron/
