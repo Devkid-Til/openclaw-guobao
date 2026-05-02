@@ -56,7 +56,7 @@
 | **产出文件** | `interview-guide-part<N>-<description>.md` |
 | **长任务机制** | 取消硬性超时，轮询状态，每 3~5 分钟报告 |
 | **用户中断** | 仙人随时说"停止/取消/算了"→ main kill 子 agent |
-| **Git 纪律** | 每 Part 完成后 `git add + commit + push` |
+| **Git 纪律** | dev 产出不入 git（`workspace-dev/output/` 在 .gitignore 中），由 main 统一合并归档 |
 
 ---
 
