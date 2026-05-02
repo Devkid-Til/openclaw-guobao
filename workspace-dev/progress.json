@@ -1,0 +1,9 @@
+{
+  "task_id": "ig-edrv-p2a-core-source",
+  "status": "completed",
+  "checkpoint": "全部完成：5个源码主题 + 附录索引",
+  "progress_pct": 100,
+  "last_update_ts": 1746207400,
+  "errors": [],
+  "summary": "Part 2a 核心源码走读已完成，文件共3414行，覆盖字符设备框架、sysfs/kobject、Platform Bus、Device Tree解析、中断子系统5大主题，包含源码逐行分析、调用链、关键结构体、面试常问点。"
+}
