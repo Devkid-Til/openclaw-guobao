@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日财经早报 2026年5月1日</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #f5f6fa; color: #2d3436; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #2d3436 0%, #636e72 100%); color: #fff; padding: 30px; border-radius: 12px 12px 0 0; text-align: center; }
+        .header h1 { font-size: 24px; margin-bottom: 5px; }
+        .header .date { font-size: 14px; opacity: 0.8; }
+        .section { background: #fff; margin: 0; padding: 25px; border-bottom: 1px solid #eee; }
+        .section:last-of-type { border-radius: 0 0 12px 12px; }
+        .section-title { font-size: 18px; font-weight: 700; color: #2d3436; margin-bottom: 15px; padding-left: 12px; border-left: 4px solid #0984e3; }
+        .summary-box { background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #0984e3; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid #e9ecef; }
+        th { background: #f8f9fa; font-weight: 600; text-align: center; }
+        td:first-child { text-align: left; font-weight: 500; }
+        td:last-child { text-align: center; }
+        .up { color: #e74c3c; }
+        .down { color: #27ae60; }
+        .flat { color: #636e72; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin: 2px; }
+        .tag-up { background: #ffeaa7; color: #d63031; }
+        .tag-down { background: #dfe6e9; color: #636e72; }
+        .news-item { padding: 12px 15px; margin-bottom: 10px; background: #f8f9fa; border-radius: 8px; border-left: 3px solid #0984e3; }
+        .news-item h4 { font-size: 14px; margin-bottom: 6px; color: #2d3436; }
+        .news-item p { font-size: 13px; color: #636e72; line-height: 1.5; }
+        .news-item .source { font-size: 12px; color: #0984e3; margin-top: 4px; }
+        .disclaimer { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 15px; font-size: 12px; color: #856404; line-height: 1.6; }
+        audio { width: 100%; margin-top: 15px; }
+        .chart-container { height: 300px; margin: 15px 0; }
+        .flex-row { display: flex; gap: 15px; flex-wrap: wrap; }
+        .stat-card { flex: 1; min-width: 120px; background: #f8f9fa; padding: 12px; border-radius: 8px; text-align: center; }
+        .stat-card .label { font-size: 12px; color: #636e72; }
+        .stat-card .value { font-size: 18px; font-weight: 700; margin: 5px 0; }
+        .stat-card .sub { font-size: 11px; }
+        .calendar-table th:first-child { width: 30%; }
+        .calendar-table th:last-child { width: 35%; }
+        .footer-note { padding: 15px 25px; background: #fff; border-top: 1px solid #eee; font-size: 12px; color: #636e72; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1>📈 每日财经早报</h1>
+        <div class="date">2026年5月1日（周五）· 五一假期 · A股休市</div>
+    </div>
+
+    <!-- 一、一句话总结 -->
+    <div class="section">
+        <div class="section-title">一、一句话总结</div>
+        <div class="summary-box">
+            <p>昨日（4/30）A股三大指数涨跌互现，沪指收报4112.16点微涨0.11%，科创50暴涨5.19%领跑；半导体产业链全面爆发，寒武纪午后20%涨停。沪深两市成交额达27595亿元，较前日放量1504亿。隔夜美股三大指数集体收涨，道指涨1.62%，标普500涨1.02%，纳指涨0.89%。</p>
+        </div>
+    </div>
+
+    <!-- 二、全球市场速览 -->
+    <div class="section">
+        <div class="section-title">二、全球市场速览</div>
+        <table>
+            <tr>
+                <th>指数</th>
+                <th>收盘价</th>
+                <th>涨跌幅</th>
+            </tr>
+            <tr>
+                <td>🇨🇳 上证指数</td>
+                <td>4,112.16</td>
+                <td class="up">+0.11%</td>
+            </tr>
+            <tr>
+                <td>🇨🇳 深证成指</td>
+                <td>15,107.55</td>
+                <td class="down">-0.09%</td>
+            </tr>
+            <tr>
+                <td>🇨🇳 沪深300</td>
+                <td>4,807.31</td>
+                <td class="down">-0.06%</td>
+            </tr>
+            <tr>
+                <td>🇨🇳 科创50</td>
+                <td>1,571.07</td>
+                <td class="up"><strong>+5.19%</strong></td>
+            </tr>
+            <tr>
+                <td>🇭🇰 恒生指数</td>
+                <td>26,072.24</td>
+                <td class="down">-1.27%</td>
+            </tr>
+            <tr>
+                <td>🇺🇸 标普500</td>
+                <td>7,209.01</td>
+                <td class="up">+1.02%</td>
+            </tr>
+            <tr>
+                <td>🇺🇸 纳斯达克</td>
+                <td>24,892.31</td>
+                <td class="up">+0.89%</td>
+            </tr>
+            <tr>
+                <td>🇺🇸 道琼斯</td>
+                <td>49,652.14</td>
+                <td class="up">+1.62%</td>
+            </tr>
+            <tr>
+                <td>🇬🇧 英国富时100</td>
+                <td>10,378.82</td>
+                <td class="up">+1.62%</td>
+            </tr>
+            <tr>
+                <td>🇯🇵 日经225</td>
+                <td>59,545.97</td>
+                <td class="up">+0.44%</td>
+            </tr>
+        </table>
+        <div style="font-size: 12px; color: #636e72; margin-top: 8px;">数据来源：东方财富、Yahoo Finance | 数据截至：2026/04/30 收盘</div>
+        <div class="chart-container">
+            <canvas id="indexChart"></canvas>
+        </div>
+    </div>
+
+    <!-- 三、A股板块热点 -->
+    <div class="section">
+        <div class="section-title">三、A股板块热点</div>
+        <div class="flex-row">
+            <div class="stat-card">
+                <div class="label">上涨家数</div>
+                <div class="value up">~2,900</div>
+                <div class="sub">近百股涨停</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">成交额</div>
+                <div class="value">27,595亿</div>
+                <div class="sub up">+1,504亿</div>
+            </div>
+        </div>
+
+        <h4 style="margin: 15px 0 8px;">🔥 领涨板块</h4>
+        <div style="margin-bottom: 15px;">
+            <span class="tag tag-up">燃料电池 +9.46%</span>
+            <span class="tag tag-up">集成电路制造 +6.56%</span>
+            <span class="tag tag-up">锂 +5.13%</span>
+            <span class="tag tag-up">半导体 +3.40%</span>
+            <span class="tag tag-up">半导体设备 +3.43%</span>
+            <span class="tag tag-up">模拟芯片设计 +4.63%</span>
+            <span class="tag tag-up">集成电路封测 +3.33%</span>
+            <span class="tag tag-up">能源金属</span>
+            <span class="tag tag-up">机器人</span>
+            <span class="tag tag-up">航天装备</span>
+            <span class="tag tag-up">军工电子</span>
+        </div>
+
+        <h4 style="margin: 15px 0 8px;">📉 领跌板块</h4>
+        <div style="margin-bottom: 15px;">
+            <span class="tag tag-down">酒店餐饮</span>
+            <span class="tag tag-down">玻璃玻纤</span>
+            <span class="tag tag-down">游戏</span>
+        </div>
+
+        <p style="font-size: 13px; color: #636e72;">半导体/芯片产业链全面爆发，三大利好集中来袭：①高层强调多路线布局前沿技术、全链条推进关键核心技术攻关；②TrendForce数据显示二季度DRAM合约价环比涨58%-63%，NAND Flash合约价环比涨70%-75%；③半导体公司一季报业绩超预期。国金证券指出，AI引爆的存储超级周期正在重塑行业估值逻辑。中金公司继续看好光通信、芯片定制服务、存储、晶圆代工等核心投资方向。</p>
+    </div>
+
+    <!-- 四、资金风向 -->
+    <div class="section">
+        <div class="section-title">四、资金风向</div>
+        <table>
+            <tr>
+                <th style="text-align:left;">指标</th>
+                <th>数据</th>
+                <th>备注</th>
+            </tr>
+            <tr>
+                <td>两市成交额（亿元）</td>
+                <td>27,595</td>
+                <td class="up">环比放量+1,504亿</td>
+            </tr>
+            <tr>
+                <td>北向资金净流入/流出（亿元）</td>
+                <td>数据暂缺</td>
+                <td style="color:#636e72;">五一假期数据延迟</td>
+            </tr>
+            <tr>
+                <td>半导体行业净流入（亿元）</td>
+                <td class="up">+69.31</td>
+                <td>主力资金净流入第一</td>
+            </tr>
+            <tr>
+                <td>通信设备净流出（亿元）</td>
+                <td class="down">-68.85</td>
+                <td>主力资金净流出第一</td>
+            </tr>
+            <tr>
+                <td>净流入前3行业</td>
+                <td colspan="2" style="text-align:left;">半导体、军工电子、风电设备</td>
+            </tr>
+        </table>
+        <p style="font-size: 12px; color: #636e72; margin-top: 8px;">数据来源：东方财富Choice（截至2026/04/30收盘）</p>
+        <p style="font-size: 12px; color: #856404; background: #fff3cd; padding: 8px 12px; border-radius: 6px; margin-top: 8px;">⚠️ 北向资金数据因接口限制暂缺，将于节后恢复更新。</p>
+    </div>
+
+    <!-- 五、宏观要闻与解读 -->
+    <div class="section">
+        <div class="section-title">五、宏观要闻与解读</div>
+
+        <div class="news-item">
+            <h4>① 统计局：4月官方制造业PMI为50.3%，连续三个月处于扩张区间</h4>
+            <p>4月制造业采购经理指数（PMI）为50.3%，较上月微降0.1个百分点，但仍连续三个月位于荣枯线之上。生产指数和新订单指数均高于临界点，表明制造业生产端和需求端总体稳定。原材料库存、从业人员和供应商配送时间指数低于临界点。</p>
+            <p style="margin-top: 5px; color: #636e72; font-size: 13px;"><strong>解读</strong>：中信证券认为，PMI连续三个月扩张印证经济复苏基础牢固，但环比微降说明复苏斜率有所放缓，后续需关注财政政策持续发力的节奏。华泰证券指出，高技术制造业PMI持续高于整体水平，显示产业升级动能充沛。</p>
+            <div class="source">来源：国家统计局 · 中信证券 / 华泰证券</div>
+        </div>
+
+        <div class="news-item">
+            <h4>② 习近平：以更大力度更实举措加强基础研究，进一步打牢科技强国建设根基</h4>
+            <p>高层在集体学习中强调，要把握人工智能发展大势，多路线布局前沿技术探索，全链条推进关键核心技术攻关，不断巩固人工智能发展领先地位。加快建设数字中国，全方位赋能经济社会发展。</p>
+            <p style="margin-top: 5px; color: #636e72; font-size: 13px;"><strong>解读</strong>：中金公司认为，政策信号强化了科技自立自强的战略方向，半导体、AI基础设施、算力芯片等领域将获得持续政策支持。国金证券指出，"存储超级周期"正在成为AI算力需求爆发的重要受益方向。</p>
+            <div class="source">来源：新华社 · 中金公司 / 国金证券</div>
+        </div>
+
+        <div class="news-item">
+            <h4>③ 寒武纪午后涨停，A股4月收官：科创50月涨超25%，创业板月涨超15%</h4>
+            <p>4月30日寒武纪午后封死20%涨停，报1699.96元，成交额超259亿。A股4月收官全线大涨，科创50指数4月涨幅超25%，创业板指月涨超15%并突破2015年6月高点，刷新年内新高。沪指站稳4100点整数关口。</p>
+            <p style="margin-top: 5px; color: #636e72; font-size: 13px;"><strong>解读</strong>：中信建投指出，科技板块是4月行情主线，科创板受AI算力、半导体周期复苏和国产替代逻辑三重驱动。天风证券提示，板块短期涨幅较大，需关注节后资金面变化及海外不确定性。</p>
+            <div class="source">来源：东方财富 · 中信建投 / 天风证券</div>
+        </div>
+
+        <div class="news-item">
+            <h4>④ 十四届全国政协经济委员会原副主任易会满被"双开"</h4>
+            <p>据中央纪委国家监委消息，十四届全国政协经济委员会原副主任易会满因严重违纪违法被开除党籍和公职。经查，易会满丧失理想信念，对抗组织审查，违规收受礼金，利用职务便利为他人在企业经营、项目承揽等方面谋利，非法收受巨额财物。</p>
+            <p style="margin-top: 5px; color: #636e72; font-size: 13px;"><strong>解读</strong>：分析人士指出，此举体现了监管部门持续深化金融反腐的决心，有助于净化资本市场生态。市场对相关消息反应有限。</p>
+            <div class="source">来源：中央纪委国家监委网站</div>
+        </div>
+
+        <div class="news-item">
+            <h4>⑤ 五粮液2025年净利润下滑超七成，2026年一季度净利润大增</h4>
+            <p>五粮液披露年报显示，2025年归母净利润大幅下滑超70%；同时披露的2026年一季报显示，一季度净利润同比大幅增长。白酒行业呈现"2025年触底、2026年回暖"格局。</p>
+            <p style="margin-top: 5px; color: #636e72; font-size: 13px;"><strong>解读</strong>：中信证券指出，白酒行业2025年经历深度调整，龙头企业主动去库存叠加消费场景恢复，2026年一季度业绩拐点已现。但需关注行业分化加剧，区域酒企复苏节奏可能慢于全国性龙头。</p>
+            <div class="source">来源：公司公告 · 中信证券</div>
+        </div>
+    </div>
+
+    <!-- 六、今日关注 -->
+    <div class="section">
+        <div class="section-title">六、今日关注</div>
+        <table class="calendar-table">
+            <tr>
+                <th style="text-align:center;">时间</th>
+                <th>事件</th>
+                <th>关注方向</th>
+            </tr>
+            <tr>
+                <td style="text-align:center;">5/1 开市</td>
+                <td>日经225照常交易（日本黄金周期间）</td>
+                <td>关注日本央行货币政策信号</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">5/1 晚间</td>
+                <td>美国4月ISM制造业PMI</td>
+                <td>经济景气度指标，影响美元/美债走势</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">5/1-5/5</td>
+                <td>🚫 A股五一假期休市</td>
+                <td>港股5/1休市，5/5恢复交易</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;">5/6</td>
+                <td>⚠️ A股节后恢复交易</td>
+                <td style="color:#d63031;font-weight:600;">关注节后资金回补及海外市场变化</td>
+            </tr>
+        </table>
+        <p style="font-size: 13px; color: #636e72; margin-top: 12px;">💡 提示：五一假期期间全球市场仍在交易，请关注中东局势、美国经济数据及日本央行动向对节后A股的潜在影响。</p>
+    </div>
+
+    <!-- Audio -->
+    <div class="section" style="border-radius: 0 0 12px 12px;">
+        <div class="section-title">📻 语音播报</div>
+        <audio controls preload="metadata">
+            <source src="audio_早报_20260501.mp3" type="audio/mpeg">
+            您的浏览器不支持音频播放
+        </audio>
+    </div>
+
+    <!-- 免责说明 -->
+    <div style="padding: 20px 0;">
+        <div class="disclaimer">
+            <strong>⚠️ 免责声明</strong><br>
+            本报告由AI自动生成，所有数据及分析仅供参考，不构成任何投资建议。市场有风险，投资需谨慎。数据来源包括东方财富、Yahoo Finance、国家统计局等公开渠道，尽管已尽力核实准确性，但可能存在数据延迟或误差，请以官方披露为准。过往表现不代表未来收益。
+        </div>
+        <div style="text-align: center; padding: 15px; font-size: 12px; color: #b2bec3;">
+            🔧 Generated by 果宝 · 2026-05-01
+        </div>
+    </div>
+</div>
+
+<script>
+// Chart: Global Index Performance
+const ctx = document.getElementById('indexChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['上证指数', '深证成指', '沪深300', '科创50', '恒生指数', '标普500', '纳斯达克', '道琼斯', '富时100', '日经225'],
+        datasets: [{
+            label: '涨跌幅 (%)',
+            data: [0.11, -0.09, -0.06, 5.19, -1.27, 1.02, 0.89, 1.62, 1.62, 0.44],
+            backgroundColor: [
+                'rgba(231, 76, 60, 0.7)',
+                'rgba(39, 174, 96, 0.7)',
+                'rgba(39, 174, 96, 0.7)',
+                'rgba(231, 76, 60, 0.9)',
+                'rgba(39, 174, 96, 0.7)',
+                'rgba(231, 76, 60, 0.7)',
+                'rgba(231, 76, 60, 0.7)',
+                'rgba(231, 76, 60, 0.7)',
+                'rgba(231, 76, 60, 0.7)',
+                'rgba(231, 76, 60, 0.7)'
+            ],
+            borderColor: [
+                '#e74c3c', '#27ae60', '#27ae60', '#e74c3c',
+                '#27ae60', '#e74c3c', '#e74c3c', '#e74c3c',
+                '#e74c3c', '#e74c3c'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: '全球主要指数涨跌幅（2026/04/30）', font: { size: 14 } }
+        },
+        scales: {
+            y: {
+                ticks: { callback: (v) => v + '%' }
+            }
+        }
+    }
+});
+</script>
+</body>
+</html>

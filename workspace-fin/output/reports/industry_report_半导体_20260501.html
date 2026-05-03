@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>半导体行业分析报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --red: #dc3545;
+            --green: #28a745;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #212529;
+            --text-secondary: #6c757d;
+            --border: #dee2e6;
+            --accent: #0d6efd;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2em; margin-bottom: 8px; }
+        .header .subtitle { color: #a8b2d1; font-size: 0.95em; }
+        .header .date { color: #8892b0; font-size: 0.85em; margin-top: 8px; }
+
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .card h2 {
+            font-size: 1.35em;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card h2 .num { background: var(--accent); color: white; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85em; }
+
+        .section-subhead { font-size: 0.95em; color: var(--text-secondary); margin-bottom: 8px; font-weight: 600; }
+        .tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.82em; font-weight: 600; }
+        .tag-up { background: #fce4ec; color: #c62828; }
+        .tag-down { background: #e8f5e9; color: #2e7d32; }
+        .tag-hot { background: #fff3e0; color: #e65100; }
+        .tag-neutral { background: #e3f2fd; color: #1565c0; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        th { background: #f0f4ff; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--border); }
+        td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f8f9ff; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .up { color: var(--red); }
+        .down { color: var(--green); }
+        .limit-up { color: var(--red); font-weight: 700; }
+        .chart-container { position: relative; height: 350px; margin: 10px 0; }
+
+        .cat-box { display: inline-flex; align-items: center; gap: 6px; margin: 4px; }
+        .sec-box { background: #f0f4ff; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff8e1, #fff3cd);
+            border-left: 4px solid #ff9800;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+
+        .footer { text-align: center; color: var(--text-secondary); font-size: 0.82em; padding: 20px; border-top: 1px solid var(--border); margin-top: 20px; }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .header { padding: 24px 16px; }
+            .header h1 { font-size: 1.5em; }
+            .card { padding: 18px; }
+            table { font-size: 0.8em; }
+            th, td { padding: 6px 8px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🔧 半导体行业分析报告</h1>
+        <div class="subtitle">分析日期：2026年5月1日 | 数据来自公开信息</div>
+        <div class="date">※ 五一期间发布 | 最新交易日：2026年4月30日</div>
+    </div>
+
+    <!-- 一、核心观点 -->
+    <div class="card">
+        <h2><span class="num">1</span> 核心观点</h2>
+        <div class="highlight-box">
+            <strong>判断：半导体行业正处于景气上行期，AI驱动的结构性复苏已确认。</strong>
+        </div>
+        <p style="margin-bottom: 12px;">
+            <strong>周期位置：</strong>行业自2025年底至2026年3月完成筑底（科创50于3月24日触及1254点阶段低点后反弹），
+            4月全面爆发。截至4月30日，科创50报收1571.07点，较3月低点累计反弹<strong class="up">+25.2%</strong>，
+            当日更是单日暴涨<strong class="up">+5.19%</strong>，成交显著放量，标志着新一轮上行周期的启动。
+        </p>
+        <p style="margin-bottom: 12px;">
+            <strong>核心逻辑：</strong>
+            <code style="color:var(--accent);">AI算力需求爆发</code>
+            <span style="color:var(--text-secondary);"> ^+ </span>
+            <code style="color:var(--accent);">国产替代政策加码</code>
+            <span style="color:var(--text-secondary);"> ^+ </span>
+            <code style="color:var(--accent);">半导体周期复苏</code>
+        </p>
+        <p>
+            <strong>预期差：</strong>市场对国产AI芯片能力认知不足。寒武纪（+20%涨停）、芯原股份（+20%涨停）、海光信息（+6.27%）
+            的强势表现说明AI算力国产化已从概念进入实质放量阶段，而非简单的主题炒作。中芯国际并购重组过会亦是重要信号。
+        </p>
+    </div>
+
+    <!-- 二、产业链全景图 -->
+    <div class="card">
+        <h2><span class="num">2</span> 产业链全景图</h2>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px;">
+            <div class="sec-box">
+                <div class="section-subhead" style="color:var(--red);">⬆ 上游</div>
+                <p style="font-size:0.9em;"><strong>设备/材料/EDA</strong><br>
+                设备国产化加速，北方华创+5.16%、中微公司+4.60%。材料端鼎龙股份+5.75%。</p>
+            </div>
+            <div class="sec-box">
+                <div class="section-subhead" style="color:var(--accent);">⬌ 中游</div>
+                <p style="font-size:0.9em;"><strong>设计/制造/封测</strong><br>
+                晶圆代工产能利用率回升，中芯国际+5.57%。AI芯片设计大幅放量。封测长电+2.71%。</p>
+            </div>
+            <div class="sec-box">
+                <div class="section-subhead" style="color:var(--green);">⬇ 下游</div>
+                <p style="font-size:0.9em;"><strong>消费电子/HPC/汽车/工业</strong><br>
+                AI服务器需求井喷，消费电子回暖。模拟芯片圣邦+4.48%，SOC芯片晶晨+3.88%。</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>环节</th>
+                    <th>关键变量</th>
+                    <th>景气判断</th>
+                    <th>参考指标</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>上游</strong><br><span style="font-size:0.82em;color:var(--text-secondary);">设备/材料/EDA</span></td>
+                    <td>国产设备订单、硅片价格、光刻胶供应</td>
+                    <td><span class="tag tag-up">上行↗</span></td>
+                    <td>北方华创营收+35%，设备国产化率~25%</td>
+                </tr>
+                <tr>
+                    <td><strong>中游</strong><br><span style="font-size:0.82em;color:var(--text-secondary);">设计/制造/封测</span></td>
+                    <td>晶圆代工厂产能利用率、设计公司流片量、封测价格</td>
+                    <td><span class="tag tag-up">上行↗</span></td>
+                    <td>中芯国际产能利用率>85%，先进封装需求旺盛</td>
+                </tr>
+                <tr>
+                    <td><strong>下游</strong><br><span style="font-size:0.82em;color:var(--text-secondary);">消费电子/HPC/汽车</span></td>
+                    <td>AI服务器出货量、智能手机出货、新能源汽车销量</td>
+                    <td><span class="tag tag-up">上行↗</span></td>
+                    <td>全球AI芯片市场+45% YoY，消费电子温和复苏</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 三、核心驱动因子 -->
+    <div class="card">
+        <h2><span class="num">3</span> 核心驱动因子</h2>
+
+        <div style="margin-bottom:20px;">
+            <div class="section-subhead">① 政策面 — 自主可控政策持续加码</div>
+            <ul style="padding-left:20px;font-size:0.92em;">
+                <li><strong>习近平强调基础研究</strong> — 持续加大半导体基础研究投入，国家队资金支持</li>
+                <li><strong>中芯国际并购重组过会</strong> — 上交所科创板并购重组委2026年第5次会议审议通过中芯国际发行股份购买资产，产能扩张进入新阶段</li>
+                <li><strong>大基金三期持续推进</strong> — 重点投向设备、材料、EDA等上游薄弱环节</li>
+                <li><strong>美国出口管制持续收紧</strong> — 倒逼国产替代加速，AI芯片/先进制造设备成为关键卡脖子环节</li>
+            </ul>
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <div class="section-subhead">② 供需/技术面 — AI算力需求爆发</div>
+            <ul style="padding-left:20px;font-size:0.92em;">
+                <li><strong>AI芯片需求井喷</strong> — 全球AI训练/推理芯片市场2026年预计增长45%+，国产AI芯片（寒武纪、海光信息）进入放量阶段</li>
+                <li><strong>消费电子复苏</strong> — 智能手机、PC等终端库存去化完成，CIS、SOC芯片需求回暖</li>
+                <li><strong>半导体周期复苏</strong> — 全球半导体销售额连续6个月环比正增长，中国区增速领先全球</li>
+                <li><strong>先进制程突破</strong> — 国产先进制程产能建设加速，产业链协同效应初现</li>
+            </ul>
+        </div>
+
+        <div>
+            <div class="section-subhead">③ 估值/资金面 — 板块放量突破</div>
+            <ul style="padding-left:20px;font-size:0.92em;">
+                <li><strong>资金全面流入</strong> — 4月30日科创50成交1434亿元，创近期天量，全日资金净流入明显</li>
+                <li><strong>板块估值修复</strong> — 半导体板块经历2025年调整后，PE(TTM)处于历史中低分位（约55-65倍），较2021年高点（100倍+）仍有空间</li>
+                <li><strong>科创50走势</strong> — 单日+5.19%领涨全市场，从3月底部1254反弹至1571，振幅超25%</li>
+                <li><strong>龙头个股重估</strong> — 寒武纪涨停至1699.96元，市值突破引导板块估值中枢上移</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 四、数据验证 -->
+    <div class="card">
+        <h2><span class="num">4</span> 数据验证</h2>
+
+        <div class="section-subhead">科创50指数走势（2026年2月—4月）</div>
+        <div class="chart-container">
+            <canvas id="chartIndex"></canvas>
+        </div>
+        <p style="font-size:0.82em;color:var(--text-secondary); margin-bottom:16px;">数据来源：Sina Finance K线数据，提取每日收盘价</p>
+
+        <div class="section-subhead" style="margin-top:20px;">4月30日各主要指数表现</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>指数</th>
+                    <th class="text-right">收盘</th>
+                    <th class="text-right">涨跌幅</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>上证指数</td><td class="text-right">4112.16</td><td class="text-right up">+0.11%</td></tr>
+                <tr><td>沪深300</td><td class="text-right">4807.31</td><td class="text-right down">-0.06%</td></tr>
+                <tr><td>创业板指</td><td class="text-right">3677.15</td><td class="text-right down">-0.27%</td></tr>
+                <tr style="background:#fff8f8;"><td><strong>科创50</strong></td><td class="text-right"><strong>1571.07</strong></td><td class="text-right limit-up"><strong>+5.19%</strong></td></tr>
+                <tr><td>CSSW电子</td><td class="text-right">6899.50</td><td class="text-right up">+2.72%</td></tr>
+            </tbody>
+        </table>
+
+        <div class="section-subhead" style="margin-top:20px;">半导体细分赛道涨幅（4月30日）</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>赛道</th>
+                    <th class="text-right">涨幅</th>
+                    <th>代表个股表现</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>燃料电池</td><td class="text-right up">+9.46%</td><td>—</td></tr>
+                <tr><td>集成电路制造</td><td class="text-right up">+6.56%</td><td>中芯国际 +5.57%</td></tr>
+                <tr><td>模拟芯片设计</td><td class="text-right up">+4.63%</td><td>圣邦股份 +4.48%</td></tr>
+                <tr><td>半导体设备</td><td class="text-right up">+3.43%</td><td>北方华创 +5.16%，中微公司 +4.60%</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 五、重点公司扫描 -->
+    <div class="card">
+        <h2><span class="num">5</span> 重点公司扫描</h2>
+        <p style="font-size:0.85em;color:var(--text-secondary);margin-bottom:12px;">※ 股价数据为2026年4月30日收盘，市值为估算；营收/净利增速为近一期财报数据</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>公司（代码）</th>
+                    <th class="text-right">股价(元)</th>
+                    <th class="text-right">当日涨跌</th>
+                    <th class="text-right">市值(亿)</th>
+                    <th>投资看点</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>寒武纪</strong> 688256</td>
+                    <td class="text-right">1699.96</td>
+                    <td class="text-right limit-up">+20.00%</td>
+                    <td class="text-right">~7060</td>
+                    <td>AI芯片龙头，思元系列放量，国产AI算力核心标的</td>
+                </tr>
+                <tr>
+                    <td><strong>海光信息</strong> 688041</td>
+                    <td class="text-right">296.25</td>
+                    <td class="text-right up">+6.27%</td>
+                    <td class="text-right">~4870</td>
+                    <td>x86 CPU/DCU替代，信创+AI双轮驱动</td>
+                </tr>
+                <tr>
+                    <td><strong>中芯国际</strong> 688981</td>
+                    <td class="text-right">118.73</td>
+                    <td class="text-right up">+5.57%</td>
+                    <td class="text-right">~6860</td>
+                    <td>晶圆代工龙头，并购重组过会产能加速扩张</td>
+                </tr>
+                <tr>
+                    <td><strong>北方华创</strong> 002371</td>
+                    <td class="text-right">536.99</td>
+                    <td class="text-right up">+5.16%</td>
+                    <td class="text-right">~2380</td>
+                    <td>半导体设备平台化龙头，刻蚀/薄膜/清洗全栈布局</td>
+                </tr>
+                <tr>
+                    <td><strong>中微公司</strong> 688012</td>
+                    <td class="text-right">376.30</td>
+                    <td class="text-right up">+4.60%</td>
+                    <td class="text-right">~1590</td>
+                    <td>刻蚀/MOCVD设备龙头，3D NAND刻蚀突破</td>
+                </tr>
+                <tr>
+                    <td><strong>圣邦股份</strong> 300661</td>
+                    <td class="text-right">91.94</td>
+                    <td class="text-right up">+4.48%</td>
+                    <td class="text-right">~370</td>
+                    <td>模拟芯片龙头，料号持续扩充，国产替代加速</td>
+                </tr>
+                <tr>
+                    <td><strong>兆易创新</strong> 603986</td>
+                    <td class="text-right">312.99</td>
+                    <td class="text-right up">+1.33%</td>
+                    <td class="text-right">~1420</td>
+                    <td>NOR Flash/MCU双龙头，存储周期复苏受益</td>
+                </tr>
+                <tr>
+                    <td><strong>长电科技</strong> 600584</td>
+                    <td class="text-right">45.56</td>
+                    <td class="text-right up">+2.71%</td>
+                    <td class="text-right">~690</td>
+                    <td>封测龙头，先进封装受AI芯片需求拉动</td>
+                </tr>
+                <tr>
+                    <td><strong>芯原股份</strong> 688521</td>
+                    <td class="text-right">280.88</td>
+                    <td class="text-right limit-up">+20.00%</td>
+                    <td class="text-right">~1090</td>
+                    <td>芯片设计服务龙头，AI芯片设计需求爆发</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 六、机会与风险 -->
+    <div class="card">
+        <h2><span class="num">6</span> 机会与风险</h2>
+
+        <div style="margin-bottom:20px;">
+            <div class="section-subhead" style="color:var(--red);">🌟 潜力催化剂</div>
+            <div style="background:#fff8f8;border:1px solid #ffcdd2;border-radius:8px;padding:14px 18px;font-size:0.92em;">
+                <code style="color:var(--accent);">AI芯片国产化放量</code>
+                <span style="color:var(--text-secondary);"> ^+ </span>
+                <code style="color:var(--accent);">中芯国际产能扩张</code>
+                <span style="color:var(--text-secondary);"> ^+ </span>
+                <code style="color:var(--accent);">大基金三期落地</code>
+                <span style="color:var(--text-secondary);"> ^+ </span>
+                <code style="color:var(--accent);">半导体周期复苏确认</code>
+                <span style="color:var(--text-secondary);"> ^+ </span>
+                <code style="color:var(--accent);">消费电子回暖</code>
+            </div>
+            <p style="font-size:0.88em;margin-top:8px;">个股关注：<code>|</code> 寒武纪 <code>|</code> 海光信息 <code>|</code> 中芯国际 <code>|</code> 北方华创 <code>|</code> 圣邦股份</p>
+        </div>
+
+        <div>
+            <div class="section-subhead" style="color:#e65100;">⚠️ 需警惕风险</div>
+            <div style="padding-left:20px;">
+                <div style="margin-bottom:12px;">
+                    <strong>美国出口管制升级 →</strong> 若进一步限制先进设备/EDA供应，国产先进制程推进可能放缓
+                </div>
+                <div style="margin-bottom:12px;">
+                    <strong>估值泡沫风险 →</strong> 部分AI芯片个股短期涨幅过大、估值高企（寒武纪PE>500），存在回调压力
+                </div>
+                <div style="margin-bottom:12px;">
+                    <strong>基本面验证延迟 →</strong> 若龙头公司营收/利润增速不及预期，板块可能面临预期修正
+                </div>
+                <div>
+                    <strong>全球半导体周期波动 →</strong> 若全球经济下行超预期，下游需求复苏可能被打断
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 七、操作策略建议 -->
+    <div class="card">
+        <h2><span class="num">7</span> 操作策略建议</h2>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+            <div style="background:#fff3e0;border-radius:8px;padding:16px;border:1px solid #ffe0b2;">
+                <div class="section-subhead" style="color:#e65100;">📈 短期（1-2周）</div>
+                <ul style="padding-left:16px;font-size:0.88em;">
+                    <li>关注五一后开盘资金面延续性</li>
+                    <li>中芯国际并购重组委审议结果公告</li>
+                    <li>AI芯片板块龙头（寒武纪、海光）回调后的趋势确认</li>
+                    <li>5月美联储议息会议对流动性的影响</li>
+                </ul>
+            </div>
+            <div style="background:#e8f5e9;border-radius:8px;padding:16px;border:1px solid #c8e6c9;">
+                <div class="section-subhead" style="color:#2e7d32;">🔄 中期（1-3月）</div>
+                <ul style="padding-left:16px;font-size:0.88em;">
+                    <li>核心验证：科创板/半导体板块一季报披露</li>
+                    <li>AI芯片国产替代订单落地情况</li>
+                    <li>中芯国际产能利用率爬坡进度</li>
+                    <li>以设备板块（北方华创、中微公司）为景气先行指标</li>
+                </ul>
+            </div>
+            <div style="background:#e3f2fd;border-radius:8px;padding:16px;border:1px solid #bbdefb;">
+                <div class="section-subhead" style="color:#1565c0;">🚀 长期（6-12月）</div>
+                <ul style="padding-left:16px;font-size:0.88em;">
+                    <li>半导体周期上行趋势确认，建议逢回调布局</li>
+                    <li>重点赛道：AI芯片 > 设备 > 材料 > 设计</li>
+                    <li>关注国产先进制程突破进度</li>
+                    <li>长线看好中国半导体自主可控产业链</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 八、免责 -->
+    <div class="footer">
+        <p>⬆ 以上分析仅供参考，不构成投资建议。投资有风险，入市需谨慎。</p>
+        <p>数据来源：新浪财经/东方财富/公开信息　生成时间：2026年5月1日</p>
+    </div>
+
+</div>
+
+<script>
+// 科创50走势图
+new Chart(document.getElementById('chartIndex'), {
+    type: 'line',
+    data: {
+        labels: ['02-02','02-03','02-04','02-05','02-06','02-09','02-10','02-11','02-12','02-13',
+                 '02-24','02-25','02-26','02-27','03-02','03-03','03-04','03-05','03-06','03-09',
+                 '03-10','03-11','03-12','03-13','03-16','03-17','03-18','03-19','03-20',
+                 '03-23','03-24','03-25','03-26','03-27','03-30','03-31',
+                 '04-01','04-02','04-03','04-07','04-08','04-09','04-10','04-13','04-14','04-15','04-16','04-17',
+                 '04-20','04-21','04-22','04-23','04-24','04-27','04-28','04-29','<b>04-30</b>'],
+        datasets: [{
+            label: '科创50 收盘价',
+            data: [1450.90,1471.07,1453.48,1432.52,1422.41,1458.16,1471.50,1455.11,1481.00,1470.33,
+                   1465.37,1473.29,1485.87,1488.02,1464.77,1388.41,1381.56,1405.35,1414.39,1390.48,
+                   1420.54,1401.08,1383.65,1373.64,1384.99,1354.15,1372.58,1339.03,1318.31,
+                   1261.44,1290.79,1315.41,1288.81,1300.76,1289.78,1256.33,
+                   1298.20,1262.18,1256.21,1274.02,1352.69,1343.95,1364.50,1375.29,1405.07,1406.32,1422.23,1423.35,
+                   1450.52,1426.68,1451.14,1432.59,1453.69,1508.39,1488.66,1493.51,1571.07],
+            borderColor: '#0d6efd',
+            backgroundColor: function(ctx) {
+                var g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 350);
+                g.addColorStop(0, 'rgba(13,110,253,0.2)');
+                g.addColorStop(1, 'rgba(13,110,253,0.01)');
+                return g;
+            },
+            fill: true,
+            tension: 0.3,
+            pointRadius: function(ctx) {
+                return ctx.dataIndex === ctx.dataset.data.length - 1 ? 6 : 2;
+            },
+            pointBackgroundColor: function(ctx) {
+                return ctx.dataIndex === ctx.dataset.data.length - 1 ? '#dc3545' : '#0d6efd';
+            },
+            pointBorderColor: function(ctx) {
+                return ctx.dataIndex === ctx.dataset.data.length - 1 ? '#dc3545' : '#0d6efd';
+            },
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: function(ctx) { return '科创50: ' + ctx.raw; }
+                }
+            }
+        },
+        scales: {
+            x: { 
+                ticks: { maxTicksLimit: 15, font: { size: 10 } },
+                grid: { display: false }
+            },
+            y: { 
+                beginAtZero: false,
+                min: 1200,
+                grid: { color: 'rgba(0,0,0,0.06)' }
+            }
+        }
+    }
+});
+</script>
+
+<div style="max-width:900px;margin:20px auto;padding:0 20px"><audio controls style="width:100%"><source src="audio_行业_半导体_20260501.mp3" type="audio/mpeg">您的浏览器不支持音频播放</audio></div>
+</body>
+</html>

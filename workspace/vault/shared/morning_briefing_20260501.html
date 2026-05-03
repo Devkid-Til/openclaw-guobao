@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>财经早报 | 2026年5月1日</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+    color: #2c3e50;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 40px 30px;
+    margin-bottom: 24px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+  .header .sunrise { font-size: 48px; display: block; margin-bottom: 8px; }
+  .header .date {
+    font-size: 16px;
+    opacity: 0.8;
+    margin-top: 8px;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+  .header .subtitle {
+    font-size: 14px;
+    opacity: 0.6;
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .icon { font-size: 24px; }
+  .section-title.a-share { border-color: #e74c3c; color: #c0392b; }
+  .section-title.hk-share { border-color: #e67e22; color: #d35400; }
+  .section-title.us-share { border-color: #2980b9; color: #1a5276; }
+  .section-title.world { border-color: #27ae60; color: #1e8449; }
+  .section-title.news { border-color: #8e44ad; color: #6c3483; }
+  .section-title.watch { border-color: #f39c12; color: #b7950b; }
+  .market-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .market-row:last-child { border-bottom: none; }
+  .market-name { font-weight: 600; font-size: 15px; }
+  .market-value { font-size: 18px; font-weight: 700; font-family: "SF Mono", "Menlo", "Consolas", monospace; }
+  .up { color: #e74c3c; }
+  .down { color: #27ae60; }
+  .neutral { color: #7f8c8d; }
+  .change { font-size: 14px; margin-left: 8px; font-weight: 500; }
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+  .tag-up { background: #fde8e8; color: #e74c3c; }
+  .tag-down { background: #e8f8e8; color: #27ae60; }
+  .tag-record { background: #fff3cd; color: #856404; }
+  .sub-indices { margin-top: 12px; padding: 12px; background: #f8f9fa; border-radius: 10px; }
+  .sub-index-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  .sub-index-row .name { color: #555; }
+  .sub-index-row .val { font-weight: 600; font-family: "SF Mono", "Menlo", "Consolas", monospace; }
+  .news-item {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #8e44ad;
+    font-size: 15px;
+    transition: background 0.2s;
+  }
+  .news-item:hover { background: #eeeef5; }
+  .news-item:last-child { margin-bottom: 0; }
+  .news-item .highlight { color: #8e44ad; font-weight: 600; }
+  .watch-box {
+    background: linear-gradient(135deg, #fff8e1, #fffde7);
+    border: 1px solid #ffe082;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .watch-box p { margin-bottom: 6px; font-size: 14px; line-height: 1.8; }
+  .watch-box p:last-child { margin-bottom: 0; }
+  .watch-box .label { font-weight: 600; color: #f57f17; }
+  .footer {
+    text-align: center;
+    color: #95a5a6;
+    font-size: 13px;
+    padding: 20px 0;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 10px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 6px;
+    background: #e74c3c;
+    color: #fff;
+  }
+  .badge-record { background: #e67e22; }
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .header { padding: 28px 20px; }
+    .header h1 { font-size: 22px; }
+    .section { padding: 16px; }
+    .market-row { flex-wrap: wrap; }
+    .market-value { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="sunrise">🌅</span>
+    <h1>财经早报</h1>
+    <div class="date">2026年5月1日（星期五）</div>
+    <div class="subtitle">早安，开启今日投资视野</div>
+  </div>
+
+  <!-- Section 1: A股 -->
+  <div class="section">
+    <div class="section-title a-share">
+      <span class="icon">🇨🇳</span> A 股行情 <span style="font-size:14px;font-weight:400;color:#999;margin-left:8px;">4月30日收盘</span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">上证综指</span>
+      <span>
+        <span class="market-value">4,112.16</span>
+        <span class="change up">+0.11%</span>
+      </span>
+    </div>
+    <div style="background:#fdf2f2;padding:12px;border-radius:10px;margin-top:12px;">
+      <span>📌 今日A股休市（劳动节假期），下个交易日 <strong>5月6日</strong> 恢复。</span>
+    </div>
+  </div>
+
+  <!-- Section 2: 港股 -->
+  <div class="section">
+    <div class="section-title hk-share">
+      <span class="icon">🇭🇰</span> 港股行情 <span style="font-size:14px;font-weight:400;color:#999;margin-left:8px;">5月1日收盘</span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">恒生指数</span>
+      <span>
+        <span class="market-value">25,776.53</span>
+        <span class="change down">-1.28%</span>
+        <span class="tag tag-down">回调</span>
+      </span>
+    </div>
+    <div style="padding:10px 0;font-size:14px;color:#666;">恒指回调，科技股拖累明显。</div>
+  </div>
+
+  <!-- Section 3: 美股 -->
+  <div class="section">
+    <div class="section-title us-share">
+      <span class="icon">🇺🇸</span> 美股行情 <span style="font-size:14px;font-weight:400;color:#999;margin-left:8px;">4月30日收盘</span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">道琼斯</span>
+      <span>
+        <span class="market-value">49,652.14</span>
+        <span class="change up">+1.62%</span>
+        <span class="tag tag-up">大涨800点</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">标普500</span>
+      <span>
+        <span class="market-value">7,209.01</span>
+        <span class="change up">+1.02%</span>
+        <span class="tag tag-record">🏆 历史新高</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">纳斯达克</span>
+      <span>
+        <span class="market-value">24,892.31</span>
+        <span class="change up">+0.89%</span>
+        <span class="tag tag-record">🏆 历史新高</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">罗素2000</span>
+      <span>
+        <span class="market-value">2,799.90</span>
+        <span class="change up">+2.21%</span>
+        <span class="tag tag-up">小盘领涨</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">VIX恐慌指数</span>
+      <span>
+        <span class="market-value">16.89</span>
+        <span class="change down">-10.21%</span>
+        <span class="tag tag-down">极度乐观</span>
+      </span>
+    </div>
+
+    <div class="sub-indices">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px;">📊 标普500板块表现（全线上涨）</div>
+      <div class="sub-index-row">
+        <span class="name">工业</span>
+        <span class="val up">+2.76%</span>
+      </div>
+      <div class="sub-index-row">
+        <span class="name">公用事业</span>
+        <span class="val up">+2.55%</span>
+      </div>
+      <div class="sub-index-row">
+        <span class="name">医疗保健</span>
+        <span class="val up">+2.20%</span>
+      </div>
+      <div class="sub-index-row">
+        <span class="name">科技</span>
+        <span class="val up">+0.23%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: 其他市场 -->
+  <div class="section">
+    <div class="section-title world">
+      <span class="icon">🌍</span> 其他主要市场
+    </div>
+    <div class="market-row">
+      <span class="market-name">🇯🇵 日经225</span>
+      <span>
+        <span class="market-value">59,616.32</span>
+        <span class="change up">+0.56%</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">🇩🇪 德国DAX</span>
+      <span>
+        <span class="market-value">24,292.38</span>
+        <span class="change up">+1.41%</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">🇬🇧 英国FTSE 100</span>
+      <span>
+        <span class="market-value">10,378.82</span>
+        <span class="change up">+1.62%</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">🇫🇷 法国CAC 40</span>
+      <span>
+        <span class="market-value">8,114.84</span>
+        <span class="change up">+0.53%</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">🥇 黄金</span>
+      <span>
+        <span class="market-value">$4,622.80</span>
+        <span class="change down">-0.15%</span>
+      </span>
+    </div>
+    <div class="market-row">
+      <span class="market-name">🛢️ WTI原油</span>
+      <span>
+        <span class="market-value">$105.21</span>
+        <span class="change up">+0.13%</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Section 5: 重大新闻 -->
+  <div class="section">
+    <div class="section-title news">
+      <span class="icon">📰</span> 重大新闻
+    </div>
+    <div class="news-item">
+      <span class="highlight">1.</span> 美股4月创2020年以来最佳月度表现，标普500累涨超10%
+    </div>
+    <div class="news-item">
+      <span class="highlight">2.</span> 苹果财报超预期，盘后涨超4%
+    </div>
+    <div class="news-item">
+      <span class="highlight">3.</span> Atlassian盘后暴涨25%
+    </div>
+    <div class="news-item">
+      <span class="highlight">4.</span> 标普拟加速超级IPO纳入指数
+    </div>
+    <div class="news-item">
+      <span class="highlight">5.</span> SEC批准纳斯达克预测市场期权，纽交所将启动代币化证券试点
+    </div>
+    <div class="news-item">
+      <span class="highlight">6.</span> NVIDIA跌4.63%收$199.57
+    </div>
+  </div>
+
+  <!-- Section 6: 今日关注 -->
+  <div class="section">
+    <div class="section-title watch">
+      <span class="icon">👀</span> 今日关注
+    </div>
+    <div class="watch-box">
+      <p><span class="label">🔴</span> A股劳动节休市至5月6日，下周三恢复交易。</p>
+      <p><span class="label">🟠</span> 美股盘后财报惯性延续，苹果、Atlassian等财报余热待消化。</p>
+      <p><span class="label">🟡</span> 油价维持$105高位，中东局势仍是关键风险变量。</p>
+      <p><span class="label">🟢</span> VIX跌破17，市场风险偏好高位运行，资金持续流入。</p>
+      <p><span class="label">🔵</span> 标普500 & 纳斯达克双创历史新高，关注后续动能持续性。</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    📊 财经早报 · 2026年5月1日<br>
+    数据仅供参考，不构成投资建议。投资有风险，入市需谨慎。
+  </div>
+
+</div>
+</body>
+</html>

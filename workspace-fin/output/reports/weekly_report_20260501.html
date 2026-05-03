@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本周财经热点与投资机会汇总_2026.4.27-4.30</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f6fa;
+            color: #2c3e50;
+            line-height: 1.7;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 40px 50px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a2e;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eef0f5;
+            padding-bottom: 20px;
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin: 30px 0 16px 0;
+            padding-left: 12px;
+            border-left: 4px solid #e74c3c;
+        }
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 18px 0 10px 0;
+        }
+        .section {
+            margin-bottom: 28px;
+        }
+        .news-item {
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #f8f9fc;
+            border-radius: 8px;
+            border-left: 3px solid #3498db;
+        }
+        .news-item .tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 10px;
+            margin-right: 8px;
+            background: #3498db;
+            color: #fff;
+        }
+        .news-item .tag-macro { background: #9b59b6; }
+        .news-item .tag-chip { background: #e74c3c; }
+        .news-item .tag-market { background: #2ecc71; }
+        .news-item .tag-company { background: #f39c12; }
+        .news-item .tag-policy { background: #1abc9c; }
+        .news-item .tag-global { background: #e67e22; }
+        .news-item .title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+        .news-item .desc { font-size: 13px; color: #555; }
+        .news-item .source { font-size: 12px; color: #999; margin-top: 4px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+        table th {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+        table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #eef0f5;
+        }
+        table tr:hover { background: #f8f9fc; }
+
+        .block-box {
+            background: #f8f9fc;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            border: 1px solid #e8eaf0;
+        }
+        .block-box .block-header {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        .block-box .logic {
+            font-size: 14px;
+            color: #444;
+            margin: 8px 0;
+        }
+        .block-box .stocks {
+            font-size: 14px;
+            color: #e74c3c;
+            font-weight: 500;
+            margin: 8px 0;
+        }
+        .block-box .advice {
+            font-size: 13px;
+            color: #666;
+            padding: 10px 14px;
+            background: #fff;
+            border-radius: 6px;
+            border: 1px dashed #ddd;
+            margin-top: 8px;
+        }
+        .block-box .advice strong { color: #e74c3c; }
+
+        .risk-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: #fff8f0;
+            border-radius: 6px;
+            border-left: 3px solid #e67e22;
+            font-size: 14px;
+        }
+
+        .chart-container {
+            margin: 25px 0;
+            padding: 15px;
+            background: #fafbfc;
+            border-radius: 10px;
+        }
+
+        .disclaimer {
+            margin-top: 35px;
+            padding: 18px 20px;
+            background: #f0f2f5;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .index-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .index-card {
+            flex: 1;
+            min-width: 140px;
+            background: #f8f9fc;
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: center;
+            border: 1px solid #e8eaf0;
+        }
+        .index-card .name { font-size: 13px; color: #888; }
+        .index-card .value { font-size: 22px; font-weight: 700; color: #1a1a2e; margin: 4px 0; }
+        .index-card .change { font-size: 14px; font-weight: 600; }
+        .index-card .change.up { color: #e74c3c; }
+        .index-card .change.down { color: #27ae60; }
+
+        .monthly-highlight {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .monthly-highlight .big-num { font-size: 32px; font-weight: 700; color: #f1c40f; }
+        .monthly-highlight .label { font-size: 14px; opacity: 0.8; margin-top: 4px; }
+
+        @media (max-width: 768px) {
+            .container { padding: 20px 16px; }
+            h1 { font-size: 22px; }
+            .index-summary { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 标题 -->
+    <h1>本周财经热点与投资机会汇总</h1>
+    <div class="subtitle">
+        2026.4.27 — 4.30（第18周）| 数据来源：券商研报/财经资讯/公开信息 | 五一假期·节前回顾
+    </div>
+
+    <!-- ===== 一、本周十大财经热点 ===== -->
+    <h2>一、本周十大财经热点</h2>
+    <div class="section">
+
+        <div class="news-item">
+            <span class="tag tag-market">市场·月度</span>
+            <div class="title">热点1. A股4月收官，创业板指月涨超15%，科创50大涨超25%</div>
+            <div class="desc">4月30日，A股4月最后一个交易日收盘。上证指数收报4112.16点，本月累计上涨约5.7%；创业板指收报3677.15点，全月涨幅逾15%；科创50指数收报1571.07点，4月累计涨幅超过25%，领跑全球主要指数。市场成交额放大至1.27万亿元，交投活跃。（东方财富网）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-macro">宏观</span>
+            <div class="title">热点2. 统计局：4月官方制造业PMI为50.3%，连续两个月处于扩张区间</div>
+            <div class="desc">4月30日，国家统计局公布数据，4月中国制造业采购经理指数（PMI）为50.3%，虽较上月下降0.1个百分点，但仍连续第二个月位于荣枯线50%以上，显示制造业持续温和扩张。非制造业PMI为51.2%，综合PMI产出指数为50.8%。（国家统计局/东方财富网）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-chip">芯片</span>
+            <div class="title">热点3. 芯片整条赛道狂飙！三大利好集中来袭</div>
+            <div class="desc">4月30日早盘，芯片板块全线上涨，芯片ETF一度大涨近6%。明微电子开盘后7分钟内20%封死涨停板，光莆股份连续两个20%涨停，寒武纪午后涨停报1699.96元，成交额超259亿元。三大利好共振：①习近平主席强调加强基础研究；②韩国半导体出口同比大增173%；③中东局势推升国产替代预期。（东方财富网）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-policy">政策</span>
+            <div class="title">热点4. 习近平：以更大力度更实举措加强基础研究，打牢科技强国根基</div>
+            <div class="desc">4月30日，中共中央总书记习近平在主持学习时强调，要以更大力度、更实举措加强基础研究，进一步打牢科技强国建设根基。政策信号提振科技板块情绪，半导体、光通信、AI算力等方向集体走强。（新华社/东方财富网）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-company">公司</span>
+            <div class="title">热点5. 五粮液2025年净利润下滑超七成，2026年一季度净利润大增</div>
+            <div class="desc">4月30日，五粮液发布财报：2025年全年净利润大幅下滑超70%，但2026年一季度净利润同比大增，超市场预期。白酒板块出现分化，市场关注消费复苏节奏和行业库存周期变化。（东方财富网）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-policy">监管</span>
+            <div class="title">热点6. 十四届全国政协经济委员会原副主任易会满被"双开"</div>
+            <div class="desc">4月30日，官方通报十四届全国政协经济委员会原副主任易会满严重违纪违法被开除党籍和公职。金融市场对此反应平稳。（东方财富网）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-global">地缘</span>
+            <div class="title">热点7. 美军突传大消息，伊朗重大警告；美政府称2月敌对行动已结束</div>
+            <div class="desc">4月30日夜盘期间，市场传出美军可能打击伊朗新方案的消息，引发全球市场短线跳水。5月1日早间，美国政府高级官员称根据《战争权力法》，2月28日开始的"敌对行动已结束"，市场情绪修复。国际油价维持100美元/桶上方。（财联社/新华社）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-global">全球</span>
+            <div class="title">热点8. 韩国4月半导体出口319亿美元，同比大增173%</div>
+            <div class="desc">5月1日公布的数据显示，受AI相关需求提振，韩国4月出口同比增长48.0%至858.9亿美元，其中半导体出口319亿美元，同比增幅高达173%，接近3月创下的328亿美元纪录。贸易顺差237.7亿美元。存储芯片出货强劲是主因。（财联社/韩国产业通商资源部）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-company">公司</span>
+            <div class="title">热点9. 寒武纪午后涨停，股价报1699.96元，成交额超259亿</div>
+            <div class="desc">4月30日午后，寒武纪（688256）封死涨停板，报收1699.96元，当日成交额突破259亿元，成为市场焦点。AI算力龙头股受芯片政策利好消息刺激大幅走强。（东方财富网）</div>
+        </div>
+
+        <div class="news-item">
+            <span class="tag tag-market">板块</span>
+            <div class="title">热点10. 五一假期出行景气延续，航运运价小幅上浮</div>
+            <div class="desc">上海航运交易所4月30日数据显示，SCFI综合指数为1911.40点，较上期上涨1.9%。五一假期铁路预计发送旅客2480万人次（5月1日），长三角加开夜间高铁229列。中信证券研报指出，酒店、航空、铁路等出行链板块有望受益于假期消费热情。（财联社/中信证券）</div>
+        </div>
+    </div>
+
+    <!-- 指数表现 -->
+    <div class="monthly-highlight">
+        <div style="margin-bottom: 8px; font-size: 14px; opacity: 0.8;">📊 A股4月总览</div>
+        <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+            <div><div class="label">上证指数</div><div class="big-num">+5.7%</div></div>
+            <div><div class="label">深证成指</div><div class="big-num">+8.2%</div></div>
+            <div><div class="label">创业板指</div><div class="big-num">+15.3%</div></div>
+            <div><div class="label">科创50</div><div class="big-num">+25.1%</div></div>
+        </div>
+    </div>
+
+    <!-- ===== 二、本周研报核查汇总 ===== -->
+    <h2>二、本周研报核查汇总</h2>
+    <div class="section">
+        <table>
+            <thead>
+                <tr><th>研报标题</th><th>机构</th><th>日期</th><th>状态</th><th>核心观点</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>继续看好光通信、芯片定制服务、存储、晶圆代工等核心投资方向</td>
+                    <td>中金公司</td>
+                    <td>4月30日</td>
+                    <td>已核实</td>
+                    <td>AI算力需求驱动半导体产业链持续景气，光通信和芯片定制是核心受益方向</td>
+                </tr>
+                <tr>
+                    <td>五一假期出行景气延续，酒店板块将受益</td>
+                    <td>中信证券</td>
+                    <td>4月30日</td>
+                    <td>已核实</td>
+                    <td>五一假期出行数据乐观，酒店、景区、铁路等出行链板块景气延续</td>
+                </tr>
+                <tr>
+                    <td>美联储在2026年降息的门槛有所提高</td>
+                    <td>华泰证券</td>
+                    <td>4月30日</td>
+                    <td>已核实</td>
+                    <td>美国3月PCE同比涨幅3.5%（2023年6月以来最高），通胀韧性制约降息空间</td>
+                </tr>
+                <tr>
+                    <td>2026下半年CPU恐迎新一轮涨价</td>
+                    <td>中信建投</td>
+                    <td>4月30日</td>
+                    <td>已核实</td>
+                    <td>晶圆代工产能紧张延续，叠加AI芯片需求挤占产能，下半年CPU可能迎来涨价周期</td>
+                </tr>
+                <tr>
+                    <td>2026年五一和暑期将至，电影市场有望逐步恢复</td>
+                    <td>中信建投</td>
+                    <td>4月30日</td>
+                    <td>已核实</td>
+                    <td>五一档期新片密集上映，暑期档预期回暖，关注院线龙头及内容制作方</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ===== 三、投资机会板块 ===== -->
+    <h2>三、投资机会板块</h2>
+    <div class="section">
+
+        <!-- 板块1 -->
+        <div class="block-box">
+            <div class="block-header">板块一 | 半导体/芯片（AI算力链）</div>
+            <div class="logic">
+                <strong>📌 主线：</strong>
+                习近平主席加强基础研究政策信号 ^+ 韩国半导体出口同比+173% ^+ 中金公司看好光通信/芯片定制/存储/晶圆代工 ^+ 中信建投提示CPU涨价预期
+            </div>
+            <div class="logic">
+                <strong>核心逻辑：</strong>
+                政策端，最高层强调基础研究和科技强国战略，半导体自主可控预期升温。需求端，韩国半导体出口持续高增（4月+173%），AI驱动的存储芯片和HBM需求爆发。供给端，晶圆代工产能紧张延续，下半年CPU涨价预期强化。板块情绪在节前已明显升温（芯片ETF单日涨近6%、寒武纪涨停）。
+            </div>
+            <div class="stocks">
+                📄 相关个股：寒武纪（688256）| 中芯国际（688981）| 北方华创（002371）| 中微公司（688012）| 长电科技（600584）| 兆易创新（603986）
+            </div>
+            <div class="advice">
+                <strong>操作建议：</strong>短期注意节后冲高回落风险（寒武纪成交额259亿为异常放量）；布局时机可在节后回踩5日线时低吸；未来关键催化：5月中旬 NVIDIA 财报、国内大基金三期投资细则、6月SEMICON China。
+            </div>
+        </div>
+
+        <!-- 板块2 -->
+        <div class="block-box">
+            <div class="block-header">板块二 | 消费复苏（五一假期经济）</div>
+            <div class="logic">
+                <strong>📌 主线：</strong>
+                铁路预计发送旅客2480万人次新高 ^+ 中信证券看好出行链 ^+ 中信建投看好电影市场复苏 ^+ 五粮液一季度业绩大增
+            </div>
+            <div class="logic">
+                <strong>核心逻辑：</strong>
+                五一假期铁路发送旅客创历史新高（上海站预计82.8万人次，同比+7.4%），出行景气度确认。五粮液一季度业绩反转印证消费复苏趋势。酒店、航空、铁路、电影等行业均受益于假期经济。PMI连续两月扩张也为消费信心提供宏观支撑。
+            </div>
+            <div class="stocks">
+                📄 相关个股：中国中免（601888）| 锦江酒店（600754）| 首旅酒店（600258）| 春秋航空（601021）| 中国电影（600977）| 万达电影（002739）
+            </div>
+            <div class="advice">
+                <strong>操作建议：</strong>短期注意节后"见光死"风险（假期数据已充分预期）；布局可在节后数据出炉后调整到位时介入；未来关键催化：五一消费数据超预期确认、端午假期预订数据、暑期档票房预售。
+            </div>
+        </div>
+
+        <!-- 板块3 -->
+        <div class="block-box">
+            <div class="block-header">板块三 | 央企基建/高端制造（风电+轨交）</div>
+            <div class="logic">
+                <strong>📌 主线：</strong>
+                国能龙源射阳100万千瓦海上风电开工 ^+ 武汉地铁12号线一期通车（亚洲最长环线） ^+ PMI连续扩张支撑投资信心
+            </div>
+            <div class="logic">
+                <strong>核心逻辑：</strong>
+                国能龙源射阳海上风电项目（100万千瓦）一期开工，作为江苏首批平价海上风电项目，年发电9.91亿千瓦时，标志海上风电平价时代开启。武汉地铁12号线（59.9km亚洲最长）通车，轨交投资持续发力。基建与新能源投资成为稳增长的重要抓手。
+            </div>
+            <div class="stocks">
+                📄 相关个股：金风科技（002202）| 明阳智能（601615）| 中国交建（601800）| 中国中铁（601390）| 国电南瑞（600406）| 东方电缆（603606）
+            </div>
+            <div class="advice">
+                <strong>操作建议：</strong>风电板块底部放量确认，适合中线布局；短期风险在于原材料价格波动；布局时机关注节后订单公告密集期；未来关键催化：海上风电十四五规划收官项目集中核准、特高压建设进展。
+            </div>
+        </div>
+
+        <!-- 板块4 -->
+        <div class="block-box">
+            <div class="block-header">板块四 | 航运/出口链</div>
+            <div class="logic">
+                <strong>📌 主线：</strong>
+                SCFI综合指数1911.40点较上期+1.9% ^+ 韩国出口同比+48%印证全球贸易活跃 ^+ 中东局势不确定性推高运价预期
+            </div>
+            <div class="logic">
+                <strong>核心逻辑：</strong>
+                上海航交所数据显示节前运输市场平稳，中东航线运价略有回落但其余航线运价上行，SCFI小幅上涨1.9%。韩国4月出口增长48%反映全球贸易高景气。中东局势（霍尔木兹海峡通行受阻）持续影响油轮和集装箱运价，原油维持100美元/桶以上支撑航运成本端。
+            </div>
+            <div class="stocks">
+                📄 相关个股：中远海控（601919）| 中远海能（600026）| 招商轮船（601872）| 宁波海运（600798）
+            </div>
+            <div class="advice">
+                <strong>操作建议：</strong>航运板块与地缘政治高度相关，波动较大；短期中东局势缓和对运价形成压力，但长期运力供给偏紧格局未改；布局时机关注运价阶段性回调后；未来关键催化：SCFI运价走势、中东局势演变、三季度传统旺季。
+            </div>
+        </div>
+
+        <!-- 板块5 -->
+        <div class="block-box">
+            <div class="block-header">板块五 | 黄金/避险资产</div>
+            <div class="logic">
+                <strong>📌 主线：</strong>
+                美伊局势反复 ^+ 美国PCE同比3.5%创近两年新高 ^+ 华泰证券称美联储降息门槛提高 ^+ 国际油价维持100美元上方
+            </div>
+            <div class="logic">
+                <strong>核心逻辑：</strong>
+                美国3月PCE同比涨幅升至3.5%（2023年6月以来最高），通胀韧性制约降息预期。中东地缘风险未见实质性缓解。美政府虽宣称"敌对行动已结束"，但伊朗局势仍高度不确定。在通胀+地缘双重不确定性下，黄金等避险资产配置价值凸显。
+            </div>
+            <div class="stocks">
+                📄 相关个股：紫金矿业（601899）| 山东黄金（600547）| 中金黄金（600489）| 赤峰黄金（600988）
+            </div>
+            <div class="advice">
+                <strong>操作建议：</strong>黄金适合作为组合中的防御性配置；短期金价已处历史高位，追高风险较大，适合逢回调建仓；未来关键催化：美联储5月议息会议（5月7日）、美国CPI数据（5月13日）、中东局势演变。
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js 图表 -->
+    <div class="chart-container">
+        <h3 style="margin:0 0 10px 0; text-align:center;">📈 本周主要指数涨跌幅（周环比）</h3>
+        <canvas id="indexChart" height="180"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h3 style="margin:0 0 10px 0; text-align:center;">📊 投资机会板块综合评分对比</h3>
+        <canvas id="sectorChart" height="180"></canvas>
+    </div>
+
+    <!-- ===== 四、下周重点关注事件 ===== -->
+    <h2>四、下周重点关注事件（5月1日—5月9日）</h2>
+    <div class="section">
+        <table>
+            <thead>
+                <tr><th>日期</th><th>事件</th><th>关注方向</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>5月1日(五)—5月5日(二)</td>
+                    <td>五一假期 — A股/港股/港股通休市</td>
+                    <td>假期消费数据（旅游人次、票房、零售）对节后开盘有情绪指引</td>
+                </tr>
+                <tr>
+                    <td>5月6日(三)</td>
+                    <td><strong>A股恢复交易</strong> — 节后首个交易日</td>
+                    <td>关注假期全球市场变动对A股的映射效应；外资流向观察</td>
+                </tr>
+                <tr>
+                    <td>5月6日(三)</td>
+                    <td>中国4月财新服务业PMI</td>
+                    <td>服务业景气度验证消费复苏成色</td>
+                </tr>
+                <tr>
+                    <td>5月7日(四)</td>
+                    <td>美联储5月议息会议</td>
+                    <td>利率决议及鲍威尔讲话，关注降息路径指引</td>
+                </tr>
+                <tr>
+                    <td>5月7日(四)—5月8日(五)</td>
+                    <td>五一假期消费数据密集发布（文旅部、商务部、电影局）</td>
+                    <td>旅游收入、电影票房、重点零售餐饮数据，验证消费板块逻辑</td>
+                </tr>
+                <tr>
+                    <td>5月8日(五)</td>
+                    <td>中国4月进出口数据</td>
+                    <td>外需景气度验证，出口链表现预期</td>
+                </tr>
+                <tr>
+                    <td>5月8日(五)</td>
+                    <td>美国4月非农就业数据</td>
+                    <td>对美联储决策有重要影响，关注就业市场强弱</td>
+                </tr>
+                <tr>
+                    <td>5月9日(六)</td>
+                    <td>中国4月CPI/PPI数据</td>
+                    <td>通胀走势验证内需恢复力度</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ===== 五、风险提示 ===== -->
+    <h2>五、风险提示</h2>
+    <div class="section">
+        <div class="risk-item">
+            <strong>⚠ 风险因子1：</strong>中东局势超预期升级 → 若伊朗与以色列/美国冲突扩大化，将引发全球风险资产抛售，国际油价可能突破120美元/桶，全球通胀压力加剧，A股风险偏好受压制。
+        </div>
+        <div class="risk-item">
+            <strong>⚠ 风险因子2：</strong>美联储降息预期再度推迟 → 若美国PCE持续维持在3.5%以上，美联储可能在5月会议上释放鹰派信号，降息时点延后至2026年下半年，美元走强将压制新兴市场资产。
+        </div>
+        <div class="risk-item">
+            <strong>⚠ 风险因子3：</strong>芯片板块短期交易拥挤度偏高 → 4月30日芯片ETF单日涨近6%，寒武纪成交额259亿为历史天量水平，短期获利盘丰厚的抛压不可忽视。
+        </div>
+        <div class="risk-item">
+            <strong>⚠ 风险因子4：</strong>五一消费数据不及预期 → 若假期消费数据低于市场预期（如旅游收入增速低于10%），节后消费板块可能快速回调。
+        </div>
+        <div class="risk-item">
+            <strong>⚠ 风险因子5：</strong>全球半导体周期见顶预期 → 韩国半导体出口虽仍高增（+173%），但环比3月有所回落（328亿→319亿），若后续月度数据持续环比下降，可能引发周期见顶担忧。
+        </div>
+        <div class="risk-item">
+            <strong>⚠ 风险因子6：</strong>人民币汇率波动风险 → 日元贬值压力持续（USD/JPY报157.29），若亚洲货币竞争性贬值加剧，可能影响外资流入节奏和A股资金面。
+        </div>
+    </div>
+
+    <!-- 免责声明 -->
+    <div class="disclaimer">
+        <p>以上分析仅供参考，不构成投资建议。投资有风险，入市需谨慎。</p>
+        <p>数据来源：券商研报/东方财富网/财联社/国家统计局/上海航运交易所/韩国产业通商资源部</p>
+        <p>生成时间：2026年4月30日（本周四） | 发布：2026年5月1日</p>
+        <p style="margin-top:6px; font-size:11px; color:#aaa;">© 2026 果宝 · 本周财经热点与投资机会汇总 · 第18周</p>
+    </div>
+
+</div>
+
+<script>
+// === 图表1：本周指数涨跌幅 ===
+const ctx1 = document.getElementById('indexChart').getContext('2d');
+new Chart(ctx1, {
+    type: 'bar',
+    data: {
+        labels: ['上证指数', '深证成指', '创业板指', '沪深300', '科创50'],
+        datasets: [{
+            label: '周涨跌幅 (%)',
+            data: [0.79, 1.12, 0.26, 0.79, 5.18],
+            backgroundColor: [
+                'rgba(231, 76, 60, 0.7)',
+                'rgba(231, 76, 60, 0.7)',
+                'rgba(46, 204, 113, 0.7)',
+                'rgba(52, 152, 219, 0.7)',
+                'rgba(155, 89, 182, 0.7)'
+            ],
+            borderColor: [
+                'rgba(231, 76, 60, 1)',
+                'rgba(231, 76, 60, 1)',
+                'rgba(46, 204, 113, 1)',
+                'rgba(52, 152, 219, 1)',
+                'rgba(155, 89, 182, 1)'
+            ],
+            borderWidth: 2,
+            borderRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: function(ctx) {
+                        return ctx.parsed.y + '%';
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                ticks: { callback: function(v) { return v + '%'; } },
+                grid: { color: 'rgba(0,0,0,0.06)' }
+            }
+        }
+    }
+});
+
+// === 图表2：投资机会板块综合评分 ===
+const ctx2 = document.getElementById('sectorChart').getContext('2d');
+new Chart(ctx2, {
+    type: 'radar',
+    data: {
+        labels: ['政策驱动', '基本面确认', '资金关注', '事件催化', '中期空间'],
+        datasets: [
+            { label: '半导体/芯片', data: [95, 90, 92, 88, 85], borderColor: '#e74c3c', backgroundColor: 'rgba(231,76,60,0.1)', pointBackgroundColor: '#e74c3c' },
+            { label: '消费复苏', data: [70, 80, 75, 85, 70], borderColor: '#3498db', backgroundColor: 'rgba(52,152,219,0.1)', pointBackgroundColor: '#3498db' },
+            { label: '央企基建/风电', data: [85, 75, 65, 80, 75], borderColor: '#2ecc71', backgroundColor: 'rgba(46,204,113,0.1)', pointBackgroundColor: '#2ecc71' },
+            { label: '航运/出口链', data: [60, 78, 70, 82, 65], borderColor: '#f39c12', backgroundColor: 'rgba(243,156,18,0.1)', pointBackgroundColor: '#f39c12' },
+            { label: '黄金/避险', data: [50, 70, 68, 75, 60], borderColor: '#9b59b6', backgroundColor: 'rgba(155,89,182,0.1)', pointBackgroundColor: '#9b59b6' }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12, font: { size: 11 } } }
+        },
+        scales: {
+            r: {
+                min: 40,
+                max: 100,
+                ticks: { stepSize: 10, font: { size: 10 } },
+                grid: { color: 'rgba(0,0,0,0.08)' },
+                pointLabels: { font: { size: 11 } }
+            }
+        }
+    }
+});
+</script>
+
+<div style="max-width:900px;margin:20px auto;padding:0 20px"><audio controls style="width:100%"><source src="audio_周报_20260501.mp3" type="audio/mpeg">您的浏览器不支持音频播放</audio></div>
+</body>
+</html>
