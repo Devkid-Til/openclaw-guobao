@@ -5,8 +5,14 @@
   },
   "usageStats": {
     "kimi:default": {
-      "errorCount": 0,
-      "lastUsed": 1777726430028
+      "errorCount": 1,
+      "lastUsed": 1777726430028,
+      "failureCounts": {
+        "auth": 1
+      },
+      "lastFailureAt": 1777817199149,
+      "cooldownUntil": 1777817229149,
+      "cooldownReason": "auth"
     }
   }
 }
