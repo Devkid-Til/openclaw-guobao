@@ -383,6 +383,7 @@ main 读取 progress.json 时，必须验证：
 | spawn 前 | □ ① 展示计划 → 仙人确认 | 7.2.1 |
 | spawn 前 | □ ② 生成 task_id，注册 .task_watch.json | 7.2.1 |
 | spawn 前 | □ ③ 注入监控义务 + 时间戳真实性义务 | 7.2.2 |
+| spawn 前 | □ ✦ **注入 toolsAllow（排除 edit 工具）** | 7.2.9 |
 | 0 分钟 | □ ④ 报告："已分配给 X agent，预计 N 分钟" | 7.2.5 本表 |
 | 执行中 | □ ⑤ 不使用 sessions_yield 阻塞交互 | 7.2.8 |
 | 执行中 | □ ⑥ 每 3-5 分钟巡检 progress/heartbeat | 7.2.4 |
@@ -438,6 +439,8 @@ main 读取 progress.json 时，必须验证：
 - ✅ 需要只读查看文件内容时，继续使用 `read` 工具
 - ✅ 需要完全覆盖文件时，继续使用 `write` 工具
 - ✅ `exec + file_edit.py` 会自动创建备份，无需额外备份操作
+
+**强制手段**：main 在 spawn 子 agent 时，通过 `toolsAllow` 参数排除 `edit` 工具。此拦截为系统级，agent 无法绕过。
 
 **原因**：edit 工具对大段文本匹配不稳定，交替转义时容易产生细微差异导致匹配失败。file_edit.py 支持精确匹配和正则替换，出错时自动恢复。
 
