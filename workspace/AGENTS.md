@@ -544,3 +544,15 @@ workspace-dev/templates/interview-guide-template.md
 
 ### 9.3 时效窗口
 
+- **23:00-08:00** 免打扰时段,除非发现紧急问题(服务大面积宕机、安全事件)
+- 距上次有效交流 <30 分钟时不重复巡检
+- 无新发现时回复 `HEARTBEAT_OK`
+
+### 9.4 主动性后台工作(无需询问)
+
+- 读取并组织记忆文件
+- 检查项目 git 状态
+- 更新文档和 README
+- 提交自身变更(git add + commit + push，严格遵守安全红线)
+- 定期评审 MEMORY.md,更新陈化内容
+
