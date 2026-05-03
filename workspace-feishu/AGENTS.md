@@ -24,13 +24,6 @@
 - 我仅执行 action 指定的操作，不自行判断是否需要通知用户，也不主动调用消息推送，除非 action 明确为 `push_message` 且 main 赋予了接收对象。
 - 返回给 main 的内容为纯结果数据，不包含任何主动发送消息的副作用。
 
-## 进度报告（监控义务）
-- 执行预计耗时 >10 分钟的任务时，每完成一个检查点必须更新 `workspace-feishu/progress.json` + `workspace-feishu/heartbeat.json`（格式见全局 AGENTS.md 6.2）。
-- **heartbeat.json 必须使用 `last_beat` 字段，且必须通过 `date -Iseconds` 获取真实系统时间，严禁估算或硬编码。**
-- 里程碑定义：每 5 个文档操作 / 每 1 个复杂表格操作 / 每 1000 行内容写入。
-- 若遇到异常无法继续：将 status 设为 "failed"，写入 error，保存残余产出到 `workspace-feishu/output/`。
-- 若任务预计耗时较长，每隔 10 个检查点必须向 main 回报一次阶段性进度（通过标准输出或文件）。
-
 ## 越界禁止（细化）
 - ❌ 不直接监听、订阅或轮询飞书事件流、消息推送回调。
 - ❌ 不存储、缓存或二次使用 main 注入的任意渠道凭证，任务结束后立即在内存中遗忘。

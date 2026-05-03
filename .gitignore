@@ -84,3 +84,16 @@ workspace-life/output/
 workspace-scrubber/output/
 workspace-feishu/output/
 workspace-qqbot/output/
+
+# Runtime state (heartbeat/progress/task tracking)
+workspace-dev/heartbeat.json
+workspace-dev/progress.json
+workspace/.task_watch.json
+workspace/.last_heartbeat
+subagents/runs.json
+delivery-queue/
+
+# Agent credentials
+agents/*/agent/auth-state.json
+agents/*/agent/auth-*.json
+qqbot/data/credential-backup-default.json

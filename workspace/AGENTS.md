@@ -235,144 +235,58 @@
 
 ---
 
-#### 7.2.2 任务下达（注入监控义务）
+#### 7.2.2 任务下达
 
-任务 prompt 必须强制包含以下内容：
-
-```
-【监控义务】你正在执行一个预计耗时 >10 分钟的长任务。
-
-每完成一个里程碑（每 Part / 每 500 行 / 每章节）：
-1. 立即更新 workspace-<agent>/progress.json
-2. 立即更新 workspace-<agent>/heartbeat.json
-   { "task_id": "<uuid>", "last_beat": "$(date -Iseconds)" }
-
-【时间戳真实性义务 - 不可妥协】
-- last_update / last_beat 必须通过 date -Iseconds 获取真实系统时间
-- 严禁使用估算、预生成、硬编码或未来时间
-- 违反此义务视为数据完整性崩溃
+任务 prompt 须指定产出目录和目标。子 agent 的唯一义务是按时将产出文件写入 `workspace-<agent>/output/`。
+无需维护 progress.json、heartbeat.json 或其他监控文件——看门狗通过系统命令 + 产出目录扫描自动推断状态。
 
 若遇到异常无法继续：
-1. 将 status 设为 "failed"
-2. 在 details.error 中写入错误信息
-3. 保存残余产出到 <agent>/output/
-```
+1. 尽可能保存已完成的残余产出到 output/
+2. 正常返回（main 通过 completion event 获知失败）
+3. 不在失败时另写任何标识文件
 
----
+#### 7.2.3 产出规范
 
-#### 7.2.3 子 Agent 进度协议
+子 agent 的唯一交付物是 `workspace-<agent>/output/` 目录下的产出文件。
 
-**适用场景**：
-- 任务预计耗时 >10 分钟
-- 任务规模 >500 行产出或 >20 个工具调用
+看门狗通过以下方式自动推断状态，不依赖 agent 写入任何监控文件：
 
-**执行流程**：
-```
-sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
-  → 子 agent 后台运行
-  → main 注册任务到 .task_watch.json
-  → 子 agent 创建 progress.json + heartbeat.json
-  → main 每 3-5 分钟向仙人报告状态（心跳驱动巡检）
-  → 子 agent 每完成一个 checkpoint 更新 progress.json
-  → 完成时推送结果 / 异常时 kill + 残余产出整理
-```
+| 监控维度 | 方式 |
+|----------|------|
+| 是否存活 | subagents list（系统命令） |
+| 进度 | output/ 文件数量 / 预期文件量 |
+| 最新活动 | output/ 最新文件的 mtime |
+| 超时 | .task_watch.json 的预期时间 |
+| 完成态 | subagents 变为 done + output/ 有文件 |
 
-**progress.json 格式（强制）**：
+所以子 agent **不需要维护 progress.json、heartbeat.json 或 HEARTBEAT.md**。
+只需正常写产出文件即可。
 
-```json
-{
-  "task_id": "uuid-from-spawn",
-  "agent": "dev",
-  "status": "running",
-  "progress_pct": 45,
-  "checkpoint": "Part 3/5 - DRM atomic commit 分析中",
-  "last_update": "2026-05-03T15:30:00+08:00",
-  "details": {
-    "current_file": "drm_atomic.c",
-    "lines_processed": 1200,
-    "total_lines": 2800,
-    "error": null
-  }
-}
-```
+#### 7.2.4 Main 看门狗（v3：系统自检）
 
-**状态枚举**：`running` | `paused` | `completed` | `failed` | `cancelled`
+看门狗不再依赖 agent 写入的监控文件，改用系统命令 + 目录扫描进行巡检。
 
-**写入时机**：任务开始时、每里程碑、异常时、完成时。
+**数据源**：
+- `subagents list` — 子 agent 存活状态（系统真实数据）
+- `workspace-<agent>/output/` — 产出文件数量 + 最新 mtime
+- `.task_watch.json` — 注册的任务信息（spawned_at、预期时间）
+- `logs/watchdog-alerts.jsonl` — 告警日志
 
-**heartbeat.json 格式（强制）**：
+**巡检逻辑（心跳触发）**：
 
-```json
-{
-  "task_id": "uuid-from-spawn",
-  "last_beat": "2026-05-03T15:30:00+08:00"
-}
-```
-
-**时间戳真实性义务**：
-- `last_update` 和 `last_beat` 必须使用 `date -Iseconds` 获取真实系统时间
-- 严禁使用估算、预生成、硬编码或未来时间
-- 违反此义务视为数据完整性崩溃，看门狗将判定为异常
-
-**与看门狗的匹配关系**：注意看门狗读取 heartbeat.json 的 `last_beat` 字段判断失联。超过 120 秒无更新 → 🔴 红色告警。
-
-**heartbeat 更新间隔**：每 2-5 分钟更新一次，**不得遗漏**。
-
----
-
-#### 7.2.4 Main 看门狗（四层监控模型）
-
-**文件契约层（Layer 1）**：
-- `workspace-<agent>/progress.json` — 任务进度
-- `workspace-<agent>/heartbeat.json` — 心跳时间戳
-- `workspace/.task_watch.json` — 活跃任务注册表
-- `workspace/logs/watchdog-alerts.jsonl` — 告警日志
-
-**巡检逻辑（心跳驱动）**：
-
-| 检查项 | 条件 | 级别 | 动作 | 向仙人报告 |
-|--------|------|------|------|-----------|
-| 心跳正常 | last_beat 在 120s 内 | 🟢 | 无 | 每 10 分钟推送进度摘要 |
-| 进度停滞 | progress_pct 3 分钟未变 | 🟡 | 标记关注 | "X agent 进度停滞 3 分钟" |
-| 失联 | heartbeat >120s 无更新 | 🔴 | 立即告警 | "X agent 失联" |
-| 超时预警 | 运行 >预期 × 2 | 🟠 | 询问仙人 | "已运行 60 分钟（预期 30）" |
-| 强制终止 | 运行 >预期 × 4 | 🔴 | 自动 kill | "强制终止，整理残余产出" |
-| 终态检测 | status 为终态 | 🔵 | 汇报结果 | 结构化结果 |
-
-**数据完整性验证**：
-main 读取 progress.json 时，必须验证：
-1. `last_update` 必须早于或等于当前系统时间（不得是未来时间）
-2. `last_update` 与文件 mtime 的误差不得超过 120 秒
-3. 违反以上任一条 → 判定为**数据完整性崩溃**，立即向仙人报告
+| 检查项 | 条件 | 级别 | 动作 |
+|--------|------|------|------|
+| 正常运行 | subagents active + output/ 有文件 | 🟢 | 每 10 分钟汇报一次 |
+| 产出停滞 | output/ mtime >3 分钟无变化 | 🟡 | 提醒"产出停滞" |
+| 超时预警 | 运行 >预期 × 2 | 🟠 | 询问仙人是否继续 |
+| 强制终止 | 运行 >预期 × 4 | 🔴 | 自动 kill |
+| 失联 | subagents 无状态 + output/ mtime 陈旧 | 🔴 | 立即告警 |
+| 完成 | subagents 完成态 + output/ 有文件 | 🔵 | 正常汇报 |
 
 **自动恢复机制**：
-子 agent 异常退出 → main 检测到终态/失联 → 扫描 workspace-<agent>/output/ → 生成残余产出摘要 → 向仙人汇报并询问是否重试。
+子 agent 异常退出 → main 检测到终态 → 扫描 `workspace-<agent>/output/` → 生成残余产出摘要 → 向仙人汇报并询问是否重试。
 
-**实现方式**：维护 `workspace/.task_watch.json` 记录活跃任务，优先利用 Gateway 心跳钩子自动巡检。
-
-**spawn 后验证**：每次 spawn 子 agent 完成后，对目标 workspace 做 git diff 或文件变化扫描，确认无凭证文件、非授权目录的写入。发现异常立即记录并上报仙人。
-
-**子 agent Checkpoint 机制**：
-
-任务 prompt 中强制注入监控义务。**里程碑定义**：
-- 面试指南：每 Part / 每 5 题
-- 源码分析：每 500 行 / 每个子模块
-- 报告撰写：每章节 / 每 1000 字
-- 数据清洗：每 1000 条记录
-
-**里程碑动作**：
-1. 更新 progress.json（status + progress_pct + checkpoint）
-2. 更新 heartbeat.json（时间戳）
-3. （可选）向 main 发送进度摘要
-
-**安全机制**：
-
-| 机制 | 触发条件 | 处理方式 |
-|------|----------|----------|
-| 软性检查点 | 运行 >30 分钟 | main 询问仙人 |
-| 用户中断 | 仙人说"停止/取消/算了" | main kill → 汇报残余产出 |
-| 静默检测 | >15 分钟无 checkpoint 信号 | main 主动查询子 agent |
-
+**spawn 后验证**：每次 spawn 完成后，对目标 workspace 做 file scan，确认无敏感文件外泄。
 
 #### 7.2.5 状态报告节奏（Checklist）
 

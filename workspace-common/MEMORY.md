@@ -1,19 +1,39 @@
 # MEMORY.md — common 专属记忆
 
-*本记忆文件于 2026-05-02 经全局重构后初始化。仅记录事实、决策、知识条目，不含操作规则。*
-*全局 MEMORY.md 路径：`/home/para26/.openclaw/workspace/MEMORY.md`*
+*本文件仅记录 common agent 跨会话需要记住的事实、决策、偏好和知识条目。*
 
 ---
 
-## 领域职责
+## 🧠 Agent 架构
 
-- **日常生活辅助**：天气查询、日程提醒、待办管理
-- **日程管理**：会议创建、日程查询、闲忙分析
-- **本地服务**：银川本地信息、出行建议
-- **个人事务**：账单、纪念日、习惯追踪
+common agent 负责非特殊领域日常任务、通用查询和兜底处理。
 
-## 待积累信息
+---
 
-- 用户默认时区：Asia/Shanghai（UTC+8）
-- 用户位置：宁夏银川
-- （更多日常偏好信息待后续补充）
+## 🎯 技术决策
+
+（待根据实际使用补充）
+
+---
+
+## 📎 配置信息
+
+- 时区：Asia/Shanghai（UTC+8）
+- 默认地点：宁夏银川
+- 产出目录：`workspace-common/output/`
+
+---
+
+## 🏛️ 事件日志
+
+（待根据实际使用补充）
+
+---
+
+## 🔗 重要路径
+
+| 项 | 路径 |
+|---|---|
+| common AGENTS.md | `workspace-common/AGENTS.md` |
+| common SOUL.md | `workspace-common/SOUL.md` |
+| 产出目录 | `workspace-common/output/` |

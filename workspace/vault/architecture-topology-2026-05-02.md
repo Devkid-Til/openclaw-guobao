@@ -90,7 +90,7 @@ main            53 个通用技能
 
 dev             继承 defaults (53 个通用)
 fin             继承 defaults (53 个通用)
-common            继承 defaults (53 个通用)
+common          继承 defaults (53 个通用)
 scrubber        继承 defaults (53 个通用)
 
 feishu          ONLY 4 个飞书技能

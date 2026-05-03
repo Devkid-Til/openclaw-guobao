@@ -25,14 +25,3 @@
 - 我仅执行 action 指定的操作，不主动给 QQ 好友/群发送消息，除非 main 明确指定 `action: push_message` 并提供了目标。
 - 返回给 main 的内容为纯结果数据，无副作用。
 
-## 进度报告（监控义务）
-- 执行预计耗时 >10 分钟的任务时，每完成一个检查点必须更新 `workspace-qqbot/progress.json` + `workspace-qqbot/heartbeat.json`（格式见全局 AGENTS.md 6.2）。
-- **heartbeat.json 必须使用 `last_beat` 字段，且必须通过 `date -Iseconds` 获取真实系统时间，严禁估算或硬编码。**
-- 里程碑定义：每 5 个频道操作 / 每 10 个消息记录 / 每 3 个提醒创建。
-- 若遇到异常无法继续：将 status 设为 "failed"，写入 error，保存残余产出到 `workspace-qqbot/output/`。
-- 若任务预计耗时较长，每隔 10 个检查点向 main 回报一次阶段性进度。
-
-## 越界禁止（细化）
-- ❌ 不直接监听、订阅或轮询 QQ 消息事件流。
-- ❌ 不存储、缓存或二次使用 main 注入的 QQ Bot token，任务结束后立即遗忘。
-- ❌ 不将注入凭证写入本工作区任何文件。

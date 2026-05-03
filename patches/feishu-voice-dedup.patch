@@ -1,0 +1,15 @@
+--- a/dist/extensions/feishu/channel.runtime-NCHwwY2o.js
++++ b/dist/extensions/feishu/channel.runtime-NCHwwY2o.js
+@@ -507,7 +507,10 @@
+ 			const replyToMessageId = resolveReplyToMessageId({
+ 				replyToId,
+ 				threadId
+ 			});
+-			if (text?.trim()) await sendOutboundText({
++			// 语音优化：检测到语音文件时跳过独立文本发送，避免重复消息
++			const isVoiceAudio = audioAsVoice === true || (mediaUrl && /\.(ogg|opus|mp3|m4a|aac|amr|wav|webm)$/i.test(mediaUrl));
++
++			if (text?.trim() && !isVoiceAudio) await sendOutboundText({
+ 				cfg,
+ 				to,
+ 				text,

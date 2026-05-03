@@ -71,7 +71,7 @@ done
 # 3. Workspace symlinks
 echo ""
 echo "--- 3. Workspace 共享规则 ---"
-for ws in workspace-feishu workspace-qqbot workspace-weixin workspace-dev workspace-life workspace-scrubber; do
+for ws in workspace-feishu workspace-qqbot workspace-weixin workspace-dev workspace-common workspace-scrubber; do
     path="/home/para26/.openclaw/${ws}"
     [ ! -d "$path" ] && continue
     miss=""
@@ -88,7 +88,7 @@ done
 # 4. SOUL.md
 echo ""
 echo "--- 4. SOUL.md ---"
-for ws in workspace-fin workspace-feishu workspace-qqbot workspace-weixin workspace-dev workspace-life workspace-scrubber; do
+for ws in workspace-fin workspace-feishu workspace-qqbot workspace-weixin workspace-dev workspace-common workspace-scrubber; do
     path="/home/para26/.openclaw/${ws}"
     [ -d "$path" ] || continue
     if [ -f "$path/SOUL.md" ]; then

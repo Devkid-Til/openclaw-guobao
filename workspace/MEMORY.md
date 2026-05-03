@@ -102,7 +102,7 @@
 - 收到小过卦（飞鸟遗之音，不宜上宜下）
 
 ### 2026-05-02
-- **life agent 更名为 common agent**（职责扩展：从纯日常辅助扩展为通用任务/兜底处理）
+- **common agent 更名为 common agent**（职责扩展：从纯日常辅助扩展为通用任务/兜底处理）
 - MEMORY.md 物理隔离（dev/fin/common/scrubber/qqbot 删除全局软链接，创建独立文件）
 - AGENTS.md/MEMORY.md 全局重构（规则→AGENTS.md，事实→MEMORY.md）
 - Obsidian vault 配置：`~/.openclaw/vault/`

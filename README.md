@@ -3,7 +3,7 @@
 果宝（🔧）的多 Agent 架构配置，覆盖：
 
 - **dev** — 嵌入式 Linux 驱动、AI、机器人、无人驾驶技术研发
-- **life** — 日常生活辅助与日程管理
+- **common** — 通用日常与兜底处理
 - **fin** — 价值投资研究与财报分析
 - **scrubber** — 无状态数据清洗工人（按需调用，用完即销毁）
 
@@ -108,12 +108,12 @@ cp /path/to/backup/openclaw.json ~/.openclaw/openclaw.json
 
 ### 创建 Agent 工作区
 
-由于子 Agent 的工作区目录（`workspace-dev/`、`workspace-life/` 等）包含 `.git` 和 `.openclaw` 运行时目录，克隆后需要补充：
+由于子 Agent 的工作区目录（`workspace-dev/`、`workspace-common/` 等）包含 `.git` 和 `.openclaw` 运行时目录，克隆后需要补充：
 
 ```bash
 # 创建各 Agent 工作区
 mkdir -p ~/.openclaw/agents/dev/agent ~/.openclaw/agents/dev/sessions
-mkdir -p ~/.openclaw/agents/life/agent ~/.openclaw/agents/life/sessions
+mkdir -p ~/.openclaw/agents/common/agent ~/.openclaw/agents/common/sessions
 mkdir -p ~/.openclaw/agents/fin/agent ~/.openclaw/agents/fin/sessions
 mkdir -p ~/.openclaw/agents/scrubber/agent ~/.openclaw/agents/scrubber/sessions
 
@@ -157,7 +157,7 @@ curl -s -X POST "https://api.deepseek.com/chat/completions" \
 
 ```
 main (智能调度器) ──┬── dev      (嵌入式/AI/机器人/无人驾驶)
-                   ├── life     (日常生活/日程)
+                   ├── common   (通用日常/兜底)
                    ├── fin      (价值投资/财报)
                    └── scrubber (数据清洗工，按需调用)
 ```
@@ -168,7 +168,7 @@ main (智能调度器) ──┬── dev      (嵌入式/AI/机器人/无人�
 |---|---|
 | 代码、驱动、硬件、Linux、ROS、AI、机器人、无人驾驶 | **dev** |
 | 股票、财报、估值、巴菲特、价值投资、仓位 | **fin** |
-| 其余日常话题 | **life** |
+| 其余日常话题 | **common** |
 
 ---
 
