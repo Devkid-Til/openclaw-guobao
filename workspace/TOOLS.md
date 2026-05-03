@@ -39,3 +39,20 @@ Add whatever helps you do your job. This is your cheat sheet.
   ```bash
   openclaw message send --channel openclaw-weixin --target "o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat" --message "说明" --media /tmp/voice.mp3
   ```
+
+## 文本编辑
+
+- **引擎**: `scripts/file_edit.py`（替代内置 edit 工具，支持大段精确替换和正则替换）
+- **精确替换**:
+  ```bash
+  python3 scripts/file_edit.py <文件> --replace '旧文本' '新文本'
+  ```
+- **正则替换**:
+  ```bash
+  python3 scripts/file_edit.py <文件> --replace-regex '模式' '替换'
+  ```
+- **预览（不改文件）**:
+  ```bash
+  python3 scripts/file_edit.py <文件> --replace '旧' '新' --dry-run
+  ```
+- **优点**: 自动备份、出错恢复、大段文本稳定匹配

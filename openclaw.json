@@ -23,7 +23,7 @@
         "allowAgents": [
           "dev",
           "fin",
-          "life",
+          "common",
           "scrubber",
 	  "feishu",
 	  "qqbot"
@@ -41,10 +41,10 @@
         "agentDir": "/home/para26/.openclaw/agents/dev/agent"
       },
       {
-        "id": "life",
-        "name": "life",
-        "workspace": "/home/para26/.openclaw/workspace-life",
-        "agentDir": "/home/para26/.openclaw/agents/life/agent"
+        "id": "common",
+        "name": "common",
+        "workspace": "/home/para26/.openclaw/workspace-common",
+        "agentDir": "/home/para26/.openclaw/agents/common/agent"
       },
       {
         "id": "fin",
@@ -109,6 +109,7 @@
   },
   "tools": {
     "profile": "coding",
+    "deny": ["edit"],
     "web": {
       "search": {
         "provider": "kimi",
@@ -123,7 +124,7 @@
       "enabled": true,
       "allow": [
         "dev",
-        "life",
+        "common",
         "fin",
         "scrubber"
       ]
