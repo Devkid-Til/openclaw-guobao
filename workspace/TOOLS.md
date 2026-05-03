@@ -7,38 +7,18 @@ Skills define _how_ tools work. This file is for _your_ specifics — the stuff 
 - **语音引擎**: edge-tts
 - **日常聊天**: zh-CN-XiaoyiNeural（晓伊，活泼）
 - **备用**: zh-CN-XiaoxiaoNeural（晓晓，温暖）
-
-## 早报音频
-
-- **引擎**: edge-tts
-- **声音**: zh-CN-XiaoxiaoNeural（晓晓，正式/温暖）
-- **命令**: `~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural --text "$SCRIPT" --write-media 文件名.mp3`
-
-## Why Separate?
-
-Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
-
----
-
-Add whatever helps you do your job. This is your cheat sheet.
-
-## Related
-
-- [Agent workspace](/concepts/agent-workspace)
-
-### TTS 语音
-
-- **引擎**: `edge-tts`（免费，无需 API Key）
-- **默认男声**: `zh-CN-YunxiNeural`（活泼阳光）
-- **其他选项**: `zh-CN-YunyangNeural`（专业可靠）
-- **生成命令**:
-  ```bash
-  edge-tts --voice zh-CN-YunxiNeural --text "内容" --write-media /tmp/voice.mp3
-  ```
+- **默认男声**: zh-CN-YunxiNeural（活泼阳光）
+- **其他选项**: zh-CN-YunyangNeural（专业可靠）
+- **生成命令**: `edge-tts --voice zh-CN-YunxiNeural --text "内容" --write-media /tmp/voice.mp3`
 - **推送微信**:
   ```bash
   openclaw message send --channel openclaw-weixin --target "o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat" --message "说明" --media /tmp/voice.mp3
   ```
+
+## 早报音频
+
+- **声音**: zh-CN-XiaoxiaoNeural（晓晓，正式/温暖）
+- **命令**: `~/.local/bin/edge-tts --voice zh-CN-XiaoxiaoNeural --text "$SCRIPT" --write-media 文件名.mp3`
 
 ## 文本编辑
 
