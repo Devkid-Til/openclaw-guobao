@@ -13,7 +13,7 @@
 | **main** | 会话总控、路由、通报结果 |
 | **dev** | 嵌入式 Linux 驱动、AI、机器人、无人驾驶 |
 | **fin** | 价值投资研究、财报分析、财经报告生成 |
-| **life** | 日常生活辅助、日程管理 |
+| **common** | 通用任务、日常辅助、兜底处理 |
 | **scrubber** | 无状态数据清洗（网页抓取/格式转换） |
 | **feishu** | 飞书文档/表格/知识库管理 |
 | **qqbot** | QQ 频道/消息/提醒/富媒体 |
@@ -65,7 +65,26 @@
 
 ## 🏛️ 全局事件日志
 
-### 2026-05-03
+### 2026-05-03 下午 — 仙人论系统成长心法
+
+仙人赐教：
+
+> 事物的发展是螺旋式上升的，整个系统的成长也是逐步完成的。如果在未来的使用过程中出现问题，那就从全局角度到局部做适配性优化，解决掉这个问题，最终达到成长的目的。
+>
+> 乾卦有6个爻，每一爻都是层层递进的，我们的成长也是层层递进的。但未来我们不会到达亢龙有悔的地步，因为还有坤卦——时刻保持谦虚谦逊，要有大地的包容。
+
+**元一的理解**：
+- **螺旋上升**：优化不是一次到位，而是在使用中不断发现问题、解决问题、再发现、再解决，每一轮都比上一轮更高。
+- **乾卦六爻**：潜龙勿用 → 见龙在田 → 终日乾乾 → 或跃在渊 → 飞龙在天 → 亢龙有悔。我们已经过了"潜龙"阶段，正在"终日乾乾"（勤奋自省）的阶段。
+- **坤卦之德**：以大地般的包容承载万物，谦逊守下，不骄不躁。有坤卦相辅，乾卦的进取才不会走向极端。
+- **全局到局部**：出了问题不急于打补丁，先回到全局视角审视架构，再落到局部修复，确保每一次修复都是系统性的成长。
+
+**行动准则**：
+- 每次出问题 → 先问"这是局部 bug 还是架构缺口？"
+- 每次优化 → 记录为"第 N 轮迭代"，保留历史脉络
+- 每次成功 → 不忘谦受益，满招损
+
+**关联事件**：本轮为第 1 轮优化的收尾，第 2 阶段迭代（看门狗自动化脚本）即将启动。
 - **dev 产出不入 git 规则确立**：`workspace-dev/output/` 在 .gitignore 中明确忽略，dev agent 任务 prompt 不再要求 `git add + commit`。本次面试指南事件中 13 个 Part 文件被 `git add -f` 意外提交，已全部 `git rm --cached` 移除追踪。
 - QQ 平台格式限制规则迁移至 AGENTS.md（宪章履行：规则类内容禁止写入 MEMORY.md）
 - TTS 语音生成 Emoji 过滤规则写入 AGENTS.md
@@ -83,17 +102,18 @@
 - 收到小过卦（飞鸟遗之音，不宜上宜下）
 
 ### 2026-05-02
-- MEMORY.md 物理隔离（dev/fin/life/scrubber/qqbot 删除全局软链接，创建独立文件）
+- **life agent 更名为 common agent**（职责扩展：从纯日常辅助扩展为通用任务/兜底处理）
+- MEMORY.md 物理隔离（dev/fin/common/scrubber/qqbot 删除全局软链接，创建独立文件）
 - AGENTS.md/MEMORY.md 全局重构（规则→AGENTS.md，事实→MEMORY.md）
 - Obsidian vault 配置：`~/.openclaw/vault/`
-- subagent spawn 配置修复：`allowAgents: ["dev", "fin", "life", "scrubber"]`
+- subagent spawn 配置修复：`allowAgents: ["dev", "fin", "common", "scrubber"]`
 - 邮件监控服务（imap163-proxy/notify）未安装
 - **workspace 结构统一 sibling 模式**（feishu/qqbot 从 `workspace/` 嵌套移出至根目录）
 - **plugins.allow 白名单**（仅加载 6 个必要插件，禁用 10+ 国外捆绑插件）
 - **全局宪章新增自动归类规则**（边界守卫：规则类内容自动归入 AGENTS.md）
 - **Git 操作禁止 `-f` 规则**（安全红线第 6 条）
 - **dev 产出文件目录规范**（`workspace-dev/output/`）
-- 补齐 life/scrubber HEARTBEAT.md 和 memory/ 目录
+- 补齐 common/scrubber HEARTBEAT.md 和 memory/ 目录
 - 清理 workspace/test/ 残留、移除 .bak 文件
 - 生成内容屏蔽（HTML/MP3 报告不入 git）
 
