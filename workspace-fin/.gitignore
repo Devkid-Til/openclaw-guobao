@@ -1,0 +1,15 @@
+# OpenClaw runtime state
+.openclaw/
+
+# Generated output directory
+output/
+
+# Editor temp files
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Large binaries
+*.deb
+*.tar.gz

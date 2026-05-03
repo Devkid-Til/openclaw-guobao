@@ -74,6 +74,7 @@ memory/
 cron/
 
 # Generated content (reports, audio, temporary outputs)
+workspace-common/output/
 workspace-fin/*.html
 workspace-fin/*.mp3
 workspace-fin/*.mp4
@@ -81,3 +82,5 @@ workspace-dev/output/
 workspace-fin/output/
 workspace-life/output/
 workspace-scrubber/output/
+workspace-feishu/output/
+workspace-qqbot/output/

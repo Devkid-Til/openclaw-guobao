@@ -13,3 +13,6 @@ openclaw.json.clobbered.*
 cron/
 flows/
 subagents/
+
+# ===== 产出目录 =====
+output/
