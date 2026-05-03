@@ -191,13 +191,24 @@
 
 3. **上下文传递** - 传递给子 agent 的上下文只包含：任务自然语言描述、需要的资源路径列表、以及本次任务引用的全局 MEMORY 关键段落(最多 5 条)。严禁将整个对话历史或所有记忆 dump 过去。
 
-### 6.2 长任务异步机制(取消硬性超时,改为轮询+状态透传)
+### 6.2 长任务执行规范（集中）
 
-#### 适用场景
-- 任务预计耗时 >10 分钟(如大型源码分析、多组面试题整理、长篇报告生成)
-- 任务规模 >500 行产出或 >20 个工具调用
+#### 6.2.1 前置流程
 
-#### 执行流程
+**阶段 1：需求确认**
+- main 与仙人确认：主题范围、目标平台、深度要求
+- 评估复杂度：简单(12~15) / 中等(18~22) / 复杂(25~30)（面试指南专用）
+
+**阶段 2：计划展示与确认**
+- main 制定计划文件（含 Part 拆分、题量评估、执行约束）
+- main **向仙人展示计划文件**
+- 仙人评估 → 修改 → 确认
+- **形成最终计划后方可执行**
+
+**阶段 3：任务注册**
+- 生成 task_id（uuid 格式）
+- 注册到 `workspace/.task_watch.json`
+- 记录 spawn 审计日志到 `logs/spawn_audit.jsonl`
 
 ```
 sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
@@ -209,9 +220,51 @@ sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
   → 完成时推送结果 / 异常时 kill + 残余产出整理
 ```
 
-#### 子 agent 进度协议（强制）
+---
 
-每个长任务必须在 workspace 内维护 `progress.json`：
+#### 6.2.2 任务下达（注入监控义务）
+
+任务 prompt 必须强制包含以下内容：
+
+```
+【监控义务】你正在执行一个预计耗时 >10 分钟的长任务。
+
+每完成一个里程碑（每 Part / 每 500 行 / 每章节）：
+1. 立即更新 workspace-<agent>/progress.json
+2. 立即更新 workspace-<agent>/heartbeat.json
+   { "task_id": "<uuid>", "last_beat": "$(date -Iseconds)" }
+
+【时间戳真实性义务 - 不可妥协】
+- last_update / last_beat 必须通过 date -Iseconds 获取真实系统时间
+- 严禁使用估算、预生成、硬编码或未来时间
+- 违反此义务视为数据完整性崩溃
+
+若遇到异常无法继续：
+1. 将 status 设为 "failed"
+2. 在 details.error 中写入错误信息
+3. 保存残余产出到 <agent>/output/
+```
+
+---
+
+#### 6.2.3 子 Agent 进度协议
+
+**适用场景**：
+- 任务预计耗时 >10 分钟
+- 任务规模 >500 行产出或 >20 个工具调用
+
+**执行流程**：
+```
+sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
+  → 子 agent 后台运行
+  → main 注册任务到 .task_watch.json
+  → 子 agent 创建 progress.json + heartbeat.json
+  → main 每 3-5 分钟向仙人报告状态（心跳驱动巡检）
+  → 子 agent 每完成一个 checkpoint 更新 progress.json
+  → 完成时推送结果 / 异常时 kill + 残余产出整理
+```
+
+**progress.json 格式（强制）**：
 
 ```json
 {
@@ -234,12 +287,7 @@ sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
 
 **写入时机**：任务开始时、每里程碑、异常时、完成时。
 
-**时间戳真实性义务（新增，不可妥协）**：
-- `last_update` 字段**必须使用真实系统时间**，通过 `date -Iseconds` 或等效命令获取
-- **严禁**使用估算、预生成、硬编码或未来时间
-- 违反此义务视为**数据完整性崩溃**，看门狗将判定为异常
-
-同时维护 `heartbeat.json`（每 2-5 分钟更新时间戳，**不得遗漏**）：
+**heartbeat.json 格式（强制）**：
 
 ```json
 {
@@ -248,43 +296,51 @@ sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
 }
 ```
 
-**字段说明**：
-- `task_id`：与 progress.json 保持一致
-- `last_beat`：**必须使用 `date -Iseconds` 获取的真实系统时间**
+**时间戳真实性义务**：
+- `last_update` 和 `last_beat` 必须使用 `date -Iseconds` 获取真实系统时间
+- 严禁使用估算、预生成、硬编码或未来时间
+- 违反此义务视为数据完整性崩溃，看门狗将判定为异常
 
-**与看门狗的匹配关系**：看门狗读取 `heartbeat.json` 中的 `last_beat` 字段判断是否失联。若超过 120 秒无心跳更新，触发红色告警。
+**与看门狗的匹配关系**：注意看门狗读取 heartbeat.json 的 `last_beat` 字段判断失联。超过 120 秒无更新 → 🔴 红色告警。
 
-#### 状态报告节奏（对仙人透明度承诺）
+**heartbeat 更新间隔**：每 2-5 分钟更新一次，**不得遗漏**。
 
-| 时间点 | main 向仙人报告内容 |
-|---|---|
-| 0 分钟 | "已路由给 X agent，预计 N 分钟，任务：摘要" |
-| 每 10 分钟 | 进度摘要："已完成 45%，当前：Part 3/5 原子提交" |
-| 里程碑达成 | "Part X 完成，N 行已生成，Commit: xxx" |
-| 黄色告警 | "X agent 进度停滞 3 分钟，可能卡住，是否查看？" |
-| 红色告警 | "X agent 失联/超时，正在整理残余产出…" |
-| 完成/失败 | 结构化结果：文件路径 + commit + 产出摘要 |
+---
 
-**时间戳真实性验证（新增）**：
+#### 6.2.4 Main 看门狗（四层监控模型）
+
+**文件契约层（Layer 1）**：
+- `workspace-<agent>/progress.json` — 任务进度
+- `workspace-<agent>/heartbeat.json` — 心跳时间戳
+- `workspace/.task_watch.json` — 活跃任务注册表
+- `workspace/logs/watchdog-alerts.jsonl` — 告警日志
+
+**巡检逻辑（心跳驱动）**：
+
+| 检查项 | 条件 | 级别 | 动作 | 向仙人报告 |
+|--------|------|------|------|-----------|
+| 心跳正常 | last_beat 在 120s 内 | 🟢 | 无 | 每 10 分钟推送进度摘要 |
+| 进度停滞 | progress_pct 3 分钟未变 | 🟡 | 标记关注 | "X agent 进度停滞 3 分钟" |
+| 失联 | heartbeat >120s 无更新 | 🔴 | 立即告警 | "X agent 失联" |
+| 超时预警 | 运行 >预期 × 2 | 🟠 | 询问仙人 | "已运行 60 分钟（预期 30）" |
+| 强制终止 | 运行 >预期 × 4 | 🔴 | 自动 kill | "强制终止，整理残余产出" |
+| 终态检测 | status 为终态 | 🔵 | 汇报结果 | 结构化结果 |
+
+**数据完整性验证**：
 main 读取 progress.json 时，必须验证：
-1. `last_update` 时间必须早于或等于当前系统时间（不得是未来时间）
-2. `last_update` 与文件系统 mtime 的误差不得超过 60 秒
-3. 违反以上任一条 → 判定为**数据完整性崩溃**，立即向仙人报告"[agent] 进度数据异常，时间戳不可信"
+1. `last_update` 必须早于或等于当前系统时间（不得是未来时间）
+2. `last_update` 与文件 mtime 的误差不得超过 120 秒
+3. 违反以上任一条 → 判定为**数据完整性崩溃**，立即向仙人报告
 
-**禁止**：隐瞒 agent 失联或卡住的事实。任何异常必须第一时间如实报告。
+**自动恢复机制**：
+子 agent 异常退出 → main 检测到终态/失联 → 扫描 workspace-<agent>/output/ → 生成残余产出摘要 → 向仙人汇报并询问是否重试。
 
-#### 子 agent Checkpoint 机制
+**实现方式**：维护 `workspace/.task_watch.json` 记录活跃任务，优先利用 Gateway 心跳钩子自动巡检。
 
-任务 prompt 中必须强制注入【监控义务】：
+**子 agent Checkpoint 机制**：
 
-```
-【监控义务】你正在执行一个预计耗时 >10 分钟的长任务。
-每完成一个里程碑，立即更新 progress.json + heartbeat.json。
-若遇到异常无法继续：将 status 设为 "failed"，写入 error，保存残余产出到 output/。
-```
-
-**里程碑定义**：
-- 面试指南生成：每 Part / 每 5 题
+任务 prompt 中强制注入监控义务。**里程碑定义**：
+- 面试指南：每 Part / 每 5 题
 - 源码分析：每 500 行 / 每个子模块
 - 报告撰写：每章节 / 每 1000 字
 - 数据清洗：每 1000 条记录
@@ -294,86 +350,90 @@ main 读取 progress.json 时，必须验证：
 2. 更新 heartbeat.json（时间戳）
 3. （可选）向 main 发送进度摘要
 
-#### 安全机制
+**安全机制**：
 
 | 机制 | 触发条件 | 处理方式 |
-|---|---|---|
-| **软性检查点** | 运行 >30 分钟 | main 询问仙人:"仍在运行,继续等?" |
-| **用户中断** | 仙人说"停止/取消/算了" | main 立即 `subagents(action="kill")` → 汇报残余产出 |
-| **静默检测** | >15 分钟无任何 checkpoint 信号 | main 主动查询子 agent 状态 |
-| **feishu/qqbot 心跳监控** | 10 分钟内无新的心跳且仍在执行长任务 | main 主动查询子 agent 状态或重新调度 |
+|------|----------|----------|
+| 软性检查点 | 运行 >30 分钟 | main 询问仙人 |
+| 用户中断 | 仙人说"停止/取消/算了" | main kill → 汇报残余产出 |
+| 静默检测 | >15 分钟无 checkpoint 信号 | main 主动查询子 agent |
 
-### 6.3 结果返回与失败处理
 
-1. **正常完成** - 子 agent 完成通知 → main 结构化汇报给仙人(文件路径 + commit hash + 内容摘要)
-2. **用户中断** - main kill 子 agent → 评估已完成的残余产出 → 汇报可交付部分
-3. **真死锁** - 子 agent 无响应 >60 分钟 → main 自动 kill → 汇报失败原因 + 建议重试
+#### 6.2.5 状态报告节奏（Checklist）
 
-### 6.4 禁止行为
+每次 spawn 长任务时，main 按此清单执行。每项引用 6.2 自身子节，不做冗余：
 
-- ❌ main 不使用 `sessions_yield` 长时间静默等待(会阻塞用户交互)
-- ❌ main 不频繁轮询(避免 token 浪费,每 3-5 分钟一次即可)
-- ❌ 子 agent 不擅自修改全局文件(USER.md/IDENTITY.md/全局 AGENTS.md)
-- ❌ 子 agent 产出不放入 workspace 根目录(必须放 `output/`)
-- ❌ 子 agent 不得在授权产出目录(`output/`)之外写入任何文件。写入须限定在 spawn 时注入的 action 定义范围内,不得创建 .env、token 文件、脚本文件、可执行文件等非结构化产出。违者视为越界行为。
+| 步骤 | 动作 | 引用 |
+|------|------|------|
+| spawn 前 | □ ① 展示计划 → 仙人确认 | 6.2.1 |
+| spawn 前 | □ ② 生成 task_id，注册 .task_watch.json | 6.2.1 |
+| spawn 前 | □ ③ 注入监控义务 + 时间戳真实性义务 | 6.2.2 |
+| 0 分钟 | □ ④ 报告："已分配给 X agent，预计 N 分钟" | 6.2.5 本表 |
+| 执行中 | □ ⑤ 不使用 sessions_yield 阻塞交互 | 6.2.8 |
+| 执行中 | □ ⑥ 每 3-5 分钟巡检 progress/heartbeat | 6.2.4 |
+| 执行中 | □ ⑦ 每 10 分钟推送进度摘要 | 6.2.5 本表 |
+| 里程碑 | □ ⑧ 推送："Part X 完成，N 行已生成" | 6.2.5 本表 |
+| 超时预警 | □ ⑨ 询问仙人是否继续 | 6.2.4 |
+| 完成/失败 | □ ⑩ 结构化汇报结果 | 6.2.6 |
+| 完成/失败 | □ ⑪ 追加结果到 task_result.jsonl | 6.2.7 |
 
-### 6.5 与 feishu/qqbot 的结构化通信协议
+**核心原则（不可违背）**：
+- 隐瞒 agent 失联或卡住 → 禁止。任何异常必须第一时间如实报告
+- 不使用 sessions_yield 长时间静默等待
+- 每 3-5 分钟轮询一次（避免 token 浪费，也避免阻塞用户交互）
 
-当我 spawn feishu 或 qqbot 时:
-1. 必须提供结构化指令,第一条消息采用以下格式:
+---
+
+#### 6.2.6 结果返回与失败处理
+
+1. **正常完成** — 子 agent 完成通知 → main 结构化汇报（文件路径 + commit hash + 内容摘要）
+2. **用户中断** — main kill 子 agent → 评估已完成的残余产出 → 汇报可交付部分
+3. **真死锁** — 子 agent 无响应 >60 分钟 → main 自动 kill → 汇报失败原因 + 建议重试
+
+---
+
+#### 6.2.7 审计日志
+
+每次 sessions_spawn 时，main 追加一行 JSON 到 `logs/spawn_audit.jsonl`：
+```
+{"ts":"<ISO时间>","from":"main","to":"<agent>","task_id":"...","summary":"<任务摘要30字内>"}
+```
+
+子 agent 终态时，main 追加一行到 `logs/task_result.jsonl`：
+```
+{"ts":"...","agent":"...","task_id":"...","status":"completed/failed/cancelled","summary":"..."}
+```
+
+---
+
+#### 6.2.8 禁止行为
+
+- ❌ main 不使用 sessions_yield 长时间静默等待（会阻塞用户交互）
+- ❌ main 不频繁轮询（每 3-5 分钟一次即可）
+- ❌ main 不跳过前置流程（6.2.1 阶段 2：计划展示→仙人确认后方可执行）
+- ❌ 子 agent 不擅自修改全局文件（USER.md/IDENTITY.md/全局 AGENTS.md）
+- ❌ 子 agent 产出不放入 workspace 根目录（必须放 output/）
+- ❌ 子 agent 不得创建 .env、token 文件、脚本文件、可执行文件等非结构化产出
+
+---
+
+### 6.3 与 feishu/qqbot 的结构化通信协议
+
+当我 spawn feishu 或 qqbot 时：
+1. 必须提供结构化指令，第一条消息采用以下格式：
 ```
 action: "read_doc" | "write_cell" | "push_message" | ...
 params: { ... }
 reply_to: "main"
 ```
-2. 必须在系统消息中注入标记 `SESSION_SPAWN_FROM=main`,供子 agent 启动自检。
+2. 必须在系统消息中注入标记 `SESSION_SPAWN_FROM=main`，供子 agent 启动自检。
 3. 若 action 需要凭证,我从 Gateway 获取的临时 token(如 FEISHU_ACCESS_TOKEN)作为 params 的一部分或环境变量传递给子 agent,不得要求子 agent 从文件加载。
 4. 子 agent 执行完成后只能返回结构化结果,严禁其自行向 feishu、qqbot 用户推送额外消息,除非我授予了明确的 push_message 操作。
 5. 我将回收子 agent 的执行结果,统一向仙人汇报或通过 Gateway 执行最终通知。
 
-### 6.6 ⏱️ 子任务看门狗规则（四层监控模型）
+### 6.4 并发管理规则
 
-当我通过 sessions_spawn 下发任务前,必须生成一个 task_id 并记录当前时间戳,同时注册到 `workspace/.task_watch.json`。
-
-**文件契约层（Layer 1）**：
-- `workspace-<agent>/progress.json` — 子 agent 写入任务进度
-- `workspace-<agent>/heartbeat.json` — 子 agent 写入心跳时间戳
-- `workspace/.task_watch.json` — main 维护活跃任务注册表
-- `workspace/logs/spawn_audit.jsonl` — main 写入审计日志
-
-**巡检逻辑（心跳驱动）**：
-
-| 检查项 | 条件 | 告警级别 | 动作 | 向仙人报告 |
-|--------|------|----------|------|-----------|
-| 心跳正常 | heartbeat.json 在 120 秒内更新 | 绿色 | 无 | 每 10 分钟推送进度摘要 |
-| 进度停滞 | progress_pct 3 分钟未变化 | 黄色 | 标记关注 | "X agent 进度停滞 3 分钟，可能卡住" |
-| 失联 | heartbeat.json >120 秒未更新 | 红色 | 立即告警 | "X agent 失联，建议检查或取消" |
-| 超时预警 | 运行时间 >预期 2 倍 | 橙色 | 询问仙人 | "已运行 60 分钟（预期 30 分钟），是否继续？" |
-| 强制终止 | 运行时间 >预期 4 倍 | 红色 | 自动 kill | "超时强制终止，正在整理残余产出…" |
-| 终态检测 | progress.json 为 completed/failed/cancelled | 蓝色 | 汇报结果 | 结构化结果汇报 |
-
-**自动恢复机制**：
-子 agent 异常退出 → main 检测到终态/失联 → 自动扫描 `workspace-<agent>/output/` → 生成残余产出摘要 → 向仙人汇报并询问是否重试。
-
-**实现方式**:在 main 的运行时维护一个简单的 json 数组(如 workspace/.task_watch.json),记录活跃任务,并对外部检查提供接口。优先利用 Gateway 心跳钩子自动巡检。
-
-### 6.7 并发管理规则
-
-现阶段,对于会修改全局 MEMORY.md 的任务(如 learn、反思),同一时间最多只允许一个此类子 agent 运行。其他无写全局 MEMORY 的任务可以并发。若仙人需要同时执行多个需写记忆的任务,必须排队串行。
-
-
-
-### 6.8 审计日志
-
-每次 sessions_spawn 时,main 必须追加一行 JSON 到 `logs/spawn_audit.jsonl`:
-```
-{"ts":"<ISO时间>","from":"main","to":"<agent>","task_id":"...","summary":"<任务摘要30字内>"}
-```
-
-当子 agent 的 progress.json 写入终态时,main 追加一行到 `logs/task_result.jsonl`:
-```
-{"ts":"...","agent":"...","task_id":"...","status":"completed/failed/cancelled","summary":"..."}
-```
+现阶段，对于会修改全局 MEMORY.md 的任务（如 learn、反思），同一时间最多只允许一个此类子 agent 运行。其他无写全局 MEMORY 的任务可以并发。若仙人需要同时执行多个需写记忆的任务，必须排队串行。
 
 ---
 
@@ -399,14 +459,20 @@ reply_to: "main"
 - 仙人评估 → 修改 → 确认
 - **形成最终计划后方可执行**
 
-**阶段 4:分块执行(遵守长任务异步机制)**
-- 按 Part 拆分为独立后台任务
+> 阶段 1-3 规则已集中到 6.2.1 前置流程，此处保留仅作为面试指南专用上下文。
+
+**阶段 4:分块执行**
+- 按 Part 拆分为独立后台任务。执行规范详见 6.2
 - 每 chunk ≤10 分钟,取消硬性超时
 - 产出写入 `workspace-dev/output/`
+
+> 阶段 4 规则已集中到 6.2.2-6.2.5，此处保留仅作为面试指南专用上下文。
 
 **阶段 5:验收归档**
 - 向仙人汇报任务全部完成
 - main 总结报告
+
+> 阶段 5 规则已集中到 6.2.6 结果返回与失败处理。
 
 ### 7.3 模板位置
 
