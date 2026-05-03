@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # OpenClaw 子 Agent 看门狗巡检脚本
-# 版本: 2026-05-03 v1
+# 版本: 2026-05-03 v2 (升级：增加时间戳真实性验证)
 # 用法: ./watchdog.sh [--once|--daemon|--report]
 
 set -euo pipefail
@@ -17,6 +17,7 @@ HEARTBEAT_DEAD=120      # 失联阈值
 PROGRESS_STALL=180     # 进度停滞阈值
 TIMEOUT_WARN=2         # 超时预警倍数
 TIMEOUT_KILL=4         # 强制终止倍数
+MTIME_TOLERANCE=60     # JSON last_update 与文件 mtime 误差容忍（秒）
 
 # ── 颜色（仅在 TTY 时启用）───────────────────────────
 if [[ -t 1 ]]; then
@@ -24,12 +25,14 @@ if [[ -t 1 ]]; then
     YELLOW='\033[1;33m'
     GREEN='\033[0;32m'
     BLUE='\033[0;34m'
+    PURPLE='\033[0;35m'
     NC='\033[0m'
 else
     RED=''
     YELLOW=''
     GREEN=''
     BLUE=''
+    PURPLE=''
     NC=''
 fi
 
@@ -38,13 +41,13 @@ log() { echo -e "${GREEN}[$(date '+%Y-%m-%d %H:%M:%S')]${NC} $*"; }
 warn() { echo -e "${YELLOW}[WARN]${NC} $*"; }
 alert() { echo -e "${RED}[ALERT]${NC} $*"; }
 info() { echo -e "${BLUE}[INFO]${NC} $*"; }
+data_integrity_alert() { echo -e "${PURPLE}[DATA-INTEGRITY]${NC} $*"; }
 
 now_ts() { date +%s; }
 
 # ISO 时间转时间戳
 iso_to_ts() {
     local iso="$1"
-    # 处理带时区的 ISO 格式: 2026-05-03T15:30:00+08:00
     date -d "${iso}" +%s 2>/dev/null || echo "0"
 }
 
@@ -60,13 +63,12 @@ check_file() {
     [[ -f "$f" && -r "$f" ]]
 }
 
-# 读取 JSON 字段（简单实现，依赖 jq）
+# 读取 JSON 字段（依赖 jq，无 jq 时降级）
 json_get() {
     local file="$1" key="$2"
     if command -v jq >/dev/null 2>&1; then
         jq -r "${key}" "$file" 2>/dev/null || echo "null"
     else
-        # 降级：grep 提取（不够健壮，仅作 fallback）
         grep -oP '"'"${key}"'"\s*:\s*"\K[^"]+' "$file" 2>/dev/null || echo "null"
     fi
 }
@@ -77,6 +79,51 @@ append_alert() {
     local ts; ts=$(date -Iseconds)
     mkdir -p "${LOG_DIR}"
     printf '%s\n' "{\"ts\":\"${ts}\",\"level\":\"${level}\",\"agent\":\"${agent}\",\"task_id\":\"${task_id}\",\"message\":\"${msg}\"}" >> "${ALERT_LOG}"
+}
+
+# ── 数据完整性验证 ─────────────────────────────────
+# 验证 progress.json 的时间戳真实性
+validate_data_integrity() {
+    local progress_file="$1"
+    local agent="$2"
+    local task_id="$3"
+    
+    local now; now=$(now_ts)
+    local file_mtime=0
+    local json_last_update=""
+    local json_last_update_ts=0
+    
+    # 获取文件系统 mtime
+    if check_file "$progress_file"; then
+        file_mtime=$(stat -c "%Y" "$progress_file" 2>/dev/null || echo "0")
+    fi
+    
+    # 获取 JSON 内的 last_update
+    json_last_update=$(json_get "$progress_file" ".last_update")
+    if [[ -n "$json_last_update" && "$json_last_update" != "null" ]]; then
+        json_last_update_ts=$(iso_to_ts "$json_last_update")
+    fi
+    
+    # 检查 1: last_update 不得是未来时间
+    if [[ $json_last_update_ts -gt 0 && $json_last_update_ts -gt $now ]]; then
+        local future_diff; future_diff=$(diff_sec "$json_last_update_ts" "$now")
+        data_integrity_alert "${agent} 数据完整性崩溃: last_update (${json_last_update}) 是未来时间，超前 ${future_diff} 秒！"
+        append_alert "purple" "$agent" "$task_id" "未来时间戳: ${json_last_update}"
+        return 2
+    fi
+    
+    # 检查 2: last_update 与文件 mtime 误差不得超过容忍值
+    if [[ $json_last_update_ts -gt 0 && $file_mtime -gt 0 ]]; then
+        local mtime_diff; mtime_diff=$(diff_sec "$file_mtime" "$json_last_update_ts")
+        mtime_diff=${mtime_diff#-}  # 取绝对值
+        if [[ $mtime_diff -gt $MTIME_TOLERANCE ]]; then
+            data_integrity_alert "${agent} 数据完整性崩溃: last_update (${json_last_update}) 与文件 mtime 误差 ${mtime_diff} 秒 > 容忍值 ${MTIME_TOLERANCE} 秒！"
+            append_alert "purple" "$agent" "$task_id" "时间戳与mtime不一致: ${mtime_diff}s"
+            return 2
+        fi
+    fi
+    
+    return 0
 }
 
 # ── 核心巡检逻辑 ─────────────────────────────────
@@ -94,7 +141,6 @@ inspect_task() {
         heartbeat_file=$(echo "$task_json" | jq -r '.heartbeat_file // ""')
         max_timeout=$(echo "$task_json" | jq -r '.max_timeout_min // 120')
     else
-        # 简单提取（fallback）
         task_id=$(echo "$task_json" | grep -oP '"task_id"\s*:\s*"\K[^"]+' || echo "unknown")
         agent=$(echo "$task_json" | grep -oP '"agent"\s*:\s*"\K[^"]+' || echo "unknown")
         spawned_at=""
@@ -124,6 +170,13 @@ inspect_task() {
         last_update=$(json_get "$progress_file" ".last_update")
         checkpoint=$(json_get "$progress_file" ".checkpoint")
         error=$(json_get "$progress_file" ".details.error")
+    fi
+    
+    # ── 数据完整性验证（新增，紫色告警） ──
+    if check_file "$progress_file"; then
+        if ! validate_data_integrity "$progress_file" "$agent" "$task_id"; then
+            return 2
+        fi
     fi
     
     # 终态检测（蓝）
@@ -227,12 +280,13 @@ run_once() {
         
         for i in $(seq 0 $((total - 1))); do
             local task_json; task_json=$(jq -c ".[$i]" "$TASK_WATCH")
-            if ! inspect_task "$task_json"; then
-                alerts=$((alerts + $?))
+            local ret=0
+            inspect_task "$task_json" || ret=$?
+            if [[ $ret -ne 0 ]]; then
+                alerts=$((alerts + 1))
             fi
         done
     else
-        # 降级：逐行处理（假设每行一个 JSON 对象）
         warn "未安装 jq，使用降级模式（精确度降低）"
         while IFS= read -r line; do
             [[ -z "$line" ]] && continue
@@ -288,7 +342,7 @@ main() {
             ;;
         --help|-h)
             cat <<'EOF'
-OpenClaw 子 Agent 看门狗巡检脚本
+OpenClaw 子 Agent 看门狗巡检脚本 v2
 
 用法: ./watchdog.sh [选项]
 
@@ -297,6 +351,11 @@ OpenClaw 子 Agent 看门狗巡检脚本
   --daemon, -d   守护模式，每 60 秒巡检一次
   --report, -r   显示告警日志和当前任务状态
   --help, -h     显示此帮助
+
+新增 v2 功能:
+  - 数据完整性验证（紫色告警）
+  - 验证 JSON last_update 不得为未来时间
+  - 验证 JSON last_update 与文件 mtime 误差 < 60s
 
 配置文件:
   ${WORKSPACE_ROOT}/workspace/.task_watch.json   活跃任务注册表
