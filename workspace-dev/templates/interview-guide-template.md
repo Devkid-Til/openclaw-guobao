@@ -55,6 +55,7 @@
 | **产出目录** | `workspace-dev/output/` |
 | **产出文件** | `interview-guide-part<N>-<description>.md` |
 | **长任务机制** | 取消硬性超时，轮询状态，每 3~5 分钟报告 |
+| **监控义务** | 每完成一个 Part 或 chunk，必须更新 `progress.json` + `heartbeat.json`（详见下方【监控义务】） |
 | **用户中断** | 仙人随时说"停止/取消/算了"→ main kill 子 agent |
 | **Git 纪律** | dev 产出不入 git（`workspace-dev/output/` 在 .gitignore 中），由 main 统一合并归档 |
 
@@ -92,6 +93,27 @@
 已完成的面试指南（参考其结构和规模）：
 - Camera 面试指南：`camera-guide-part1~part4`（~6500 行，8 个 Part）
 - DRM + MIPI DSI 面试指南计划：`drm-dsi-guide-plan.md`
+
+## 监控义务（任务 prompt 强制注入）
+
+每次生成面试指南时，任务 prompt 必须包含以下内容：
+
+```
+【监控义务】你正在执行一个预计耗时 >10 分钟的长任务。
+
+每完成一个里程碑（每 Part / 每 chunk / 每 5 题）：
+1. 立即更新 workspace-dev/progress.json（格式见 AGENTS.md 6.2）
+2. 同时更新 workspace-dev/heartbeat.json（仅时间戳）
+
+若遇到异常无法继续：
+1. 将 status 设为 "failed"
+2. 在 details.error 中写入错误信息  
+3. 尽可能保存已完成的残余产出到 workspace-dev/output/
+```
+
+**里程碑定义**：
+- 面试指南生成：每 Part / 每 5 题
+- 源码分析：每 500 行 / 每个子模块
 
 ---
 
