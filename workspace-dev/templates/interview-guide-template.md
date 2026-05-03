@@ -56,6 +56,7 @@
 | **产出文件** | `interview-guide-part<N>-<description>.md` |
 | **长任务机制** | 取消硬性超时，轮询状态，每 3~5 分钟报告 |
 | **监控义务** | 每完成一个 Part 或 chunk，必须更新 `progress.json` + `heartbeat.json`（详见下方【监控义务】） |
+| **时间戳真实性** | `last_update` 字段必须使用 `date -Iseconds` 获取的真实系统时间，严禁估算或硬编码 |
 | **用户中断** | 仙人随时说"停止/取消/算了"→ main kill 子 agent |
 | **Git 纪律** | dev 产出不入 git（`workspace-dev/output/` 在 .gitignore 中），由 main 统一合并归档 |
 
@@ -104,6 +105,11 @@
 每完成一个里程碑（每 Part / 每 chunk / 每 5 题）：
 1. 立即更新 workspace-dev/progress.json（格式见 AGENTS.md 6.2）
 2. 同时更新 workspace-dev/heartbeat.json（仅时间戳）
+
+【时间戳真实性义务 - 不可妥协】
+- last_update 字段必须使用真实系统时间，通过 `date -Iseconds` 获取
+- 严禁使用估算、预生成、硬编码或未来时间
+- 违反此义务视为数据完整性崩溃，看门狗将判定为异常
 
 若遇到异常无法继续：
 1. 将 status 设为 "failed"
