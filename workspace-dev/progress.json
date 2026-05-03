@@ -1,9 +1,9 @@
 {
-  "task_id": "ig-edrv-p3a-char-dev",
+  "task_id": "rk3588-drm-1777796176",
+  "agent": "dev",
   "status": "completed",
-  "checkpoint": "5道题全部完成，已写入文件并git提交",
   "progress_pct": 100,
-  "last_update_ts": 1746201890,
-  "errors": [],
-  "summary": "Part 3a 面试题库（字符设备与Linux设备模型）已完成。包含5道源码级面试题+10道追问，覆盖字符设备注册/cdev、Linux设备模型kobject/sysfs/uevent、三类设备对比、Platform Bus与设备树匹配、spinlock/mutex并发控制与lockdep死锁检测。文件路径：workspace-dev/output/interview-guide-embedded-driver-part3a-char-dev-interview.md，总行数约1050行。"
+  "checkpoint": "Part 5 - 架构总结 + 关键调用链整理 (completed)",
+  "last_update": "2026-05-03T16:55:00+08:00",
+  "details": {"current_file": "all parts done", "lines_processed": 2800, "total_lines": 2800, "error": null}
 }
