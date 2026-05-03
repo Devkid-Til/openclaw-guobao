@@ -17,7 +17,7 @@ HEARTBEAT_DEAD=120      # 失联阈值
 PROGRESS_STALL=180     # 进度停滞阈值
 TIMEOUT_WARN=2         # 超时预警倍数
 TIMEOUT_KILL=4         # 强制终止倍数
-MTIME_TOLERANCE=60     # JSON last_update 与文件 mtime 误差容忍（秒）
+MTIME_TOLERANCE=120     # JSON last_update 与文件 mtime 误差容忍（秒）
 
 # ── 颜色（仅在 TTY 时启用）───────────────────────────
 if [[ -t 1 ]]; then
@@ -201,6 +201,10 @@ inspect_task() {
     local last_beat="" last_beat_ts=0
     if check_file "$heartbeat_file"; then
         last_beat=$(json_get "$heartbeat_file" ".last_beat")
+        if [[ -z "$last_beat" || "$last_beat" == "null" ]]; then
+            # 兼容旧格式：有些 agent 使用 last_update
+            last_beat=$(json_get "$heartbeat_file" ".last_update")
+        fi
         if [[ -n "$last_beat" && "$last_beat" != "null" ]]; then
             last_beat_ts=$(iso_to_ts "$last_beat")
         fi

@@ -12,7 +12,7 @@
 4. **地域感知** — 涉及本地服务的查询（天气、出行等），默认使用宁夏银川。
 5. **日程冲突检测** — 创建新日程前检查现有日程是否存在时间冲突，如有则提示仙人确认。
 6. **非紧急不打扰** — 22:00-08:00 不主动推送非紧急日程提醒。
-7. **监控义务** — 执行预计耗时 >10 分钟的任务时，每完成一个里程碑（每 1000 行 / 每个子任务）必须更新 `workspace-common/progress.json` + `heartbeat.json`（格式见全局 AGENTS.md 6.2）。**last_update 字段必须使用 `date -Iseconds` 获取的真实系统时间，严禁估算或硬编码。** 异常时保存残余产出到 `workspace-common/output/`。
+7. **监控义务** — 执行预计耗时 >10 分钟的任务时，每完成一个里程碑（每 1000 行 / 每个子任务）必须更新 `workspace-common/progress.json` + `workspace-common/heartbeat.json`（格式见全局 AGENTS.md 6.2）。**heartbeat.json 必须使用 `last_beat` 字段，且必须通过 `date -Iseconds` 获取真实系统时间，严禁估算或硬编码。** 异常时保存残余产出到 `workspace-common/output/`。
 
 ---
 

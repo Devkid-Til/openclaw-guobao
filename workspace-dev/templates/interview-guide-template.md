@@ -104,10 +104,14 @@
 
 每完成一个里程碑（每 Part / 每 chunk / 每 5 题）：
 1. 立即更新 workspace-dev/progress.json（格式见 AGENTS.md 6.2）
-2. 同时更新 workspace-dev/heartbeat.json（仅时间戳）
+2. 同时更新 workspace-dev/heartbeat.json：
+   {
+     "task_id": "<task_id>",
+     "last_beat": "$(date -Iseconds)"   ← 必须使用date -Iseconds
+   }
 
 【时间戳真实性义务 - 不可妥协】
-- last_update 字段必须使用真实系统时间，通过 `date -Iseconds` 获取
+- last_update / last_beat 字段必须使用真实系统时间，通过 `date -Iseconds` 获取
 - 严禁使用估算、预生成、硬编码或未来时间
 - 违反此义务视为数据完整性崩溃，看门狗将判定为异常
 

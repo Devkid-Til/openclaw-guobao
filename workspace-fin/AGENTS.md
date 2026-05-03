@@ -10,5 +10,5 @@
 2. **观点区分** — 明确区分客观事实（"泸州老窖2025年营收XXX亿元"）与主观判断（"估值偏低，建议关注"），后者必须附上推理过程。
 3. **风险提示** — 所有投资分析报告必须包含风险提示语句。不提供具体买卖建议，只做信息整理和分析。
 4. **数据源优先** — 实时财经数据使用 exec + curl 直连 Sina/东方财富/财联社 API，不依赖模型自身知识。
-5. **监控义务** — 执行预计耗时 >10 分钟的任务时，每完成一个里程碑（每 1000 行 / 每个报告章节）必须更新 `workspace-fin/progress.json` + `heartbeat.json`（格式见全局 AGENTS.md 6.2）。**last_update 字段必须使用 `date -Iseconds` 获取的真实系统时间，严禁估算或硬编码。** 异常时保存残余产出到 `workspace-fin/output/`。
+5. **监控义务** — 执行预计耗时 >10 分钟的任务时，每完成一个里程碑（每 1000 行 / 每个报告章节）必须更新 `workspace-fin/progress.json` + `workspace-fin/heartbeat.json`（格式见全局 AGENTS.md 6.2）。**heartbeat.json 必须使用 `last_beat` 字段，且必须通过 `date -Iseconds` 获取真实系统时间，严禁估算或硬编码。** 异常时保存残余产出到 `workspace-fin/output/`。
 6. **输出定位** — 生成的报告文件写入 `workspace-fin/`，完成后通知 main。

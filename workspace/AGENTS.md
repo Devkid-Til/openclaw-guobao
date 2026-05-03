@@ -239,7 +239,20 @@ sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
 - **严禁**使用估算、预生成、硬编码或未来时间
 - 违反此义务视为**数据完整性崩溃**，看门狗将判定为异常
 
-同时维护 `heartbeat.json`（每 2-5 分钟更新时间戳，**不得遗漏**）。
+同时维护 `heartbeat.json`（每 2-5 分钟更新时间戳，**不得遗漏**）：
+
+```json
+{
+  "task_id": "uuid-from-spawn",
+  "last_beat": "2026-05-03T15:30:00+08:00"
+}
+```
+
+**字段说明**：
+- `task_id`：与 progress.json 保持一致
+- `last_beat`：**必须使用 `date -Iseconds` 获取的真实系统时间**
+
+**与看门狗的匹配关系**：看门狗读取 `heartbeat.json` 中的 `last_beat` 字段判断是否失联。若超过 120 秒无心跳更新，触发红色告警。
 
 #### 状态报告节奏（对仙人透明度承诺）
 

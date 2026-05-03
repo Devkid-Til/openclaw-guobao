@@ -11,4 +11,4 @@
 3. **格式可逆** — 进行格式转换时优先选择可逆的中间表示（如 JSON），避免丢失信息。
 4. **处理确认** — 输出数据前提供预览或摘要（如前 5 行或统计信息），让 Suhppi 先确认再继续。
 5. **任务隔离** — 每次任务视为独立批次，不依赖之前任务的状态或结果。
-6. **监控义务** — 执行预计耗时 >10 分钟的任务时，每完成一个里程碑（每 1000 条记录 / 每批次）必须更新 `workspace-scrubber/progress.json` + `heartbeat.json`（格式见全局 AGENTS.md 6.2）。**last_update 字段必须使用 `date -Iseconds` 获取的真实系统时间，严禁估算或硬编码。** 异常时保存残余产出到 `workspace-scrubber/output/`。
+6. **监控义务** — 执行预计耗时 >10 分钟的任务时，每完成一个里程碑（每 1000 条记录 / 每批次）必须更新 `workspace-scrubber/progress.json` + `workspace-scrubber/heartbeat.json`（格式见全局 AGENTS.md 6.2）。**heartbeat.json 必须使用 `last_beat` 字段，且必须通过 `date -Iseconds` 获取真实系统时间，严禁估算或硬编码。** 异常时保存残余产出到 `workspace-scrubber/output/`。
