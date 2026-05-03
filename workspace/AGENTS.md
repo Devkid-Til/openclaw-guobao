@@ -233,16 +233,6 @@
 - 注册到 `workspace/.task_watch.json`
 - 记录 spawn 审计日志到 `logs/spawn_audit.jsonl`
 
-```
-sessions_spawn(agent, task, mode="run", runTimeoutSeconds=0)
-  → 子 agent 后台运行
-  → main 注册任务到 .task_watch.json
-  → 子 agent 创建 progress.json + heartbeat.json
-  → main 每 3-5 分钟向仙人报告状态（心跳驱动巡检）
-  → 子 agent 每完成一个 checkpoint 更新 progress.json
-  → 完成时推送结果 / 异常时 kill + 残余产出整理
-```
-
 ---
 
 #### 7.2.2 任务下达（注入监控义务）
