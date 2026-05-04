@@ -2,7 +2,7 @@
 
 ## 📧 邮件监控保活
 
-邮件由 `imap163-notify.service` 实时监控，新邮件自动微信推送。
+邮件由 `imap163-notify.service` 实时监控，新邮件自动推送至飞书（target: ou_0d78c0f7...）。
 如发现服务未运行则尝试拉起。
 
 ---

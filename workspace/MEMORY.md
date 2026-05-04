@@ -107,7 +107,7 @@
 - AGENTS.md/MEMORY.md 全局重构（规则→AGENTS.md，事实→MEMORY.md）
 - Obsidian vault 配置：`~/.openclaw/vault/`
 - subagent spawn 配置修复：`allowAgents: ["dev", "fin", "common", "scrubber"]`
-- 邮件监控服务（imap163-proxy/notify）未安装
+- 邮件监控服务（imap163-proxy/notify）运行正常，投递至飞书
 - **workspace 结构统一 sibling 模式**（feishu/qqbot 从 `workspace/` 嵌套移出至根目录）
 - **plugins.allow 白名单**（仅加载 6 个必要插件，禁用 10+ 国外捆绑插件）
 - **全局宪章新增自动归类规则**（边界守卫：规则类内容自动归入 AGENTS.md）

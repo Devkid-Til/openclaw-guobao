@@ -10,8 +10,8 @@
       "failureCounts": {
         "auth": 1
       },
-      "lastFailureAt": 1777817199149,
-      "cooldownUntil": 1777817229149,
+      "lastFailureAt": 1777899964325,
+      "cooldownUntil": 1777899994325,
       "cooldownReason": "auth"
     }
   }

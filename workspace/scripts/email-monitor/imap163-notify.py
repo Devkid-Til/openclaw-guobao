@@ -7,11 +7,15 @@ Uses BODY.PEEK[i.MIME] for reliable attachment detection.
 Downloads and forwards attachments via WeChat.
 """
 import imaplib
+import json
 import logging
 import os
 import re
+import time
 import subprocess
 import asyncio
+import urllib.request
+import urllib.parse
 import email
 import email.header
 import email.utils
@@ -26,11 +30,106 @@ log = logging.getLogger("imap163-notify")
 
 IMAP_PROXY = "127.0.0.1"
 IMAP_PORT = 11433
-POLL_S = 300
+POLL_S = 60
 STAGGER_S = 10  # stagger between accounts (seconds)
 TZ = timezone(timedelta(hours=8))
 OPENCLAW_BIN = "/home/para26/.npm-global/bin/openclaw"
-FEISHU_TARGET = "ou_0d78c0f776f620cde5e8dbbdf10fdd38"
+FEISHU_TARGET = "ou_e347c0a3fcb044938d2276d747982621"
+# Feishu kun app credentials (from .env)
+FEISHU_APP_ID = os.environ.get("FEISHU_KUN_APP_ID", "")
+FEISHU_APP_SECRET = os.environ.get("FEISHU_KUN_APP_SECRET", "")
+TOKEN_FILE = Path("/tmp/imap163-feishu-token.json")
+
+def _feishu_token():
+    """Get cached tenant_access_token or refresh."""
+    import time as _t
+    now = _t.time()
+    if TOKEN_FILE.exists():
+        try:
+            cached = json.loads(TOKEN_FILE.read_text())
+            if cached.get("expires_at", 0) > now + 60:
+                return cached["token"]
+        except Exception:
+            pass
+    data = json.dumps({"app_id": FEISHU_APP_ID, "app_secret": FEISHU_APP_SECRET}).encode()
+    req = urllib.request.Request(
+        "https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal",
+        data=data, headers={"Content-Type": "application/json"}, method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        result = json.loads(resp.read())
+    token = result.get("tenant_access_token", "")
+    expires_in = result.get("expires_in", 7200)
+    TOKEN_FILE.write_text(json.dumps({"token": token, "expires_at": now + expires_in}))
+    return token
+
+def feishu_send_text(text, target=None):
+    """Send a text message via Feishu API."""
+    target = target or FEISHU_TARGET
+    token = _feishu_token()
+    body = json.dumps({
+        "receive_id": target, "msg_type": "text",
+        "content": json.dumps({"text": text}, ensure_ascii=False),
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=open_id",
+        data=body, headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        result = json.loads(resp.read())
+    if result.get("code") != 0:
+        raise Exception(f"Feishu API error: {result.get('msg','')}")
+    return result
+
+def feishu_send_file(file_path, file_name, target=None):
+    """Upload a file and send as file message via Feishu."""
+    target = target or FEISHU_TARGET
+    token = _feishu_token()
+    boundary = "----" + str(int(_t.time() * 1e6))
+    with open(file_path, "rb") as f:
+        content = f.read()
+    lines = []
+    for field, val in [("file_type", "stream"), ("file_name", file_name)]:
+        lines.append(f"--{boundary}".encode())
+        lines.append(f'Content-Disposition: form-data; name="{field}"'.encode())
+        lines.append(b"")
+        lines.append(val.encode())
+    lines.append(f"--{boundary}".encode())
+    lines.append(f'Content-Disposition: form-data; name="file"; filename="{file_name}"'.encode())
+    lines.append(b"Content-Type: application/octet-stream")
+    lines.append(b"")
+    lines.append(content)
+    lines.append(f"--{boundary}--".encode())
+    upload_body = b"\r\n".join(lines)
+    upload_req = urllib.request.Request(
+        "https://open.feishu.cn/open-apis/im/v1/files",
+        data=upload_body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}", "Authorization": f"Bearer {token}"},
+        method="POST",
+    )
+    with urllib.request.urlopen(upload_req, timeout=60) as resp:
+        upload_result = json.loads(resp.read())
+    if upload_result.get("code") != 0:
+        raise Exception(f"Feishu upload error: {upload_result.get('msg','')}")
+    file_key = upload_result["data"]["file_key"]
+    msg_body = json.dumps({
+        "receive_id": target, "msg_type": "file",
+        "content": json.dumps({"file_key": file_key}, ensure_ascii=False),
+    }).encode("utf-8")
+    send_req = urllib.request.Request(
+        "https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=open_id",
+        data=msg_body,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+        method="POST",
+    )
+    with urllib.request.urlopen(send_req, timeout=30) as resp:
+        send_result = json.loads(resp.read())
+    if send_result.get("code") != 0:
+        raise Exception("Feishu send error: " + str(send_result))
+    return send_result
+
+
 SEEN_DIR = Path("/tmp/imap163-uids")
 ATTACH_DIR = Path("/tmp/imap163-attachments")
 MAX_BODY_CHARS = 3000
@@ -235,17 +334,10 @@ def notify(account_key, subject, from_name, from_addr, body_preview, attachments
 
     msg_text = "\n".join(lines)
     try:
-        r = subprocess.run(
-            [OPENCLAW_BIN, "message", "send", "--channel", "feishu", "--account", "qian",
-             "--target", FEISHU_TARGET, "--message", msg_text],
-            capture_output=True, text=True, timeout=30,
-        )
-        if r.returncode == 0:
-            log.info(f"Notified: [{account_key}] {subject[:60]}")
-        else:
-            log.warning(f"Notify failed: {r.stderr.strip()[:200]}")
+        feishu_send_text(msg_text)
+        log.info(f"Notified: [{account_key}] {subject[:60]}")
     except Exception as e:
-        log.error(f"Notify error: {e}")
+        log.error(f"Notify error [{account_key}]: {e}")
 
 # ---------- IMAP ----------
 
@@ -357,18 +449,11 @@ def fetch_and_notify(name, login, password, account_email, uids):
                         save_path = str(ATTACH_DIR / safe_name)
                         download_attachment(conn, uid, part_num, fn, save_path)
                         log.info(f"[{name}] Sending attachment: {fn} ({save_path})")
-                        r_att = subprocess.run(
-                            [OPENCLAW_BIN, "message", "send",
-                             "--channel", "feishu", "--account", "qian",
-                             "--target", FEISHU_TARGET,
-                             "--message", f"\U0001f4ce \u9644\u4ef6: {fn}",
-                             "--media", save_path],
-                            capture_output=True, text=True, timeout=120,
-                        )
-                        if r_att.returncode == 0:
+                        try:
+                            feishu_send_file(save_path, fn)
                             log.info(f"[{name}] Attachment sent OK: {fn}")
-                        else:
-                            log.warning(f"[{name}] Attachment send failed ({fn}): {r_att.stderr.strip()[:200]}")
+                        except Exception as att_e:
+                            log.warning(f"[{name}] Attachment send failed ({fn}): {att_e}")
                     except Exception as att_e:
                         log.error(f"[{name}] Attachment send failed ({fn}): {att_e}")
 
