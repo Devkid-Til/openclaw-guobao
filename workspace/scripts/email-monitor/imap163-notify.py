@@ -30,7 +30,7 @@ POLL_S = 300
 STAGGER_S = 10  # stagger between accounts (seconds)
 TZ = timezone(timedelta(hours=8))
 OPENCLAW_BIN = "/home/para26/.npm-global/bin/openclaw"
-WECHAT_TARGET = "o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat"
+FEISHU_TARGET = "ou_0d78c0f776f620cde5e8dbbdf10fdd38"
 SEEN_DIR = Path("/tmp/imap163-uids")
 ATTACH_DIR = Path("/tmp/imap163-attachments")
 MAX_BODY_CHARS = 3000
@@ -236,8 +236,8 @@ def notify(account_key, subject, from_name, from_addr, body_preview, attachments
     msg_text = "\n".join(lines)
     try:
         r = subprocess.run(
-            [OPENCLAW_BIN, "message", "send", "--channel", "openclaw-weixin",
-             "--target", WECHAT_TARGET, "--message", msg_text],
+            [OPENCLAW_BIN, "message", "send", "--channel", "feishu",
+             "--target", FEISHU_TARGET, "--message", msg_text],
             capture_output=True, text=True, timeout=30,
         )
         if r.returncode == 0:
@@ -359,8 +359,8 @@ def fetch_and_notify(name, login, password, account_email, uids):
                         log.info(f"[{name}] Sending attachment: {fn} ({save_path})")
                         r_att = subprocess.run(
                             [OPENCLAW_BIN, "message", "send",
-                             "--channel", "openclaw-weixin",
-                             "--target", WECHAT_TARGET,
+                             "--channel", "feishu",
+                             "--target", FEISHU_TARGET,
                              "--message", f"\U0001f4ce \u9644\u4ef6: {fn}",
                              "--media", save_path],
                             capture_output=True, text=True, timeout=120,
