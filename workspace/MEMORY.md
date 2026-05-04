@@ -2,7 +2,7 @@
 # MEMORY.md — 元一的长时记忆
 
 *本文件仅记录跨会话需要记住的事实、决策、偏好和知识条目。操作规则已迁移至 workspace/AGENTS.md（全局宪章）。*
-*最近重构：2026-05-02。*
+*最近重构：2026-05-04。*
 
 ---
 
@@ -117,13 +117,16 @@
 - 清理 workspace/test/ 残留、移除 .bak 文件
 - 生成内容屏蔽（HTML/MP3 报告不入 git）
 
+### 2026-05-04
+- **约定文件矛盾审查**：修复飞书语音发送方式（CLI→MEDIA 标记）、统一免打扰时段为 23:00-08:00、修复 MEMORY.md 中 AGENTS.md 错误路径、添加 scrubber 读取例外规则
+
 ---
 
 ## 🔗 重要路径
 
 | 项 | 路径 |
 |---|---|
-| 全局 AGENTS.md（行为准则） | `agents/main/agent/AGENTS.md` |
+| 全局 AGENTS.md（行为准则） | `workspace/AGENTS.md` |
 | 全局 MEMORY.md（事实记忆） | `workspace/MEMORY.md` |
 | Obsidian Vault | `~/.openclaw/vault/` |
 | 主 Git 仓库 | `~/.openclaw/`（GitHub） |

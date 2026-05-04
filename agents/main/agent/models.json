@@ -7,7 +7,6 @@
         {
           "id": "deepseek-v4-flash",
           "name": "DeepSeek V4 Flash",
-          "api": "openai-completions",
           "reasoning": true,
           "input": [
             "text"
@@ -24,12 +23,12 @@
             "supportsReasoningEffort": true,
             "supportsUsageInStreaming": true,
             "maxTokensField": "max_tokens"
-          }
+          },
+          "api": "openai-completions"
         },
         {
           "id": "deepseek-v4-pro",
           "name": "DeepSeek V4 Pro",
-          "api": "openai-completions",
           "reasoning": true,
           "input": [
             "text"
@@ -46,12 +45,12 @@
             "supportsReasoningEffort": true,
             "supportsUsageInStreaming": true,
             "maxTokensField": "max_tokens"
-          }
+          },
+          "api": "openai-completions"
         },
         {
           "id": "deepseek-chat",
           "name": "DeepSeek Chat",
-          "api": "openai-completions",
           "reasoning": false,
           "input": [
             "text"
@@ -67,12 +66,12 @@
           "compat": {
             "supportsUsageInStreaming": true,
             "maxTokensField": "max_tokens"
-          }
+          },
+          "api": "openai-completions"
         },
         {
           "id": "deepseek-reasoner",
           "name": "DeepSeek Reasoner",
-          "api": "openai-completions",
           "reasoning": true,
           "input": [
             "text"
@@ -89,7 +88,8 @@
             "supportsReasoningEffort": false,
             "supportsUsageInStreaming": true,
             "maxTokensField": "max_tokens"
-          }
+          },
+          "api": "openai-completions"
         }
       ],
       "apiKey": "DEEPSEEK_API_KEY"
@@ -116,8 +116,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 262144,
-          "maxTokens": 32768,
-          "api": "anthropic-messages"
+          "maxTokens": 32768
         }
       ],
       "apiKey": "KIMI_API_KEY"
@@ -141,8 +140,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 262144,
-          "maxTokens": 262144,
-          "api": "openai-completions"
+          "maxTokens": 262144
         }
       ],
       "apiKey": "MOONSHOT_API_KEY"
@@ -240,8 +238,7 @@
             "cacheWrite": 0.375
           },
           "contextWindow": 204800,
-          "maxTokens": 131072,
-          "api": "anthropic-messages"
+          "maxTokens": 131072
         }
       ],
       "apiKey": "MINIMAX_API_KEY"
@@ -265,8 +262,7 @@
             "cacheWrite": 0.375
           },
           "contextWindow": 204800,
-          "maxTokens": 131072,
-          "api": "anthropic-messages"
+          "maxTokens": 131072
         }
       ],
       "apiKey": "MINIMAX_API_KEY"

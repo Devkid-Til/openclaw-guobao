@@ -6,16 +6,16 @@
         "deepseek/deepseek-v4-flash": {
           "alias": "DeepSeekv4"
         },
-	"deepseek/deepseek-chat": {
+        "deepseek/deepseek-chat": {
           "alias": "DeepSeek"
         },
-	"deepseek/deepseek-reasoner": {
+        "deepseek/deepseek-reasoner": {
           "alias": "DeepSeek-reasoner"
         },
         "moonshot/kimi-k2.6": {
           "alias": "Kimi2.6"
         },
-	"moonshot/kimi-k2.5": {
+        "moonshot/kimi-k2.5": {
           "alias": "Kimi2.5"
         },
         "kimi/kimi-code": {
@@ -27,8 +27,8 @@
       },
       "model": {
         "primary": "kimi/kimi-code",
-	"fallbacks": [
-	  "deepseek/deepseek-v4-flash"
+        "fallbacks": [
+          "deepseek/deepseek-v4-flash"
         ]
       },
       "compaction": {
@@ -43,7 +43,8 @@
           "feishu",
           "qqbot"
         ]
-      }
+      },
+      "bootstrapMaxChars": 15000
     },
     "list": [
       {
@@ -53,37 +54,73 @@
         "id": "dev",
         "name": "dev",
         "workspace": "/home/para26/.openclaw/workspace-dev",
-        "agentDir": "/home/para26/.openclaw/agents/dev/agent"
+        "agentDir": "/home/para26/.openclaw/agents/dev/agent",
+        "tools": {
+          "deny": [
+            "gateway"
+          ]
+        }
       },
       {
         "id": "common",
         "name": "common",
         "workspace": "/home/para26/.openclaw/workspace-common",
-        "agentDir": "/home/para26/.openclaw/agents/common/agent"
+        "agentDir": "/home/para26/.openclaw/agents/common/agent",
+        "tools": {
+          "deny": [
+            "gateway"
+          ]
+        }
       },
       {
         "id": "fin",
         "name": "fin",
         "workspace": "/home/para26/.openclaw/workspace-fin",
-        "agentDir": "/home/para26/.openclaw/agents/fin/agent"
+        "agentDir": "/home/para26/.openclaw/agents/fin/agent",
+        "tools": {
+          "deny": [
+            "gateway"
+          ]
+        }
       },
       {
         "id": "scrubber",
         "name": "scrubber",
         "workspace": "/home/para26/.openclaw/workspace-scrubber",
-        "agentDir": "/home/para26/.openclaw/agents/scrubber/agent"
+        "agentDir": "/home/para26/.openclaw/agents/scrubber/agent",
+        "tools": {
+          "deny": [
+            "gateway"
+          ]
+        }
       },
       {
         "id": "feishu",
         "name": "feishu",
         "workspace": "/home/para26/.openclaw/workspace-feishu",
-        "agentDir": "/home/para26/.openclaw/agents/feishu/agent"
+        "agentDir": "/home/para26/.openclaw/agents/feishu/agent",
+        "tools": {
+          "deny": [
+            "gateway"
+          ]
+        }
       },
       {
         "id": "qqbot",
         "name": "qqbot",
         "workspace": "/home/para26/.openclaw/workspace-qqbot",
-        "agentDir": "/home/para26/.openclaw/agents/qqbot/agent"
+        "agentDir": "/home/para26/.openclaw/agents/qqbot/agent",
+        "tools": {
+          "deny": [
+            "gateway"
+          ]
+        }
+      },
+      {
+        "id": "admin",
+        "name": "admin",
+        "workspace": "/home/para26/.openclaw/workspace-admin",
+        "agentDir": "/home/para26/.openclaw/agents/admin/agent"
       }
     ]
   },
@@ -94,7 +131,7 @@
       "token": "3bf6bc2d92b4f4195ea1c7a2105a518459e0ae0e7c5c4387"
     },
     "port": 18789,
-    "bind": "lan",
+    "bind": "loopback",
     "tailscale": {
       "mode": "off",
       "resetOnExit": false
@@ -102,21 +139,11 @@
     "controlUi": {
       "allowedOrigins": [
         "http://localhost:18789",
-        "http://127.0.0.1:18789",
-        "http://10.211.*:18789"
+        "http://127.0.0.1:18789"
       ]
     },
     "nodes": {
-      "denyCommands": [
-        "camera.snap",
-        "camera.clip",
-        "screen.record",
-        "contacts.add",
-        "calendar.add",
-        "reminders.add",
-        "sms.send",
-        "sms.search"
-      ]
+      "denyCommands": []
     }
   },
   "session": {
@@ -143,9 +170,12 @@
         "dev",
         "common",
         "fin",
-        "scrubber"
+        "scrubber",
+        "feishu",
+        "qqbot"
       ]
-    }
+    },
+    "exec": {}
   },
   "models": {
     "mode": "merge",
@@ -336,14 +366,15 @@
   },
   "plugins": {
     "allow": [
-      "moonshot",
       "deepseek",
-      "kimi",
       "feishu",
+      "hindsight-openclaw",
+      "kimi",
+      "minimax",
+      "moonshot",
       "openclaw-weixin",
-      "wecom-openclaw-plugin",
       "qqbot",
-      "minimax"
+      "wecom-openclaw-plugin"
     ],
     "entries": {
       "moonshot": {
@@ -370,6 +401,18 @@
       },
       "minimax": {
         "enabled": true
+      },
+      "qqbot": {
+        "enabled": true
+      },
+      "hindsight-openclaw": {
+        "enabled": false,
+        "config": {
+          "llmProvider": "openai",
+          "llmModel": "deepseek-v4-flash",
+          "llmBaseUrl": "https://api.deepseek.com",
+          "llmApiKey": "sk-783d08adc5a447efa108209f96522cac"
+        }
       }
     }
   },
@@ -384,14 +427,14 @@
     }
   },
   "wizard": {
-    "lastRunAt": "2026-05-03T15:04:05.736Z",
-    "lastRunVersion": "2026.4.27",
+    "lastRunAt": "2026-05-04T05:39:45.504Z",
+    "lastRunVersion": "2026.5.2",
     "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "meta": {
-    "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-03T15:04:27.969Z"
+    "lastTouchedVersion": "2026.5.2",
+    "lastTouchedAt": "2026-05-04T05:39:47.478Z"
   },
   "env": {
     "vars": {}
@@ -399,15 +442,42 @@
   "channels": {
     "feishu": {
       "enabled": true,
-      "appId": "cli_a97e879b46389bc6",
-      "appSecret": "vM0d1Aazr6Rm2kiyFbp6lbVJZQ2vrTfg",
-      "connectionMode": "websocket",
-      "domain": "feishu",
-      "dmPolicy": "pairing",
-      "allowFrom": [
-        "ou_0d78c0f776f620cde5e8dbbdf10fdd38"
-      ],
-      "groupPolicy": "allowlist"
+      "defaultAccount": "qian",
+      "accounts": {
+        "qian": {
+          "appId": "cli_a97e879b46389bc6",
+          "appSecret": "vM0d1Aazr6Rm2kiyFbp6lbVJZQ2vrTfg",
+          "connectionMode": "websocket",
+          "domain": "feishu",
+          "dmPolicy": "pairing",
+          "allowFrom": [
+            "ou_0d78c0f776f620cde5e8dbbdf10fdd38"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "kun": {
+          "appId": "cli_a97d42f959bc9bd6",
+          "appSecret": "CfUnGf6nEvmqj1MxwispcfTGDBXOtUzY",
+          "connectionMode": "websocket",
+          "domain": "feishu",
+          "dmPolicy": "pairing",
+          "allowFrom": [
+            "ou_e347c0a3fcb044938d2276d747982621"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "xun": {
+          "appId": "cli_a9728d1f6d385bb5",
+          "appSecret": "IQ0EZGCMjaTnwxEh8yBU8fzLiIXI0N7g",
+          "connectionMode": "websocket",
+          "domain": "feishu",
+          "dmPolicy": "pairing",
+          "allowFrom": [
+            "ou_0d78c0f776f620cde5e8dbbdf10fdd38"
+          ],
+          "groupPolicy": "allowlist"
+        }
+      }
     },
     "qqbot": {
       "enabled": true,
@@ -424,15 +494,20 @@
   },
   "bindings": [
     {
-      "type": "route",
-      "agentId": "main",
+      "agentId": "admin",
       "match": {
         "channel": "feishu",
-        "accountId": "default"
+        "accountId": "xun"
       }
     },
     {
-      "type": "route",
+      "agentId": "main",
+      "match": {
+        "channel": "feishu",
+        "accountId": "qian"
+      }
+    },
+    {
       "agentId": "main",
       "match": {
         "channel": "qqbot",
@@ -442,7 +517,97 @@
   ],
   "skills": {
     "entries": {
-      "obsidian": {}
+      "obsidian": {},
+      "apple-notes": {
+        "enabled": false
+      },
+      "apple-reminders": {
+        "enabled": false
+      },
+      "bear-notes": {
+        "enabled": false
+      },
+      "bluebubbles": {
+        "enabled": false
+      },
+      "camsnap": {
+        "enabled": false
+      },
+      "coding-agent": {
+        "enabled": false
+      },
+      "discord": {
+        "enabled": false
+      },
+      "goplaces": {
+        "enabled": false
+      },
+      "imsg": {
+        "enabled": false
+      },
+      "model-usage": {
+        "enabled": false
+      },
+      "notion": {
+        "enabled": false
+      },
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "openhue": {
+        "enabled": false
+      },
+      "peekaboo": {
+        "enabled": false
+      },
+      "sag": {
+        "enabled": false
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      },
+      "slack": {
+        "enabled": false
+      },
+      "spotify-player": {
+        "enabled": false
+      },
+      "summarize": {
+        "enabled": false
+      },
+      "things-mac": {
+        "enabled": false
+      },
+      "trello": {
+        "enabled": false
+      },
+      "voice-call": {
+        "enabled": false
+      },
+      "wacli": {
+        "enabled": false
+      },
+      "wecom-send-media": {
+        "enabled": false
+      },
+      "wecom-send-template-card": {
+        "enabled": false
+      }
     }
+  },
+  "update": {
+    "channel": "stable"
+  },
+  "messages": {
+    "groupChat": {
+      "visibleReplies": "automatic"
+    }
+  },
+  "commands": {
+    "ownerAllowFrom": [
+      "feishu:cli_a97e879b46389bc6",
+      "feishu:cli_a97d42f959bc9bd6",
+      "feishu:cli_a9728d1f6d385bb5"
+    ]
   }
 }

@@ -23,11 +23,22 @@ edge-tts --voice zh-CN-YunxiNeural --text "内容" --write-media /tmp/voice.mp3
   ```bash
   openclaw message send --channel openclaw-weixin --target "o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat" --message "说明" --media /tmp/voice.mp3
   ```
-- **飞书**（语音气泡需转 Ogg/Opus）：
-  ```bash
-  ffmpeg -i input.mp3 -vn -sn -dn -ar 48000 -ac 1 -c:a libopus -b:a 64k output.ogg
-  openclaw message send --channel feishu --target "<飞书ID>" --media output.ogg
-  ```
+- **飞书**（不推荐 CLI，改用 MEDIA 标记）：
+
+  > **原因**：`openclaw message send --channel feishu` 发语音会报 `open_id cross app` 错误。
+  > **方案**：用 `MEDIA:<文件路径>` 标记，由 OpenClaw 内建机制自动附加到回复中。
+
+  **飞书语音标准流程**：
+
+  1. **TTS 生成**：
+     ```bash
+     edge-tts --voice zh-CN-YunxiNeural --text "内容" --write-media /tmp/voice.mp3
+     ```
+  2. **转码（MP3 → Ogg/Opus）**：
+     ```bash
+     ffmpeg -i /tmp/voice.mp3 -vn -sn -dn -ar 48000 -ac 1 -c:a libopus -b:a 64k /tmp/voice.ogg -y
+     ```
+  3. **发送**：在回复末尾添加 `MEDIA:/tmp/voice.ogg`，系统自动处理附件
 
 ## 早报音频
 

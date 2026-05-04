@@ -236,7 +236,7 @@ def notify(account_key, subject, from_name, from_addr, body_preview, attachments
     msg_text = "\n".join(lines)
     try:
         r = subprocess.run(
-            [OPENCLAW_BIN, "message", "send", "--channel", "feishu",
+            [OPENCLAW_BIN, "message", "send", "--channel", "feishu", "--account", "qian",
              "--target", FEISHU_TARGET, "--message", msg_text],
             capture_output=True, text=True, timeout=30,
         )
@@ -359,7 +359,7 @@ def fetch_and_notify(name, login, password, account_email, uids):
                         log.info(f"[{name}] Sending attachment: {fn} ({save_path})")
                         r_att = subprocess.run(
                             [OPENCLAW_BIN, "message", "send",
-                             "--channel", "feishu",
+                             "--channel", "feishu", "--account", "qian",
                              "--target", FEISHU_TARGET,
                              "--message", f"\U0001f4ce \u9644\u4ef6: {fn}",
                              "--media", save_path],
