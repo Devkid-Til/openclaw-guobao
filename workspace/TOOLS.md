@@ -5,14 +5,28 @@ Skills define _how_ tools work. This file is for _your_ specifics — the stuff 
 ## TTS
 
 - **语音引擎**: edge-tts
-- **日常聊天**: zh-CN-XiaoyiNeural（晓伊，活泼）
-- **备用**: zh-CN-XiaoxiaoNeural（晓晓，温暖）
-- **默认男声**: zh-CN-YunxiNeural（活泼阳光）
-- **其他选项**: zh-CN-YunyangNeural（专业可靠）
-- **生成命令**: `edge-tts --voice zh-CN-YunxiNeural --text "内容" --write-media /tmp/voice.mp3`
-- **推送微信**:
+
+**按通道分配声音**：
+| 通道 | 声音 | 风格 |
+|------|------|------|
+| **openclaw-weixin** | zh-CN-YunxiNeural | 活泼阳光（男声） |
+| **feishu** | zh-CN-YunxiNeural | 活泼阳光（男声） |
+| **qqbot** | zh-CN-XiaoxiaoNeural | 温暖（女声） |
+
+**生成命令**：
+```bash
+edge-tts --voice zh-CN-YunxiNeural --text "内容" --write-media /tmp/voice.mp3
+```
+
+**推送命令**：
+- **微信**：
   ```bash
   openclaw message send --channel openclaw-weixin --target "o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat" --message "说明" --media /tmp/voice.mp3
+  ```
+- **飞书**（语音气泡需转 Ogg/Opus）：
+  ```bash
+  ffmpeg -i input.mp3 -vn -sn -dn -ar 48000 -ac 1 -c:a libopus -b:a 64k output.ogg
+  openclaw message send --channel feishu --target "<飞书ID>" --media output.ogg
   ```
 
 ## 早报音频
