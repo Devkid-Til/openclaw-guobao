@@ -26,7 +26,8 @@ log = logging.getLogger("imap163-notify")
 
 IMAP_PROXY = "127.0.0.1"
 IMAP_PORT = 11433
-POLL_S = 30
+POLL_S = 300
+STAGGER_S = 10  # stagger between accounts (seconds)
 TZ = timezone(timedelta(hours=8))
 OPENCLAW_BIN = "/home/para26/.npm-global/bin/openclaw"
 WECHAT_TARGET = "o9cq80z88Nmg_UQ58AVhDM0Czqug@im.wechat"
@@ -262,12 +263,33 @@ def save_seen_uids(name, uids):
     strs = sorted(u.decode() if isinstance(u, bytes) else u for u in uids)
     get_seen_file(name).write_text(",".join(strs))
 
-def get_new_uids(name, login, password):
+def get_all_uids(name, login, password):
+    """Get ALL mailbox UIDs (baseline on first run)."""
     try:
         conn = imaplib.IMAP4(IMAP_PROXY, IMAP_PORT)
         conn.login(login, password)
         conn.select("INBOX")
-        _, data = conn.uid("search", None, "UNSEEN")
+        _, data = conn.uid("search", None, "ALL")
+        conn.logout()
+        if not data[0]:
+            return set()
+        return set(u.decode() if isinstance(u, bytes) else u for u in data[0].split())
+    except Exception as e:
+        log.warning(f"[{name}] Search error: {e}")
+        return None
+
+
+def get_newer_uids(name, login, password, seen_uids):
+    """Incremental check: only fetch UIDs larger than the max seen.
+    Catches new emails even if already marked SEEN by other clients."""
+    try:
+        if not seen_uids:
+            return get_all_uids(name, login, password)
+        max_seen = max(int(u) for u in seen_uids)
+        conn = imaplib.IMAP4(IMAP_PROXY, IMAP_PORT)
+        conn.login(login, password)
+        conn.select("INBOX")
+        _, data = conn.uid("search", None, f"UID {max_seen + 1}:*")
         conn.logout()
         if not data[0]:
             return set()
@@ -356,10 +378,14 @@ def fetch_and_notify(name, login, password, account_email, uids):
 
 # ---------- Watcher ----------
 
-async def watch_account(name, login, password):
+async def watch_account(name, login, password, stagger_secs=0):
+    # Stagger initial connection to avoid simultaneous reconnects
+    if stagger_secs:
+        await asyncio.sleep(stagger_secs)
+
     seen_uids = load_seen_uids(name)
     if not seen_uids:
-        current = get_new_uids(name, login, password)
+        current = get_all_uids(name, login, password)
         if current is not None:
             seen_uids = current
             save_seen_uids(name, seen_uids)
@@ -368,7 +394,7 @@ async def watch_account(name, login, password):
 
     while True:
         await asyncio.sleep(POLL_S)
-        current = get_new_uids(name, login, password)
+        current = get_newer_uids(name, login, password, seen_uids)
         if current is None:
             errors += 1
             if errors > 5:
@@ -378,16 +404,16 @@ async def watch_account(name, login, password):
         errors = 0
         new_uids = current - seen_uids
         if new_uids:
-            log.info(f"[{name}] {len(new_uids)} new mail(s): {new_uids}")
+            log.info(f"[{name}] {len(new_uids)} new mail(s): {sorted(new_uids)}")
             try:
                 _, _, ae = ACCOUNTS[name]
                 fetch_and_notify(name, login, password, ae, new_uids)
             except Exception as e:
                 log.error(f"[{name}] Notify failed: {e}")
-        seen_uids = current
+        seen_uids |= new_uids
         save_seen_uids(name, seen_uids)
-
 async def main():
+
     pidfile = Path("/tmp/imap163-notify.pid")
     if pidfile.exists():
         try:
@@ -398,7 +424,7 @@ async def main():
         except (ProcessLookupError, ValueError, OSError):
             pass
     pidfile.write_text(str(os.getpid()))
-    tasks = [watch_account(name, l, p) for name, (l, p, _) in ACCOUNTS.items()]
+    tasks = [watch_account(name, l, p, stagger_secs=i * STAGGER_S) for i, (name, (l, p, _)) in enumerate(ACCOUNTS.items())]
     log.info(f"IMAP notify watcher started (PID {os.getpid()}) - {len(tasks)} accounts")
     await asyncio.gather(*tasks)
 

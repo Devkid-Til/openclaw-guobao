@@ -4,17 +4,32 @@
       "workspace": "/home/para26/.openclaw/workspace",
       "models": {
         "deepseek/deepseek-v4-flash": {
+          "alias": "DeepSeekv4"
+        },
+	"deepseek/deepseek-chat": {
           "alias": "DeepSeek"
         },
+	"deepseek/deepseek-reasoner": {
+          "alias": "DeepSeek-reasoner"
+        },
         "moonshot/kimi-k2.6": {
-          "alias": "Kimi"
+          "alias": "Kimi2.6"
+        },
+	"moonshot/kimi-k2.5": {
+          "alias": "Kimi2.5"
         },
         "kimi/kimi-code": {
           "alias": "Kimi"
+        },
+        "minimax/MiniMax-M2.7": {
+          "alias": "Minimax"
         }
       },
       "model": {
-        "primary": "kimi/kimi-code"
+        "primary": "kimi/kimi-code",
+	"fallbacks": [
+	  "deepseek/deepseek-v4-flash"
+        ]
       },
       "compaction": {
         "mode": "safeguard"
@@ -25,8 +40,8 @@
           "fin",
           "common",
           "scrubber",
-	  "feishu",
-	  "qqbot"
+          "feishu",
+          "qqbot"
         ]
       }
     },
@@ -109,7 +124,9 @@
   },
   "tools": {
     "profile": "coding",
-    "deny": ["edit"],
+    "deny": [
+      "edit"
+    ],
     "web": {
       "search": {
         "provider": "kimi",
@@ -271,6 +288,29 @@
             "maxTokens": 32768
           }
         ]
+      },
+      "minimax": {
+        "baseUrl": "https://api.minimaxi.com/anthropic",
+        "models": [
+          {
+            "id": "MiniMax-M2.7",
+            "name": "MiniMax M2.7",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0.3,
+              "output": 1.2,
+              "cacheRead": 0.06,
+              "cacheWrite": 0.375
+            },
+            "contextWindow": 204800,
+            "maxTokens": 131072
+          }
+        ],
+        "api": "anthropic-messages",
+        "authHeader": true
       }
     }
   },
@@ -287,6 +327,10 @@
       "kimi:default": {
         "provider": "kimi",
         "mode": "api_key"
+      },
+      "minimax:cn": {
+        "provider": "minimax",
+        "mode": "api_key"
       }
     }
   },
@@ -298,7 +342,8 @@
       "feishu",
       "openclaw-weixin",
       "wecom-openclaw-plugin",
-      "qqbot"
+      "qqbot",
+      "minimax"
     ],
     "entries": {
       "moonshot": {
@@ -322,6 +367,9 @@
       },
       "kimi": {
         "enabled": true
+      },
+      "minimax": {
+        "enabled": true
       }
     }
   },
@@ -336,14 +384,14 @@
     }
   },
   "wizard": {
-    "lastRunAt": "2026-05-02T03:17:36.497Z",
+    "lastRunAt": "2026-05-03T15:04:05.736Z",
     "lastRunVersion": "2026.4.27",
     "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "meta": {
     "lastTouchedVersion": "2026.4.27",
-    "lastTouchedAt": "2026-05-02T04:59:34.258Z"
+    "lastTouchedAt": "2026-05-03T15:04:27.969Z"
   },
   "env": {
     "vars": {}
