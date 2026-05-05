@@ -88,7 +88,7 @@
 
 ### 2026-05-05
 - **文档统一管理规范确立**：仙人明确规定所有文档文件（简历、报告、分析等）必须**直接写入** `openclaw-output/`，不再经过 `workspace/` 中转
-- **归档清理规则**：仙人明确要求归档后删除中间产出（`workspace-<agent>/output/` 对应文件必须立即清理），避免残留。AGENTS.md 第五章补充同步更新。
+- **按目录分类管理**：仙人调整中间产出策略——不自动清理，改为按目录分类管理（如按项目/任务建子目录），保留以备复用。AGENTS.md 第五章补充同步更新。
 - **workspace 旧简历文件已清理**：`resume.png`、`resume_opt/small/thumb.jpg`、`石佳琪-简历优化版.md`、`石佳琪-简历优化版-v2.md` 已清除（对应工具：MEMORY.md 产出归档路径章节同步更新）
 - **dev 产出不入 git 规则确立**：`workspace-dev/output/` 在 .gitignore 中明确忽略，dev agent 任务 prompt 不再要求 `git add + commit`。本次面试指南事件中 13 个 Part 文件被 `git add -f` 意外提交，已全部 `git rm --cached` 移除追踪。
 - QQ 平台格式限制规则迁移至 AGENTS.md（宪章履行：规则类内容禁止写入 MEMORY.md）
@@ -167,6 +167,6 @@
 | `workspace-<agent>/output/` | 仅用于子 agent 中间产出（不入 git，不持久保留） |
 | `workspace/` | 不入文档，仅存规则/配置/代码 |
 
-**工作流**：agent 生成文档 → 直接写入 openclaw-output/（唯一归档）→ **立即删除** workspace-<agent>/output/ 中间产出 → git 仅追踪 workspace/ 中的规则/配置/代码
+**工作流**：agent 生成文档 → 直接写入 openclaw-output/（唯一归档）→ workspace-<agent>/output/ 中间产出按目录分类保留（以备复用）→ git 仅追踪 workspace/ 中的规则/配置/代码
 
 **⚠️ 清退旧文件**：workspace/ 下已无简历文件残留（2026-05-05 已清理）。如有发现 workspace/ 下仍存在文档文件，非规则性文件一律删除。
