@@ -67,8 +67,9 @@
 
 1. **强制路径** — main 或子 agent 生成任何产出文档（简历、报告、分析、面试指南等），完成后**必须**直接写入 `~/hdd-mount/Obsidian/Valut/openclaw-output/`（最终归档，触发 OBS 同步）。workspace/ 不存放文档文件。
    - 子 agent 的中间/部分产出可暂时放入 `workspace-<agent>/output/`，完成后须由 main 迁移至 `openclaw-output/`
-2. **git 边界** — `workspace-<agent>/output/` 和 `openclaw-output/` 不入 git，仅 `workspace/` 中的规则/配置/代码文件受版本控制
-3. **兜底机制** — 若 main 因异常中断未完成迁移，下次心跳巡检时扫描 `workspace-<agent>/output/` 中是否有未归档到 openclaw-output/ 的文档文件
+2. **归档清理** — 中间产出归档至 openclaw-output/ 后，**必须立即删除** `workspace-<agent>/output/` 中的对应文件，不留残留。
+3. **git 边界** — `workspace-<agent>/output/` 和 `openclaw-output/` 不入 git，仅 `workspace/` 中的规则/配置/代码文件受版本控制
+4. **兜底机制** — 若 main 因异常中断未完成归档，下次心跳巡检时扫描 `workspace-<agent>/output/` 中是否有未归档到 openclaw-output/ 的文档文件，清理残留。
 
 ## 第六章:回复规范（严格遵守）
 
