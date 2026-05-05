@@ -1,16 +1,13 @@
 [
-  // 格式说明：
-  //   看门狗 watchdog.sh 使用字段：task_id, agent, spawned_at, expected_duration_min, max_timeout_min
-  //   重启恢复使用字段：summary, status, child_session, require_write_memory
-  //   追加新字段不会破坏 watchdog.sh 兼容性
-  //
-  // task_id: UUID
-  // agent: 目标 agent 名
-  // summary: 任务描述（用于恢复时展示给用户）
-  // spawned_at: ISO8601 时间戳
-  // expected_duration_min: 预期时长分钟
-  // max_timeout_min: 最大超时分钟（超时后看门狗自动 kill）
-  // status: running | completed | failed（看门狗只读，由主 session 写入终态）
-  // child_session: 子 session key（重启后可用于判断是否存活）
-  // require_write_memory: 是否写全局 MEMORY.md
+  {
+    "task_id": "12909c91-d849-4099-89e0-aa0d36fa8653",
+    "agent": "fin",
+    "summary": "\u6bcf\u65e5\u8d22\u7ecf\u65e9\u62a5 2026-05-05",
+    "spawned_at": "2026-05-05T00:34:40Z",
+    "expected_duration_min": 20,
+    "max_timeout_min": 40,
+    "status": "failed",
+    "failed_at": "2026-05-05T06:13:00Z",
+    "failure_reason": "no heartbeat/progress for >5h - sub-agent never responded"
+  }
 ]
