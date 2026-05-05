@@ -85,6 +85,10 @@
 - 每次成功 → 不忘谦受益，满招损
 
 **关联事件**：本轮为第 1 轮优化的收尾，第 2 阶段迭代（看门狗自动化脚本）即将启动。
+
+### 2026-05-05
+- **文档统一管理规范确立**：仙人明确规定所有文档文件（简历、报告、分析等）必须直接归入 Obsidian 库的 `openclaw-output/` 目录统一管理，不再经过 `workspace/` 中转
+- **workspace 旧简历文件已清理**：`resume.png`、`resume_opt/small/thumb.jpg`、`石佳琪-简历优化版.md`、`石佳琪-简历优化版-v2.md` 已清除（对应工具：MEMORY.md 产出归档路径章节同步更新）
 - **dev 产出不入 git 规则确立**：`workspace-dev/output/` 在 .gitignore 中明确忽略，dev agent 任务 prompt 不再要求 `git add + commit`。本次面试指南事件中 13 个 Part 文件被 `git add -f` 意外提交，已全部 `git rm --cached` 移除追踪。
 - QQ 平台格式限制规则迁移至 AGENTS.md（宪章履行：规则类内容禁止写入 MEMORY.md）
 - TTS 语音生成 Emoji 过滤规则写入 AGENTS.md
@@ -128,6 +132,40 @@
 |---|---|
 | 全局 AGENTS.md（行为准则） | `workspace/AGENTS.md` |
 | 全局 MEMORY.md（事实记忆） | `workspace/MEMORY.md` |
-| Obsidian Vault | `~/.openclaw/vault/` |
+| Obsidian Vault | `~/hdd-mount/Obsidian/Valut` |
 | 主 Git 仓库 | `~/.openclaw/`（GitHub） |
 | 密钥文件 | `~/.openclaw/.env`（已入 .gitignore） |
+
+---
+
+## 📦 OBS 对象存储（华为云）
+
+| 项 | 值 |
+|---|---|
+| 桶名 | `jiaqi-obsidian` |
+| 区域 | `cn-north-4` |
+| 端点 | `obs.cn-north-4.myhuaweicloud.com` |
+| 用途 | Obsidian vault 增量备份 |
+| AK | `HPUAAWZR...`（已配置） |
+
+**同步脚本**: `~/.local/bin/obsidian-sync.sh`
+**同步策略**: 每 30 分钟自动增量同步（systemd timer 开机自启），`--delete` 参数确保远端与本地一致，`-include="*.md"` 过滤仅同步 Markdown 文件
+**日志**: `~/.openclaw/logs/obsidian-sync.log`
+**本地源**: `~/hdd-mount/Obsidian/Valut/openclaw-output/`
+**远端目标**: `obs://jiaqi-obsidian/openclaw-output/`
+
+> 手动触发：`~/.local/bin/obsidian-sync.sh`
+
+## 📄 产出文件归档路径
+
+**统一管理规范（2026-05-05 仙人确定）**：所有文档文件（简历、报告、分析等）必须直接写入 Obsidian vault 的 openclaw-output/ 目录，不再经过 workspace/ 中转。
+
+| 路径 | 说明 |
+|------|------|
+| `~/hdd-mount/Obsidian/Valut/openclaw-output/` | **唯一**的文档归档目录（含 Obsidian 增量同步） |
+| `workspace-<agent>/output/` | 仅用于子 agent 中间产出（不入 git，不持久保留） |
+| `workspace/` | 不入文档，仅存规则/配置/代码 |
+
+**工作流**：agent 生成文档 → 直接写入 openclaw-output/ → git 仅追踪 workspace/ 中的规则/配置/代码
+
+**⚠️ 清退旧文件**：workspace/ 下已无简历文件残留（2026-05-05 已清理）。如有发现 workspace/ 下仍存在文档文件，非规则性文件一律删除。
