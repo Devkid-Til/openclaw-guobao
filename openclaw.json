@@ -175,7 +175,14 @@
         "qqbot"
       ]
     },
-    "exec": {}
+    "exec": {},
+    "alsoAllow": [
+      "feishu_doc",
+      "feishu_perm",
+      "feishu_drive",
+      "feishu_wiki",
+      "feishu_chat"
+    ]
   },
   "models": {
     "mode": "merge",
@@ -374,11 +381,12 @@
       "moonshot",
       "openclaw-weixin",
       "qqbot",
-      "wecom-openclaw-plugin"
+      "wecom-openclaw-plugin",
+      "memory-core"
     ],
     "entries": {
       "moonshot": {
-        "enabled": true,
+        "enabled": false,
         "config": {
           "webSearch": {
             "apiKey": "sk-PohYqjZr0628Es59rM6mZ2h0DgFylia3QWer3pB7hEbtIaOb",
@@ -434,7 +442,7 @@
   },
   "meta": {
     "lastTouchedVersion": "2026.5.2",
-    "lastTouchedAt": "2026-05-04T05:39:47.478Z"
+    "lastTouchedAt": "2026-05-05T06:24:22.417Z"
   },
   "env": {
     "vars": {}
@@ -453,7 +461,15 @@
           "allowFrom": [
             "ou_0d78c0f776f620cde5e8dbbdf10fdd38"
           ],
-          "groupPolicy": "allowlist"
+          "groupPolicy": "allowlist",
+          "tools": {
+            "doc": true,
+            "chat": true,
+            "wiki": true,
+            "drive": true,
+            "perm": true,
+            "scopes": true
+          }
         },
         "kun": {
           "appId": "cli_a97d42f959bc9bd6",
@@ -464,7 +480,15 @@
           "allowFrom": [
             "ou_e347c0a3fcb044938d2276d747982621"
           ],
-          "groupPolicy": "allowlist"
+          "groupPolicy": "allowlist",
+          "tools": {
+            "doc": true,
+            "chat": true,
+            "wiki": true,
+            "drive": true,
+            "perm": true,
+            "scopes": true
+          }
         },
         "xun": {
           "appId": "cli_a9728d1f6d385bb5",
@@ -475,7 +499,15 @@
           "allowFrom": [
             "ou_0d78c0f776f620cde5e8dbbdf10fdd38"
           ],
-          "groupPolicy": "allowlist"
+          "groupPolicy": "allowlist",
+          "tools": {
+            "doc": true,
+            "chat": true,
+            "wiki": true,
+            "drive": true,
+            "perm": true,
+            "scopes": true
+          }
         }
       }
     },

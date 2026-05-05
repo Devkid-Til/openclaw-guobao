@@ -1,4 +1,42 @@
 {
   "version": 2,
-  "runs": {}
+  "runs": {
+    "9ee0d202-0173-497a-8d3e-de1e91932a87": {
+      "runId": "9ee0d202-0173-497a-8d3e-de1e91932a87",
+      "childSessionKey": "agent:feishu:subagent:81fdf864-fac8-4a2b-940f-850c4512b8ee",
+      "controllerSessionKey": "agent:admin:feishu:direct:ou_0b184076d74982eaa3b727f1b90455c6",
+      "requesterSessionKey": "agent:admin:feishu:direct:ou_0b184076d74982eaa3b727f1b90455c6",
+      "requesterOrigin": {
+        "channel": "feishu",
+        "to": "user:ou_0b184076d74982eaa3b727f1b90455c6",
+        "accountId": "xun"
+      },
+      "requesterDisplayKey": "agent:admin:feishu:direct:ou_0b184076d74982eaa3b727f1b90455c6",
+      "task": "马上调用 feishu_doc read，doc_token=\"O5rVdiOSDo8fitxpXVFcgfwAn5e\"，把文档标题和内容原文返回回来。只需要做这一步。",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "kimi/kimi-code",
+      "agentDir": "/home/para26/.openclaw/agents/feishu/agent",
+      "workspaceDir": "/home/para26/.openclaw/workspace-feishu",
+      "runTimeoutSeconds": 120,
+      "createdAt": 1777963204188,
+      "startedAt": 1777963204188,
+      "sessionStartedAt": 1777963204188,
+      "accumulatedRuntimeMs": 0,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1777963207466,
+      "outcome": {
+        "status": "error",
+        "error": "GatewayDrainingError: Gateway is draining for restart; new tasks are not accepted",
+        "startedAt": 1777963204188,
+        "endedAt": 1777963207466,
+        "elapsedMs": 3278
+      },
+      "endedReason": "subagent-error",
+      "frozenResultText": null,
+      "frozenResultCapturedAt": 1777963207480
+    }
+  }
 }

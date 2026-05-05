@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>每日财经早报 2026年05月05日</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #ffffff;
+  color: #1a1a2e;
+  line-height: 1.7;
+  padding: 16px;
+}
+.container { max-width: 800px; margin: 0 auto; }
+.header {
+  text-align: center;
+  padding: 24px 0 16px;
+  border-bottom: 3px solid #c0392b;
+  margin-bottom: 20px;
+}
+.header h1 { font-size: 22px; color: #c0392b; margin-bottom: 6px; }
+.header .date { font-size: 14px; color: #666; }
+.header .tagline { font-size: 13px; color: #888; margin-top: 4px; }
+.section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #eaeaea;
+}
+.section h2 {
+  font-size: 17px;
+  color: #c0392b;
+  margin-bottom: 12px;
+  padding-left: 10px;
+  border-left: 3px solid #c0392b;
+}
+.section h3 { font-size: 15px; color: #333; margin: 10px 0 6px; }
+.section p { font-size: 14px; color: #444; margin-bottom: 8px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 13px;
+}
+table th, table td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+table th { background: #f0f0f0; font-weight: 600; color: #333; }
+table tr:last-child td { border-bottom: none; }
+.up { color: #d32f2f; }
+.down { color: #2e7d32; }
+.flat { color: #888; }
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+  margin: 12px 0;
+}
+.chart-container-sm { height: 250px; }
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-right: 4px;
+}
+.tag-red { background: #ffebee; color: #c62828; }
+.tag-green { background: #e8f5e9; color: #2e7d32; }
+.news-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed #e0e0e0;
+}
+.news-item:last-child { border-bottom: none; }
+.news-item .title { font-size: 14px; color: #1a1a2e; margin-bottom: 4px; }
+.news-item .source { font-size: 12px; color: #999; }
+.disclaimer {
+  padding: 14px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #795548;
+  line-height: 1.6;
+  text-align: center;
+}
+.footer {
+  text-align: center;
+  padding: 16px 0;
+  font-size: 12px;
+  color: #aaa;
+}
+canvas { max-height: 300px; }
+.audio-wrapper {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.audio-wrapper audio { width: 100%; max-width: 400px; }
+@media (max-width: 600px) {
+  body { padding: 10px; }
+  .section { padding: 12px; }
+  .header h1 { font-size: 19px; }
+  table { font-size: 12px; }
+  table th, table td { padding: 6px 6px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>📊 每日财经早报</h1>
+  <div class="date">2026年5月5日（周二）</div>
+  <div class="tagline">数据截至2026年5月4日全球收盘 | 编辑：价值投资分析 Agent</div>
+</div>
+
+<div class="audio-wrapper">
+  <audio controls preload="metadata">
+    <source src="audio_早报_20260505.mp3" type="audio/mpeg">
+    您的浏览器不支持音频播放
+  </audio>
+</div>
+
+<!-- 一、一句话总结 -->
+<div class="section">
+  <h2>一、一句话总结</h2>
+  <p><strong>4月30日A股分化收官</strong>：上证指数微涨0.11%收于4112.16点，科创50指数大涨5.19%领跑全场，半导体产业链全面爆发；恒生指数延续强势收涨2.13%，报26326.44点。海外方面，美股三大指数全线回调，道琼斯指数下跌1.13%，市场在美联储会议前后保持谨慎。</p>
+</div>
+
+<!-- 二、全球市场速览 -->
+<div class="section">
+  <h2>二、全球市场速览</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>指数</th>
+        <th>收盘价</th>
+        <th>涨跌幅</th>
+        <th>数据日期</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>上证指数</td>
+        <td>4112.16</td>
+        <td class="up">+0.11%</td>
+        <td>04-30</td>
+      </tr>
+      <tr>
+        <td>深证成指</td>
+        <td>15107.55</td>
+        <td class="down">-0.09%</td>
+        <td>04-30</td>
+      </tr>
+      <tr>
+        <td>沪深300</td>
+        <td>4807.31</td>
+        <td class="down">-0.06%</td>
+        <td>04-30</td>
+      </tr>
+      <tr>
+        <td>科创50</td>
+        <td>1571.07</td>
+        <td class="up">+5.19%</td>
+        <td>04-30</td>
+      </tr>
+      <tr>
+        <td>恒生指数</td>
+        <td>26326.44</td>
+        <td class="up">+2.13%</td>
+        <td>05-04</td>
+      </tr>
+      <tr>
+        <td>标普500</td>
+        <td>7200.75</td>
+        <td class="down">-0.41%</td>
+        <td>05-04</td>
+      </tr>
+      <tr>
+        <td>纳斯达克</td>
+        <td>25067.80</td>
+        <td class="down">-0.19%</td>
+        <td>05-04</td>
+      </tr>
+      <tr>
+        <td>道琼斯</td>
+        <td>48941.90</td>
+        <td class="down">-1.13%</td>
+        <td>05-04</td>
+      </tr>
+      <tr>
+        <td>富时100</td>
+        <td>10363.93</td>
+        <td class="down">-0.14%</td>
+        <td>05-01</td>
+      </tr>
+      <tr>
+        <td>日经225</td>
+        <td>59513.12</td>
+        <td class="up">+0.38%</td>
+        <td>05-04</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:#999;">数据来源：Sina Finance / East Money API</p>
+
+  <div class="chart-container">
+    <canvas id="indexChart"></canvas>
+  </div>
+</div>
+
+<!-- 三、A股板块热点 -->
+<div class="section">
+  <h2>三、A股板块热点</h2>
+  
+  <h3>📈 领涨板块</h3>
+  <table>
+    <thead>
+      <tr><th>板块</th><th>涨幅</th><th>驱动因素</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>燃料电池</td><td class="up">+9.46%</td><td>氢能产业政策利好持续发酵，多只个股涨停</td></tr>
+      <tr><td>集成电路制造</td><td class="up">+6.56%</td><td>国产替代加速预期，半导体产业链全线走强</td></tr>
+      <tr><td>体育（含体育Ⅱ/Ⅲ）</td><td class="up">+6.43%</td><td>五一消费旺季预期，体育产业政策利好</td></tr>
+      <tr><td>锂板块</td><td class="up">+5.13%</td><td>新能源车销量超预期，碳酸锂价格企稳反弹</td></tr>
+      <tr><td>模拟芯片设计</td><td class="up">+4.63%</td><td>半导体景气度回升，国产芯片设计龙头获资金增持</td></tr>
+      <tr><td>能源金属</td><td class="up">+3.80%</td><td>锂、钴等能源金属价格止跌回升</td></tr>
+      <tr><td>半导体设备</td><td class="up">+3.43%</td><td>国产设备替代逻辑获机构认可（中信证券研报推荐）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>📉 领跌板块</h3>
+  <table>
+    <thead>
+      <tr><th>板块</th><th>跌幅</th><th>驱动因素</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>蓄电池及电池</td><td class="down">-5.45%</td><td>前期涨幅过大，获利回吐压力增大</td></tr>
+      <tr><td>玻纤制造</td><td class="down">-3.22%</td><td>行业供给过剩担忧，龙头公司盈利预期下调</td></tr>
+      <tr><td>房地产综合服务</td><td class="down">-2.83%</td><td>政策面平淡，地产销售数据低于预期</td></tr>
+      <tr><td>餐饮</td><td class="down">-2.56%</td><td>五一利好出尽，板块轮动至科技成长</td></tr>
+      <tr><td>光伏发电</td><td class="down">-2.56%</td><td>电力板块整体承压，资金流入半导体板块</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-container chart-container-sm">
+    <canvas id="sectorChart"></canvas>
+  </div>
+</div>
+
+<!-- 四、资金风向 -->
+<div class="section">
+  <h2>四、资金风向</h2>
+  <table>
+    <tr><th>指标</th><th>数据</th></tr>
+    <tr><td>两市成交额</td><td><strong>27409亿元</strong>（沪市12762亿 + 深市14647亿），较前日明显放量</td></tr>
+    <tr><td>北向资金（沪股通）</td><td class="up">净流入约5.20亿元</td></tr>
+    <tr><td>北向资金（深股通）</td><td class="up">净流入约5.20亿元</td></tr>
+    <tr><td>南向资金（沪→港）</td><td>净流出约4.20亿元</td></tr>
+  </table>
+  
+  <h3>主力资金流入前3行业</h3>
+  <table>
+    <tr><th>行业</th><th>主力净流入</th><th>涨幅</th></tr>
+    <tr><td>半导体</td><td class="up">+69.31亿元</td><td class="up">+3.40%</td></tr>
+    <tr><td>国防军工</td><td class="up">+28.90亿元</td><td class="up">+1.82%</td></tr>
+    <tr><td>集成电路制造</td><td class="up">+23.29亿元</td><td class="up">+6.56%</td></tr>
+  </table>
+  <p style="font-size:12px;color:#999;margin-top:6px;">数据来源：东方财富资金流向API（数据截至4月30日收盘）</p>
+</div>
+
+<!-- 五、宏观要闻与解读 -->
+<div class="section">
+  <h2>五、宏观要闻与解读</h2>
+
+  <div class="news-item">
+    <div class="title">1️⃣ <b>科创50单日大涨5.19%，半导体产业链全面爆发</b></div>
+    <div>4月30日，科创50指数大涨5.19%，创年内最大单日涨幅。半导体、集成电路制造、芯片设计等板块全面走强。中信证券研报指出，国产替代进程加速叠加行业景气周期回升，半导体设备与材料环节有望率先受益。（来源：中信证券、东方财富）</div>
+  </div>
+
+  <div class="news-item">
+    <div class="title">2️⃣ <b>恒生指数突破26300点，港股延续反弹行情</b></div>
+    <div>5月4日，恒生指数收涨2.13%报26326.44点，延续4月底以来的强势反弹。科技股和金融股领涨，资金持续流入。分析人士指出，港股估值处于历史低位区间，南向资金持续加仓和高股息策略受追捧。（来源：东方财富、新浪财经）</div>
+  </div>
+
+  <div class="news-item">
+    <div class="title">3️⃣ <b>美股三大指数全线下跌，市场关注美联储利率决议</b></div>
+    <div>5月4日美股收盘，道琼斯指数下跌1.13%，标普500下跌0.41%，纳斯达克下跌0.19%。市场对即将公布的美联储利率决议持谨慎态度。部分科技股财报不及预期也拖累市场情绪。（来源：Sina Finance、Yahoo Finance）</div>
+  </div>
+
+  <div class="news-item">
+    <div class="title">4️⃣ <b>五一档票房突破6亿元，假日经济活力显现</b></div>
+    <div>据灯塔专业版数据，2026年五一档总票房突破6亿元，"电影+"模式激活假日消费新活力。消费板块结构性机会受关注，文旅、影视、餐饮等板块或有短期催化。（来源：百度新闻、灯塔数据）</div>
+  </div>
+
+  <div class="news-item">
+    <div class="title">5️⃣ <b>日经225指数小幅收涨，亚洲市场涨跌互现</b></div>
+    <div>日经225指数5月4日收报59513.12点，上涨0.38%。亚洲市场整体涨跌互现，日本央行政策沟通持续影响市场预期。韩国综合指数、澳大利亚ASX200指数走势分化。（来源：东方财富、Yahoo Finance）</div>
+  </div>
+</div>
+
+<!-- 六、今日关注 -->
+<div class="section">
+  <h2>六、今日关注</h2>
+  <table>
+    <thead>
+      <tr><th>关注事项</th><th>时间/日期</th><th>重要性</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A股节后首个交易日</td><td>5月5日（周二）</td><td>⭐⭐⭐⭐⭐</td><td>五一假期后首日，关注补涨/补跌效应</td></tr>
+      <tr><td>科创50节前暴涨延续性</td><td>5月5日</td><td>⭐⭐⭐⭐</td><td>半导体板块能否延续强势为关键看点</td></tr>
+      <tr><td>港股通恢复</td><td>5月5日</td><td>⭐⭐⭐⭐</td><td>南下资金动向影响港股走势</td></tr>
+      <tr><td>美国4月非农数据</td><td>5月8日（周五）</td><td>⭐⭐⭐⭐</td><td>影响美联储利率决策路径</td></tr>
+      <tr><td>国内4月PMI数据</td><td>本周公布</td><td>⭐⭐⭐⭐</td><td>经济复苏强度的重要前瞻指标</td></tr>
+      <tr><td>特斯拉等美股财报</td><td>本周</td><td>⭐⭐⭐</td><td>新能源车行业景气度风向标</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 七、免责说明 -->
+<div class="section">
+  <h2>七、免责说明</h2>
+  <div class="disclaimer">
+    ⚠️ <b>以上分析仅供参考，不构成投资建议。投资有风险，入市需谨慎。</b><br>
+    本报告基于公开数据整理，数据来源包括：Sina Finance、东方财富（East Money）API、Yahoo Finance。<br>
+    数据截止时间：A股数据截至2026年4月30日15:00收盘；港股及海外数据截至2026年5月4日收盘。<br>
+    报告生成时间：2026年5月5日 08:30（北京时间）。
+  </div>
+</div>
+
+<div class="footer">
+  由 fin Agent · 价值投资分析系统生成
+</div>
+
+</div>
+
+<script>
+// Global Index Chart
+const ctx1 = document.getElementById('indexChart').getContext('2d');
+const indexNames = ['上证指数','深证成指','沪深300','科创50','恒生指数','标普500','纳斯达克','道琼斯','富时100','日经225'];
+const indexChanges = [0.11, -0.09, -0.06, 5.19, 2.13, -0.41, -0.19, -1.13, -0.14, 0.38];
+const bgColors = indexChanges.map(v => v >= 0 ? 'rgba(211,47,47,0.7)' : 'rgba(46,125,50,0.7)');
+const borderColors = indexChanges.map(v => v >= 0 ? '#d32f2f' : '#2e7d32');
+
+new Chart(ctx1, {
+  type: 'bar',
+  data: {
+    labels: indexNames,
+    datasets: [{
+      label: '涨跌幅（%）',
+      data: indexChanges,
+      backgroundColor: bgColors,
+      borderColor: borderColors,
+      borderWidth: 1,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: function(ctx) { return ctx.parsed.y.toFixed(2) + '%'; }
+        }
+      }
+    },
+    scales: {
+      y: {
+        ticks: { callback: function(v) { return v + '%'; } },
+        grid: { color: 'rgba(0,0,0,0.06)' }
+      },
+      x: {
+        grid: { display: false },
+        ticks: { font: { size: 10 } }
+      }
+    }
+  }
+});
+
+// Sector Ranking Chart (Top 5 gainers + Top 3 losers)
+const ctx2 = document.getElementById('sectorChart').getContext('2d');
+const sectorNames = ['蓄电池及电池','玻纤制造','房地产综合服务','餐饮','光伏发电','燃料电池','集成电路制造','体育','锂','模拟芯片设计'];
+const sectorChanges = [-5.45, -3.22, -2.83, -2.56, -2.56, 9.46, 6.56, 6.43, 5.13, 4.63];
+const sectorColors = sectorChanges.map(v => v >= 0 ? 'rgba(211,47,47,0.7)' : 'rgba(46,125,50,0.7)');
+const sectorBorders = sectorChanges.map(v => v >= 0 ? '#d32f2f' : '#2e7d32');
+
+new Chart(ctx2, {
+  type: 'bar',
+  data: {
+    labels: sectorNames,
+    datasets: [{
+      label: '涨跌幅（%）',
+      data: sectorChanges,
+      backgroundColor: sectorColors,
+      borderColor: sectorBorders,
+      borderWidth: 1,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: function(ctx) { return ctx.parsed.x.toFixed(2) + '%'; }
+        }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { callback: function(v) { return v + '%'; } },
+        grid: { color: 'rgba(0,0,0,0.06)' }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { font: { size: 10 } }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
