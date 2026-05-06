@@ -97,3 +97,6 @@ delivery-queue/
 agents/*/agent/auth-state.json
 agents/*/agent/auth-*.json
 qqbot/data/credential-backup-default.json
+*.mp3
+*.ogg
+workspace-*/reports/
